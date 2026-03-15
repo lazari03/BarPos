@@ -1,0 +1,200 @@
+{
+  "state": {
+    "tables": [],
+    "orders": [],
+    "products": [
+      {
+        "id": 1,
+        "name": "Birrë Fuçie 0.5L",
+        "cat": "Birrë",
+        "price": 3.5
+      },
+      {
+        "id": 2,
+        "name": "Birrë Fuçie 0.3L",
+        "cat": "Birrë",
+        "price": 2.5
+      },
+      {
+        "id": 3,
+        "name": "Birrë Shishe",
+        "cat": "Birrë",
+        "price": 3
+      },
+      {
+        "id": 4,
+        "name": "Craft IPA",
+        "cat": "Birrë",
+        "price": 4.5
+      },
+      {
+        "id": 5,
+        "name": "Corona",
+        "cat": "Birrë",
+        "price": 4
+      },
+      {
+        "id": 6,
+        "name": "Verë e Kuqe",
+        "cat": "Verë",
+        "price": 5
+      },
+      {
+        "id": 7,
+        "name": "Verë e Bardhë",
+        "cat": "Verë",
+        "price": 5
+      },
+      {
+        "id": 8,
+        "name": "Verë Rozë",
+        "cat": "Verë",
+        "price": 5
+      },
+      {
+        "id": 9,
+        "name": "Prosecco",
+        "cat": "Verë",
+        "price": 6
+      },
+      {
+        "id": 10,
+        "name": "Shampanjë",
+        "cat": "Verë",
+        "price": 12
+      },
+      {
+        "id": 11,
+        "name": "Whisky",
+        "cat": "Pije Spiriti",
+        "price": 6
+      },
+      {
+        "id": 12,
+        "name": "Vodka",
+        "cat": "Pije Spiriti",
+        "price": 5
+      },
+      {
+        "id": 13,
+        "name": "Gin",
+        "cat": "Pije Spiriti",
+        "price": 5.5
+      },
+      {
+        "id": 14,
+        "name": "Rum",
+        "cat": "Pije Spiriti",
+        "price": 5
+      },
+      {
+        "id": 15,
+        "name": "Tequila",
+        "cat": "Pije Spiriti",
+        "price": 5.5
+      },
+      {
+        "id": 16,
+        "name": "Mojito",
+        "cat": "Koktej",
+        "price": 9
+      },
+      {
+        "id": 17,
+        "name": "Margarita",
+        "cat": "Koktej",
+        "price": 9.5
+      },
+      {
+        "id": 18,
+        "name": "Aperol Spritz",
+        "cat": "Koktej",
+        "price": 8.5
+      },
+      {
+        "id": 19,
+        "name": "Long Island Iced Tea",
+        "cat": "Koktej",
+        "price": 12
+      },
+      {
+        "id": 20,
+        "name": "Cosmopolitan",
+        "cat": "Koktej",
+        "price": 9
+      },
+      {
+        "id": 21,
+        "name": "Coca-Cola",
+        "cat": "Pije Freskuese",
+        "price": 2.5
+      },
+      {
+        "id": 22,
+        "name": "Ujë me Gaz",
+        "cat": "Pije Freskuese",
+        "price": 2
+      },
+      {
+        "id": 23,
+        "name": "Ujë pa Gaz",
+        "cat": "Pije Freskuese",
+        "price": 1.5
+      },
+      {
+        "id": 24,
+        "name": "Lëng Portokalli",
+        "cat": "Pije Freskuese",
+        "price": 3
+      },
+      {
+        "id": 25,
+        "name": "Energjike",
+        "cat": "Pije Freskuese",
+        "price": 4
+      },
+      {
+        "id": 26,
+        "name": "Fruta të Thata",
+        "cat": "Snack",
+        "price": 3.5
+      },
+      {
+        "id": 27,
+        "name": "Chips",
+        "cat": "Snack",
+        "price": 2.5
+      },
+      {
+        "id": 28,
+        "name": "Ullinj",
+        "cat": "Snack",
+        "price": 4
+      },
+      {
+        "id": 29,
+        "name": "Pjatë Djathi",
+        "cat": "Snack",
+        "price": 12
+      }
+    ],
+    "ntid": 1,
+    "noid": 1,
+    "npid": 30,
+    "nbid": 1,
+    "cur": null,
+    "mod": null,
+    "epid": null
+  },
+  "archive": {},
+  "log": [],
+  "unpaid": [],
+  "waiters": [
+    {
+      "username": "test",
+      "name": "test",
+      "passHash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "createdAt": "3/14/2026, 3:04:44 PM"
+    }
+  ]
+}
