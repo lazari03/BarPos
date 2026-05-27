@@ -9,7 +9,8 @@
       el.textContent = msg;
       el.className = 'show' + (type ? ' ' + type : '');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(function () { el.className = ''; }, 2500);
+      var duration = (type === 'er') ? 5000 : 2500;
+      toastTimeout = setTimeout(function () { el.className = ''; }, duration);
     }
 
     function toggleMobileMenu() {
@@ -31,6 +32,16 @@
       window.goDash = function () { closeMobileMenu(); originalGoDash(); };
       var originalGoUnpaid = window.goUnpaid;
       window.goUnpaid = function () { closeMobileMenu(); originalGoUnpaid(); };
+      var originalGoProds = window.goProds;
+      window.goProds = function () { closeMobileMenu(); originalGoProds(); };
+      var originalGoInventory = window.goInventory;
+      if (originalGoInventory) {
+        window.goInventory = function () { closeMobileMenu(); originalGoInventory(); };
+      }
+      var originalGoWaiters = window.goWaiters;
+      if (originalGoWaiters) {
+        window.goWaiters = function () { closeMobileMenu(); originalGoWaiters(); };
+      }
       var originalGoTable = window.goTable;
       window.goTable = function (id) { closeMobileMenu(); originalGoTable(id); };
       var originalGoArchive = window.goArchive;
@@ -63,7 +74,6 @@
         return;
       }
       if (newCount > lastOrderCount && deps.can('RECEIVE_NOTIFICATIONS')) {
-        playNotifySound();
         var badge = document.getElementById('notify-badge');
         var diff = newCount - lastOrderCount;
         badge.textContent = '🔔 ' + diff + ' porosi të reja!';

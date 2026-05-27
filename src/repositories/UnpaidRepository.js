@@ -1,52 +1,51 @@
-/* ===================================================================
-   UnpaidRepository — Data-access for unpaid bills
-   =================================================================== */
+const Unpaid = require('../models/Unpaid');
 
 class UnpaidRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll() {
+    const rows = await Unpaid.findAll({ order: [['id', 'DESC']] });
+    return rows.map(r => Object.assign({}, r.data, { id: r.id, resolved: r.resolved, resolvedAt: r.resolvedAt }));
   }
 
-  getAll() {
-    return this._db.getCollection('unpaid') || [];
+  async getUnresolved() {
+    const rows = await Unpaid.findAll({ where: { resolved: false } });
+    return rows.map(r => Object.assign({}, r.data, { id: r.id, resolved: r.resolved }));
   }
 
-  getUnresolved() {
-    return this.getAll().filter(u => !u.resolved);
+  async getResolved() {
+    const rows = await Unpaid.findAll({ where: { resolved: true } });
+    return rows.map(r => Object.assign({}, r.data, { id: r.id, resolved: r.resolved, resolvedAt: r.resolvedAt }));
   }
 
-  getResolved() {
-    return this.getAll().filter(u => u.resolved);
+  async getById(id, options = {}) {
+    return await Unpaid.findByPk(id, options);
   }
 
-  getById(id) {
-    return this.getAll().find(u => u.id === id) || null;
+  async add(entry, options = {}) {
+    const row = await Unpaid.create({ resolved: false, data: entry }, options);
+    return Object.assign({}, entry, { id: row.id });
   }
 
-  add(entry) {
-    const unpaid = this._db.getCollection('unpaid') || [];
-    unpaid.unshift(entry);
-    this._db.setCollection('unpaid', unpaid);
-    return entry;
+  async resolve(id, resolvedAt, updates = {}, options = {}) {
+    const row = await Unpaid.findByPk(id, options);
+    if (!row) return null;
+    const updated = Object.assign({}, row.data, updates, { resolved: true, resolvedAt });
+    await row.update({ resolved: true, resolvedAt, data: updated }, options);
+    return updated;
   }
 
-  resolve(id, resolvedAt) {
-    const unpaid = this._db.getCollection('unpaid') || [];
-    const entry = unpaid.find(u => u.id === id);
-    if (!entry) return null;
-    entry.resolved = true;
-    entry.resolvedAt = resolvedAt;
-    this._db.setCollection('unpaid', unpaid);
-    return entry;
+  async clear(options = {}) {
+    await Unpaid.destroy({ where: {}, ...options });
   }
 
-  clear() {
-    this._db.setCollection('unpaid', []);
-  }
-
-  setAll(unpaid) {
-    this._db.setCollection('unpaid', unpaid);
+  async setAll(unpaidList, options = {}) {
+    await Unpaid.destroy({ where: {}, ...options });
+    await Unpaid.bulkCreate(unpaidList.map(u => ({
+      resolved: !!u.resolved,
+      resolvedAt: u.resolvedAt || null,
+      data: u
+    })), options);
   }
 }
 

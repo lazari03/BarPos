@@ -1,0 +1,278 @@
+{
+  "id": 1773763841167,
+  "day": "2026-03-17",
+  "createdAt": "3/17/2026, 5:10:41 PM",
+  "tablesClosed": 5,
+  "revenue": 138,
+  "paidRevenue": 138,
+  "grossRevenue": 138,
+  "outstandingAmount": 0,
+  "itemsSold": 23,
+  "cancels": 0,
+  "unpaidCount": 0,
+  "tables": [
+    {
+      "tableId": 4,
+      "table": "cvgh",
+      "total": 39,
+      "paid": 39,
+      "remaining": 0,
+      "status": "resolved",
+      "payMethod": "cash",
+      "openedAt": "17:07",
+      "closedAt": "3/17/2026, 5:07:43 PM",
+      "timestamp": 1773763663494,
+      "items": [
+        {
+          "id": 16,
+          "pid": 17,
+          "name": "Margarita",
+          "price": 9.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 9.5
+        },
+        {
+          "id": 17,
+          "pid": 19,
+          "name": "Long Island Iced Tea",
+          "price": 12,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 12
+        },
+        {
+          "id": 18,
+          "pid": 4,
+          "name": "Craft IPA",
+          "price": 4.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 4.5
+        },
+        {
+          "id": 19,
+          "pid": 20,
+          "name": "Cosmopolitan",
+          "price": 9,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 9
+        },
+        {
+          "id": 20,
+          "pid": 5,
+          "name": "Corona",
+          "price": 4,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 4
+        }
+      ],
+      "owner": "admin",
+      "resolvedAt": "3/17/2026, 5:08:05 PM"
+    },
+    {
+      "tableId": 1,
+      "table": "fo",
+      "total": 19,
+      "paid": 19,
+      "remaining": 0,
+      "status": "paid",
+      "payMethod": "cash",
+      "openedAt": "15:26",
+      "closedAt": "3/17/2026, 5:07:20 PM",
+      "timestamp": 1773763640077,
+      "items": [
+        {
+          "id": 1,
+          "pid": 5,
+          "name": "Corona",
+          "price": 4,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 4
+        },
+        {
+          "id": 2,
+          "pid": 17,
+          "name": "Margarita",
+          "price": 9.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 9.5
+        },
+        {
+          "id": 3,
+          "pid": 13,
+          "name": "Gin",
+          "price": 5.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 5.5
+        }
+      ],
+      "owner": "admin"
+    },
+    {
+      "tableId": 3,
+      "table": "jozi",
+      "total": 25.5,
+      "paid": 25.5,
+      "remaining": 0,
+      "status": "paid",
+      "payMethod": "cash",
+      "openedAt": "17:05",
+      "closedAt": "3/17/2026, 5:07:11 PM",
+      "timestamp": 1773763631212,
+      "items": [
+        {
+          "id": 11,
+          "pid": 23,
+          "name": "Ujë pa Gaz",
+          "price": 1.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 1.5
+        },
+        {
+          "id": 12,
+          "pid": 18,
+          "name": "Aperol Spritz",
+          "price": 8.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 8.5
+        },
+        {
+          "id": 13,
+          "pid": 20,
+          "name": "Cosmopolitan",
+          "price": 9,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 9
+        },
+        {
+          "id": 14,
+          "pid": 1,
+          "name": "Birrë Fuçie 0.5L",
+          "price": 3.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 3.5
+        },
+        {
+          "id": 15,
+          "pid": 3,
+          "name": "Birrë Shishe",
+          "price": 3,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 3
+        }
+      ],
+      "owner": "admin"
+    },
+    {
+      "tableId": 2,
+      "table": "xhuli",
+      "total": 29,
+      "paid": 29,
+      "remaining": 0,
+      "status": "paid",
+      "payMethod": "cash",
+      "openedAt": "11:54",
+      "closedAt": "3/17/2026, 11:58:42 AM",
+      "timestamp": 1773745122666,
+      "items": [
+        {
+          "id": 4,
+          "pid": 18,
+          "name": "Aperol Spritz",
+          "price": 8.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 8.5
+        },
+        {
+          "id": 5,
+          "pid": 2,
+          "name": "Birrë Fuçie 0.3L",
+          "price": 2.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 2.5
+        },
+        {
+          "id": 6,
+          "pid": 1,
+          "name": "Birrë Fuçie 0.5L",
+          "price": 3.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 3.5
+        },
+        {
+          "id": 7,
+          "pid": 3,
+          "name": "Birrë Shishe",
+          "price": 3,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 3
+        },
+        {
+          "id": 8,
+          "pid": 27,
+          "name": "Chips",
+          "price": 2.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 2.5
+        },
+        {
+          "id": 9,
+          "pid": 26,
+          "name": "Fruta të Thata",
+          "price": 3.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 3.5
+        },
+        {
+          "id": 10,
+          "pid": 13,
+          "name": "Gin",
+          "price": 5.5,
+          "qty": 1,
+          "note": "",
+          "paidAmount": 5.5
+        }
+      ],
+      "owner": "admin"
+    },
+    {
+      "table": "rt",
+      "total": 25.5,
+      "paid": 25.5,
+      "remaining": 0,
+      "status": "paid",
+      "payMethod": "cash",
+      "openedAt": "17:08",
+      "closedAt": "3/17/2026, 5:10:41 PM",
+      "owner": "admin",
+      "items": [
+        {
+          "id": 21,
+          "pid": 18,
+          "name": "Aperol Spritz",
+          "price": 8.5,
+          "qty": 3,
+          "note": "",
+          "paidAmount": 25.5
+        }
+      ]
+    }
+  ]
+}

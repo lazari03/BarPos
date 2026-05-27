@@ -1,0 +1,13 @@
+BarPOS Report Recovery Commands (Windows CMD)
+
+1) Open CMD and go to the project folder
+cd /d C:\path\to\BarPOS
+
+2) Run the recovery scan (npm script)
+npm run reports:recover:scan
+
+3) Alternative direct command (same output)
+node scripts\find-recoverable-reports.js
+
+Optional: save output to a text file
+npm run reports:recover:scan > recovered-reports-scan-output.txt

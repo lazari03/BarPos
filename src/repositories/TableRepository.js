@@ -1,52 +1,41 @@
-/* ===================================================================
-   TableRepository — Data-access for tables
-   =================================================================== */
+const Table = require('../models/Table');
 
 class TableRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll(options = {}) {
+    return await Table.findAll(options);
   }
 
-  getAll() {
-    return this._db.getCollection('tables') || [];
+  async getOpen(options = {}) {
+    return await Table.findAll({ where: { open: true }, ...options });
   }
 
-  getOpen() {
-    return this.getAll().filter(t => t.open);
+  async getById(id, options = {}) {
+    return await Table.findByPk(id, options);
   }
 
-  getById(id) {
-    const tables = this._db.getCollection('tables') || [];
-    return tables.find(t => t.id === id) || null;
+  async create(table, options = {}) {
+    return await Table.create(table, options);
   }
 
-  create(table) {
-    const tables = this._db.getCollection('tables') || [];
-    table.id = this._db.nextId('nextTableId');
-    tables.push(table);
-    this._db.setCollection('tables', tables);
-    return table;
+  async update(id, fields, options = {}) {
+    const t = await Table.findByPk(id, options);
+    if (!t) return null;
+    await t.update(fields, options);
+    return t;
   }
 
-  update(id, fields) {
-    const tables = this._db.getCollection('tables') || [];
-    const idx = tables.findIndex(t => t.id === id);
-    if (idx === -1) return null;
-    Object.assign(tables[idx], fields);
-    this._db.setCollection('tables', tables);
-    return tables[idx];
+  async delete(id, options = {}) {
+    const t = await Table.findByPk(id, options);
+    if (!t) return false;
+    await t.destroy(options);
+    return true;
   }
 
-  delete(id) {
-    const tables = this._db.getCollection('tables') || [];
-    const remaining = tables.filter(t => t.id !== id);
-    this._db.setCollection('tables', remaining);
-    return tables.length !== remaining.length;
-  }
-
-  setAll(tables) {
-    this._db.setCollection('tables', tables);
+  async setAll(tables, options = {}) {
+    await Table.destroy({ where: {}, ...options });
+    await Table.bulkCreate(tables, options);
   }
 }
 

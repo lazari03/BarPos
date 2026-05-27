@@ -1,88 +1,136 @@
 /* ===================================================================
    theme.css — SINGLE SOURCE OF ALL DESIGN TOKENS
    ===================================================================
-   ALL color values MUST be defined here and ONLY here.
-   Components reference colors via var(--color-xxx).
-   To change the theme: edit ONLY this file.
+   Dark, neutral, restrained.
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* ── Brand ────────────────────────────────────────────────────── */
-  --color-primary:      #C8973A;
-  --color-brand-dark:   #A07828;
-  --color-brand-light:  #E8B86A;
-  --color-secondary:    #E8B86A;
+  --color-primary:            #101214;
+  --color-brand-dark:         #f0e9df;
+  --color-brand-light:        #9a8f82;
+  --color-secondary:          #8f7a62;
+  --color-secondary-strong:   #b09a80;
+  --color-secondary-soft:     rgba(143, 122, 98, 0.14);
+  --color-secondary-contrast: #f5efe5;
 
   /* ── Backgrounds ──────────────────────────────────────────────── */
-  --color-bg:           #0F0F0F;
-  --color-surface-1:    #1A1A1A;
-  --color-surface-2:    #252525;
-  --color-surface-3:    #302A20;
-  --color-bg-overlay:   rgba(0, 0, 0, 0.6);
+  --color-bg:                 #0a0c0e;
+  --color-bg-alt:             #0e1013;
+  --color-surface-1:          #111418;
+  --color-surface-2:          #15191d;
+  --color-surface-3:          #1b2026;
+  --color-surface-4:          #242a31;
+  --color-surface-inverse:    #161a1f;
+  --color-bg-overlay:         rgba(4, 5, 7, 0.76);
+  --color-overlay-soft:       rgba(15, 17, 20, 0.88);
 
   /* ── Text ─────────────────────────────────────────────────────── */
-  --color-text:         #F0EDE8;
-  --color-text-muted:   #9E9A94;
-  --color-text-dim:     #5A5652;
-  --color-text-inverse: #0F0F0F;
+  --color-text:               #e8e1d7;
+  --color-text-muted:         #aaa094;
+  --color-text-dim:           #6e675f;
+  --color-text-inverse:       #f5efe6;
+  --color-text-soft:          #8a8279;
 
   /* ── Semantic ─────────────────────────────────────────────────── */
-  --color-success:      #2E7D52;
-  --color-warning:      #B85C1A;
-  --color-danger:       #8B2020;
-  --color-info:         #1A4A6A;
+  --color-success:            #5f7f69;
+  --color-success-soft:       rgba(95, 127, 105, 0.14);
+  --color-warning:            #a27f56;
+  --color-warning-soft:       rgba(162, 127, 86, 0.14);
+  --color-danger:             #9c625c;
+  --color-danger-soft:        rgba(156, 98, 92, 0.14);
+  --color-info:               #627689;
+  --color-info-soft:          rgba(98, 118, 137, 0.14);
+  --color-primary-soft:       rgba(255, 255, 255, 0.04);
 
-  /* ── Accent (warm gold for prices) ────────────────────────────── */
-  --color-accent-2:     #E8B86A;
+  /* ── Accent ───────────────────────────────────────────────────── */
+  --color-accent-2:           var(--color-secondary-strong);
+  --color-accent-soft:        rgba(176, 154, 128, 0.14);
 
-  /* ── Table Status (border-color) ──────────────────────────────── */
-  --color-status-free:  #4A4A4A;
-  --color-status-open:  #2E7D52;
-  --color-status-paid:  #B85C1A;
+  /* ── Table Status ─────────────────────────────────────────────── */
+  --color-status-free:        #384048;
+  --color-status-open:        #8f7a62;
+  --color-status-paid:        #5f7f69;
 
-  /* ── Table Areas (background-color) — no red, no green ────────── */
-  --color-area-inside:  #1A2A3A;
-  --color-area-outside: #2A2318;
-  --color-area-terrace: #2A2218;
-  --color-area-vip:     #221A30;
-  --color-area-bar:     #1A1A2A;
+  /* ── Table Areas ──────────────────────────────────────────────── */
+  --color-area-inside:        linear-gradient(180deg, #121519 0%, #171b20 100%);
+  --color-area-outside:       linear-gradient(180deg, #131417 0%, #1b1816 100%);
+  --color-area-terrace:       linear-gradient(180deg, #121416 0%, #191817 100%);
+  --color-area-vip:           linear-gradient(180deg, #121316 0%, #19161c 100%);
+  --color-area-bar:           linear-gradient(180deg, #101215 0%, #161a1f 100%);
 
   /* ── Borders ──────────────────────────────────────────────────── */
-  --color-border:       #2A2A2A;
-  --color-border-focus: var(--color-primary);
+  --color-border:             #242a30;
+  --color-border-strong:      #2f363e;
+  --color-border-soft:        rgba(255, 255, 255, 0.04);
+  --color-border-focus:       #b09a80;
+
+  /* ── Badge / Highlight Tints ──────────────────────────────────── */
+  --color-badge-success-bg:   var(--color-success-soft);
+  --color-badge-warning-bg:   var(--color-warning-soft);
+  --color-badge-danger-bg:    var(--color-danger-soft);
+  --color-badge-primary-bg:   var(--color-primary-soft);
+  --color-badge-top-1:        #8f7a62;
+  --color-badge-top-2:        #69727c;
+  --color-badge-top-3:        #7b6453;
+  --color-badge-top-1-text:   #f5efe6;
+  --color-badge-top-2-text:   #f5efe6;
+  --color-badge-top-3-text:   #f5efe6;
+
+  /* ── Gradients ────────────────────────────────────────────────── */
+  --gradient-page:
+    radial-gradient(circle at top left, rgba(176, 154, 128, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.03), transparent 24%),
+    linear-gradient(180deg, #090b0d 0%, #0e1114 100%);
+  --gradient-login:
+    linear-gradient(160deg, #0d1013 0%, #14181c 100%);
+  --gradient-panel:
+    linear-gradient(180deg, rgba(15, 17, 20, 0.96), rgba(12, 14, 17, 0.98));
+  --gradient-dark:
+    linear-gradient(135deg, #1b1f24 0%, #262c33 100%);
+  --gradient-stroke:
+    linear-gradient(135deg, rgba(176, 154, 128, 0.24), rgba(255, 255, 255, 0.03));
 
   /* ── Typography ───────────────────────────────────────────────── */
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-body:    'DM Sans', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --font-display:             'Cormorant Garamond', serif;
+  --font-body:                'Manrope', sans-serif;
+  --font-mono:                'IBM Plex Mono', monospace;
 
   /* ── Spacing ──────────────────────────────────────────────────── */
-  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
-  --space-5: 24px; --space-6: 32px; --space-7: 48px;  --space-8: 64px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
 
   /* ── Radius ───────────────────────────────────────────────────── */
-  --radius:      8px;
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   16px;
-  --radius-full: 9999px;
+  --radius-sm:                10px;
+  --radius-md:                14px;
+  --radius-lg:                20px;
+  --radius-xl:                26px;
+  --radius-full:              999px;
 
   /* ── Shadows ──────────────────────────────────────────────────── */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-sm:                0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-md:                0 18px 40px rgba(0, 0, 0, 0.28);
+  --shadow-lg:                0 26px 60px rgba(0, 0, 0, 0.36);
+  --shadow-inset:             inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-focus:             0 0 0 4px rgba(176, 154, 128, 0.14);
 
   /* ── Animation ────────────────────────────────────────────────── */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
+  --transition-fast:          160ms ease;
+  --transition-base:          240ms ease;
+  --transition-slow:          420ms ease;
 
   /* ── Z-Index ──────────────────────────────────────────────────── */
-  --z-base:     1;
-  --z-dropdown: 100;
-  --z-modal:    200;
-  --z-toast:    300;
-  --z-overlay:  400;
+  --z-base:                   1;
+  --z-dropdown:               100;
+  --z-modal:                  200;
+  --z-toast:                  300;
+  --z-overlay:                400;
 }

@@ -1,64 +1,49 @@
-/* ===================================================================
-   OrderRepository — Data-access for orders
-   =================================================================== */
+const Order = require('../models/Order');
 
 class OrderRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll(options = {}) {
+    return await Order.findAll(options);
   }
 
-  getAll() {
-    return this._db.getCollection('orders') || [];
+  async getByTableId(tableId, options = {}) {
+    return await Order.findAll({ where: { tid: tableId }, ...options });
   }
 
-  getByTableId(tableId) {
-    return this.getAll().filter(o => o.tid === tableId);
+  async getById(id, options = {}) {
+    return await Order.findByPk(id, options);
   }
 
-  getById(id) {
-    const orders = this._db.getCollection('orders') || [];
-    return orders.find(o => o.id === id) || null;
+  async findByTableAndProduct(tableId, productId, options = {}) {
+    return await Order.findOne({ where: { tid: tableId, pid: productId }, ...options });
   }
 
-  findByTableAndProduct(tableId, productId) {
-    return this.getAll().find(o => o.tid === tableId && o.pid === productId) || null;
+  async create(order, options = {}) {
+    return await Order.create(order, options);
   }
 
-  create(order) {
-    const orders = this._db.getCollection('orders') || [];
-    order.id = this._db.nextId('nextOrderId');
-    orders.push(order);
-    this._db.setCollection('orders', orders);
-    return order;
+  async update(id, fields, options = {}) {
+    const o = await Order.findByPk(id, options);
+    if (!o) return null;
+    await o.update(fields, options);
+    return o;
   }
 
-  update(id, fields) {
-    const orders = this._db.getCollection('orders') || [];
-    const idx = orders.findIndex(o => o.id === id);
-    if (idx === -1) return null;
-    Object.assign(orders[idx], fields);
-    this._db.setCollection('orders', orders);
-    return orders[idx];
+  async delete(id, options = {}) {
+    const o = await Order.findByPk(id, options);
+    if (!o) return false;
+    await o.destroy(options);
+    return true;
   }
 
-  delete(id) {
-    const orders = this._db.getCollection('orders') || [];
-    const remaining = orders.filter(o => o.id !== id);
-    this._db.setCollection('orders', remaining);
-    return orders.length !== remaining.length;
+  async deleteByTableId(tableId, options = {}) {
+    return await Order.destroy({ where: { tid: tableId }, ...options });
   }
 
-  deleteByTableId(tableId) {
-    const orders = this._db.getCollection('orders') || [];
-    const remaining = orders.filter(o => o.tid !== tableId);
-    const removed = orders.length - remaining.length;
-    this._db.setCollection('orders', remaining);
-    return removed;
-  }
-
-  setAll(orders) {
-    this._db.setCollection('orders', orders);
+  async setAll(orders, options = {}) {
+    await Order.destroy({ where: {}, ...options });
+    await Order.bulkCreate(orders, options);
   }
 }
 

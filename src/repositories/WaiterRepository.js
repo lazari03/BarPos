@@ -1,37 +1,62 @@
-/* ===================================================================
-   WaiterRepository — Data-access for waiter accounts
-   =================================================================== */
+const { Op } = require('sequelize');
+const sequelize = require('../database/sequelize');
+const User = require('../models/User');
 
 class WaiterRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll() {
+    return await User.findAll({ where: { role: { [Op.ne]: 'admin' } }, order: [['id', 'ASC']] });
   }
 
-  getAll() {
-    return this._db.getCollection('waiters') || [];
+  async getByUsername(username) {
+    return await User.findOne({ where: { username } });
   }
 
-  getByUsername(username) {
-    return this.getAll().find(w => w.username === username) || null;
+  async create(waiter) {
+    return await User.create(waiter);
   }
 
-  create(waiter) {
-    const waiters = this._db.getCollection('waiters') || [];
-    waiters.push(waiter);
-    this._db.setCollection('waiters', waiters);
-    return waiter;
+  async update(username, fields) {
+    const user = await User.findOne({ where: { username } });
+    if (!user) return false;
+    await user.update(fields);
+    return user;
   }
 
-  delete(username) {
-    const waiters = this._db.getCollection('waiters') || [];
-    const remaining = waiters.filter(w => w.username !== username);
-    this._db.setCollection('waiters', remaining);
-    return waiters.length !== remaining.length;
+  async delete(username) {
+    const user = await User.findOne({ where: { username } });
+    if (!user) return false;
+    await user.destroy();
+    return true;
   }
 
-  setAll(waiters) {
-    this._db.setCollection('waiters', waiters);
+  /**
+   * Atomically destroy all waiters and bulk-create replacements.
+   * Used by BackupService restore to avoid direct model access.
+   * @param {Array} users
+   */
+  async replaceAll(users) {
+    await sequelize.transaction(async (transaction) => {
+      await User.destroy({ where: {}, transaction });
+      if (users && users.length) {
+        await User.bulkCreate(users.map(w => ({
+          username:           w.username,
+          passHash:           w.passHash,
+          name:               w.name || w.username || '',
+          role:               w.role || 'waiter',
+          mustChangePassword: !!w.mustChangePassword,
+          createdAt:          w.createdAt || new Date()
+        })), { transaction });
+      }
+    });
+  }
+
+  /**
+   * Return ALL users including admin (used by AutoSaveService for full checkpoint).
+   */
+  async getAllIncludingAdmin() {
+    return await User.findAll({ order: [['id', 'ASC']] });
   }
 }
 

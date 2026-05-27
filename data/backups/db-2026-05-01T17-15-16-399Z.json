@@ -1,0 +1,91 @@
+{
+  "version": 1777655429777,
+  "state": {
+    "tables": [
+      {
+        "id": 1,
+        "name": "T1",
+        "open": true,
+        "paid": "0.00",
+        "at": "20:00",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "inside",
+        "capacity": 4
+      }
+    ],
+    "orders": [
+      {
+        "id": 1,
+        "tid": 1,
+        "pid": 1,
+        "name": "Beer",
+        "price": "2.50",
+        "qty": 3
+      }
+    ],
+    "products": [
+      {
+        "id": 1,
+        "name": "Beer",
+        "cat": "Drinks",
+        "price": "2.50",
+        "trackInventory": false
+      }
+    ],
+    "slots": [],
+    "ntid": 1,
+    "noid": 1,
+    "npid": 1,
+    "nbid": 1,
+    "nslid": 1,
+    "cur": null,
+    "mod": null,
+    "epid": null
+  },
+  "archive": {},
+  "log": [
+    {
+      "data": {
+        "barName": "No.22"
+      },
+      "time": "5/1/2026, 7:09:19 PM",
+      "type": "BAR_NAME_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777655359798
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "2.50",
+        "product": "Beer",
+        "tableId": 1,
+        "tableName": "T1"
+      },
+      "time": "5/1/2026, 7:10:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777655429749
+    }
+  ],
+  "unpaid": [],
+  "waiters": [
+    {
+      "username": "jon",
+      "name": "Jon",
+      "role": "waiter",
+      "mustChangePassword": false,
+      "createdAt": "2026-05-01T16:56:31.107Z"
+    }
+  ],
+  "eodReports": [],
+  "inventory": [],
+  "settings": {
+    "inventoryEnabled": false,
+    "mapLocked": true,
+    "barName": "No.22",
+    "restoreContext": null,
+    "waiterStoreMigrated": true
+  }
+}

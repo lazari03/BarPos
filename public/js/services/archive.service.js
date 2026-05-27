@@ -2,6 +2,35 @@
   function num(v) { return Number(v || 0); }
 
   function createArchiveService() {
+    function tableOutstanding(table) {
+      if (!table) return 0;
+      if (table.remaining != null && table.remaining !== '') return Math.max(0, num(table.remaining));
+      return Math.max(0, num(table.total) - num(table.paid));
+    }
+
+    function summarizeTables(tables) {
+      var grossRevenue = 0;
+      var paidRevenue = 0;
+      var outstandingAmount = 0;
+      var itemsSold = 0;
+
+      (tables || []).forEach(function (table) {
+        grossRevenue += num(table.total);
+        paidRevenue += num(table.paid);
+        outstandingAmount += tableOutstanding(table);
+        (table.items || []).forEach(function (item) {
+          itemsSold += num(item.qty);
+        });
+      });
+
+      return {
+        grossRevenue: grossRevenue,
+        paidRevenue: paidRevenue,
+        outstandingAmount: outstandingAmount,
+        itemsSold: itemsSold
+      };
+    }
+
     function buildArchiveDays(archive) {
       return Object.keys(archive || {}).sort().reverse();
     }
@@ -22,23 +51,28 @@
     }
 
     function calculateArchiveStats(archive, days) {
-      var totalRev = 0;
       var totalTables = 0;
+      var grossRevenue = 0;
+      var paidRevenue = 0;
+      var outstandingAmount = 0;
       var totalItems = 0;
 
       (days || []).forEach(function (d) {
         var list = (archive && archive[d]) || [];
+        var summary = summarizeTables(list);
         totalTables += list.length;
-        list.forEach(function (t) {
-          totalRev += num(t.total);
-          (t.items || []).forEach(function (i) { totalItems += num(i.qty); });
-        });
+        grossRevenue += summary.grossRevenue;
+        paidRevenue += summary.paidRevenue;
+        outstandingAmount += summary.outstandingAmount;
+        totalItems += summary.itemsSold;
       });
 
       return {
         daysCount: (days || []).length,
         totalTables: totalTables,
-        totalRev: totalRev,
+        grossRevenue: grossRevenue,
+        paidRevenue: paidRevenue,
+        outstandingAmount: outstandingAmount,
         totalItems: totalItems
       };
     }
@@ -57,17 +91,14 @@
     function buildSummaryRows(archive, days) {
       return (days || []).map(function (day) {
         var tables = (archive && archive[day]) || [];
-        var rev = 0;
-        var items = 0;
-        tables.forEach(function (t) {
-          rev += num(t.total);
-          (t.items || []).forEach(function (i) { items += num(i.qty); });
-        });
+        var summary = summarizeTables(tables);
         return {
           Data: day,
           TavolinaTeMbyllura: tables.length,
-          TeArdhura: rev,
-          ArtikujTeShitur: items
+          TotaliFaturuar: summary.grossRevenue,
+          TeArketuara: summary.paidRevenue,
+          NeBorxh: summary.outstandingAmount,
+          ArtikujTeShitur: summary.itemsSold
         };
       });
     }

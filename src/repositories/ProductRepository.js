@@ -1,75 +1,54 @@
-/* ===================================================================
-   ProductRepository — Data-access for products
-   Single Responsibility: CRUD operations on products collection
-   =================================================================== */
+const Product = require('../models/Product');
 
 class ProductRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll() {
+    return await Product.findAll({ order: [['id', 'ASC']] });
   }
 
-  getAll() {
-    return this._db.getCollection('products') || [];
+  async getById(id) {
+    return await Product.findByPk(id);
   }
 
-  getById(id) {
-    const products = this._db.getCollection('products') || [];
-    return products.find(p => p.id === id) || null;
+  async create(product) {
+    return await Product.create(product);
   }
 
-  create(product) {
-    const products = this._db.getCollection('products') || [];
-    product.id = this._db.nextId('nextProductId');
-    products.push(product);
-    this._db.setCollection('products', products);
-    return product;
+  async update(id, fields) {
+    const p = await Product.findByPk(id);
+    if (!p) return null;
+    await p.update(fields);
+    return p;
   }
 
-  update(id, fields) {
-    const products = this._db.getCollection('products') || [];
-    const idx = products.findIndex(p => p.id === id);
-    if (idx === -1) return null;
-    Object.assign(products[idx], fields);
-    this._db.setCollection('products', products);
-    return products[idx];
-  }
-
-  /** Upsert: update if exists (by id), insert if not */
-  upsert(product) {
-    const products = this._db.getCollection('products') || [];
-    const idx = products.findIndex(p => p.id === product.id);
-    if (idx !== -1) {
-      Object.assign(products[idx], product);
-      this._db.setCollection('products', products);
-      return { action: 'updated', product: products[idx] };
+  async upsert(product) {
+    if (product.id) {
+      const existing = await Product.findByPk(product.id);
+      if (existing) {
+        await existing.update(product);
+        return { action: 'updated', product: existing };
+      }
     }
-    product.id = product.id || this._db.nextId('nextProductId');
-    products.push(product);
-    this._db.setCollection('products', products);
-    return { action: 'inserted', product };
+    const created = await Product.create(product);
+    return { action: 'inserted', product: created };
   }
 
-  delete(id) {
-    const products = this._db.getCollection('products') || [];
-    const idx = products.findIndex(p => p.id === id);
-    if (idx === -1) return false;
-    products.splice(idx, 1);
-    this._db.setCollection('products', products);
+  async delete(id) {
+    const p = await Product.findByPk(id);
+    if (!p) return false;
+    await p.destroy();
     return true;
   }
 
-  deleteBulk(ids) {
-    const products = this._db.getCollection('products') || [];
-    const idSet = new Set(ids);
-    const remaining = products.filter(p => !idSet.has(p.id));
-    const removed = products.length - remaining.length;
-    this._db.setCollection('products', remaining);
-    return removed;
+  async deleteBulk(ids) {
+    const { Op } = require('sequelize');
+    return await Product.destroy({ where: { id: { [Op.in]: ids } } });
   }
 
-  setAll(products) {
-    this._db.setCollection('products', products);
+  async setAll(products) {
+    await Product.destroy({ where: {} });
+    await Product.bulkCreate(products);
   }
 }
 

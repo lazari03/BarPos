@@ -13,21 +13,27 @@ class ProductService {
     this._logs = logRepo;
   }
 
-  getAll() {
-    return this._products.getAll();
+  async getAll() {
+    return await this._products.getAll();
   }
 
-  getById(id) {
-    return this._products.getById(id);
+  async getById(id) {
+    return await this._products.getById(id);
   }
 
-  create(data) {
-    const product = this._products.create({
+  _resolveTrackInventory(data, currentValue) {
+    if (data.trackInventory === undefined) return currentValue !== false;
+    return data.trackInventory !== false;
+  }
+
+  async create(data) {
+    const product = await this._products.create({
       name: data.name,
       cat: data.cat || 'Tjetër',
-      price: parseFloat(data.price) || 0
+      price: parseFloat(data.price) || 0,
+      trackInventory: this._resolveTrackInventory(data, true)
     });
-    this._logs.add({
+    await this._logs.add({
       time: new Date().toISOString(),
       action: 'PRODUCT_CREATE',
       user: data.user || 'system',
@@ -36,14 +42,19 @@ class ProductService {
     return product;
   }
 
-  update(id, data) {
+  async update(id, data) {
+    const current = await this._products.getById(id);
+    if (!current) return null;
     const fields = {};
     if (data.name !== undefined) fields.name = data.name;
     if (data.cat !== undefined) fields.cat = data.cat;
     if (data.price !== undefined) fields.price = parseFloat(data.price);
-    const product = this._products.update(id, fields);
+    if (data.trackInventory !== undefined || data.cat !== undefined) {
+      fields.trackInventory = this._resolveTrackInventory(data, current.trackInventory);
+    }
+    const product = await this._products.update(id, fields);
     if (product) {
-      this._logs.add({
+      await this._logs.add({
         time: new Date().toISOString(),
         action: 'PRODUCT_UPDATE',
         user: data.user || 'system',
@@ -53,11 +64,11 @@ class ProductService {
     return product;
   }
 
-  delete(id, user) {
-    const product = this._products.getById(id);
-    const ok = this._products.delete(id);
+  async delete(id, user) {
+    const product = await this._products.getById(id);
+    const ok = await this._products.delete(id);
     if (ok && product) {
-      this._logs.add({
+      await this._logs.add({
         time: new Date().toISOString(),
         action: 'PRODUCT_DELETE',
         user: user || 'system',
@@ -68,20 +79,21 @@ class ProductService {
   }
 
   /** UPSERT: if product with same id exists → update, else insert */
-  importProducts(products, user) {
+  async importProducts(products, user) {
     let inserted = 0, updated = 0, skipped = 0;
     for (const p of products) {
       if (!p.name || !p.price || p.price <= 0) { skipped++; continue; }
-      const result = this._products.upsert({
+      const result = await this._products.upsert({
         id: p.id || undefined,
         name: p.name,
         cat: p.cat || 'Tjetër',
-        price: parseFloat(p.price)
+        price: parseFloat(p.price),
+        trackInventory: this._resolveTrackInventory(p, true)
       });
       if (result.action === 'inserted') inserted++;
       else updated++;
     }
-    this._logs.add({
+    await this._logs.add({
       time: new Date().toISOString(),
       action: 'PRODUCT_IMPORT',
       user: user || 'system',
@@ -91,9 +103,9 @@ class ProductService {
   }
 
   /** Bulk delete by id array */
-  deleteBulk(ids, user) {
-    const removed = this._products.deleteBulk(ids);
-    this._logs.add({
+  async deleteBulk(ids, user) {
+    const removed = await this._products.deleteBulk(ids);
+    await this._logs.add({
       time: new Date().toISOString(),
       action: 'PRODUCT_BULK_DELETE',
       user: user || 'system',

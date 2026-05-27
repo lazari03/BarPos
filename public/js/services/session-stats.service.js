@@ -4,6 +4,12 @@
   }
 
   function createSessionStatsService(deps) {
+    function tableOutstanding(table) {
+      if (!table) return 0;
+      if (table.remaining != null && table.remaining !== '') return Math.max(0, number(table.remaining));
+      return Math.max(0, number(table.total) - number(table.paid));
+    }
+
     function getLastEodAt() {
       var settings = deps.getSettingsData();
       if (settings && settings.lastEodAt) return Number(settings.lastEodAt) || 0;
@@ -11,8 +17,9 @@
     }
 
     function shiftLabel() {
-      var lastEodAt = getLastEodAt();
-      return deps.isoDay(lastEodAt ? new Date(lastEodAt) : new Date());
+      var now = new Date();
+      if (now.getHours() < 6) return deps.isoDay(new Date(now.getTime() - 24 * 3600 * 1000));
+      return deps.isoDay(now);
     }
 
     function closedTablesSinceLastEod() {
@@ -42,6 +49,18 @@
     function dailyRevenue() {
       return closedTablesSinceLastEod().reduce(function (sum, t) {
         return sum + number(t.total);
+      }, 0);
+    }
+
+    function dailyCollectedRevenue() {
+      return closedTablesSinceLastEod().reduce(function (sum, t) {
+        return sum + number(t.paid);
+      }, 0);
+    }
+
+    function dailyOutstandingAmount() {
+      return closedTablesSinceLastEod().reduce(function (sum, t) {
+        return sum + tableOutstanding(t);
       }, 0);
     }
 
@@ -94,6 +113,8 @@
       closedTablesSinceLastEod: closedTablesSinceLastEod,
       myClosedTablesSinceLastEod: myClosedTablesSinceLastEod,
       dailyRevenue: dailyRevenue,
+      dailyCollectedRevenue: dailyCollectedRevenue,
+      dailyOutstandingAmount: dailyOutstandingAmount,
       dailyClosedCount: dailyClosedCount,
       dailyItemsSold: dailyItemsSold,
       dailyCancels: dailyCancels,

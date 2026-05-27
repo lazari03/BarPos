@@ -1,0 +1,39 @@
+{
+  "id": 1773763848063,
+  "day": "2026-03-17",
+  "createdAt": "3/17/2026, 5:10:48 PM",
+  "tablesClosed": 1,
+  "revenue": 25.5,
+  "paidRevenue": 25.5,
+  "grossRevenue": 25.5,
+  "outstandingAmount": 0,
+  "itemsSold": 3,
+  "cancels": 0,
+  "unpaidCount": 0,
+  "tables": [
+    {
+      "tableId": 5,
+      "table": "rt",
+      "total": 25.5,
+      "paid": 25.5,
+      "remaining": 0,
+      "status": "paid",
+      "payMethod": "cash",
+      "openedAt": "17:08",
+      "closedAt": "3/17/2026, 5:10:41 PM",
+      "timestamp": 1773763841169,
+      "items": [
+        {
+          "id": 21,
+          "pid": 18,
+          "name": "Aperol Spritz",
+          "price": 8.5,
+          "qty": 3,
+          "note": "",
+          "paidAmount": 25.5
+        }
+      ],
+      "owner": "admin"
+    }
+  ]
+}

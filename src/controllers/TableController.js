@@ -2,158 +2,245 @@
    TableController — HTTP handler for /tables endpoints
    =================================================================== */
 
+const { Roles, hasPermission } = require('../models/Roles');
+
 class TableController {
-  /** @param {import('../services/TableService')} service */
   constructor(service) {
     this._service = service;
   }
 
-  /** GET /tables */
-  getAll(req, res) { res.json(this._service.getAllTables()); }
+  _actor(req) {
+    if (req && req.auth && req.auth.username) return req.auth.username;
+    return req && req.body && req.body.user ? req.body.user : '';
+  }
 
-  /** GET /tables/open */
-  getOpen(req, res) { res.json(this._service.getOpenTables()); }
+  _role(req) {
+    if (req && req.auth && req.auth.role) return req.auth.role;
+    return '';
+  }
 
-  /** GET /tables/:id */
-  getById(req, res) {
-    const t = this._service.getTable(parseInt(req.params.id));
+  _requirePermission(req, res, permission, message) {
+    const role = this._role(req);
+    if (role && hasPermission(role, permission)) return true;
+    res.status(403).json({ error: message || 'Nuk ke leje për këtë veprim.' });
+    return false;
+  }
+
+  _canViewTable(req, table) {
+    if (!table) return false;
+    const role = this._role(req);
+    if (role && hasPermission(role, 'VIEW_ALL_TABLES')) return true;
+    if (!(role && hasPermission(role, 'VIEW_OWN_TABLES'))) return false;
+    const actor = this._actor(req);
+    return !!actor && table.owner === actor;
+  }
+
+  _visibleTables(req, tables) {
+    const role = this._role(req);
+    if (role && hasPermission(role, 'VIEW_ALL_TABLES')) return tables;
+    if (!(role && hasPermission(role, 'VIEW_OWN_TABLES'))) return [];
+    const actor = this._actor(req);
+    if (!actor) return [];
+    return (tables || []).filter((table) => table.owner === actor);
+  }
+
+  async getAll(req, res) {
+    res.json(this._visibleTables(req, await this._service.getAllTables()));
+  }
+
+  async getOpen(req, res) {
+    res.json(this._visibleTables(req, await this._service.getOpenTables()));
+  }
+
+  async getById(req, res) {
+    const t = await this._service.getTable(parseInt(req.params.id));
     if (!t) return res.status(404).json({ error: 'Table not found' });
+    if (!this._canViewTable(req, t)) return res.status(403).json({ error: 'Nuk ke leje për këtë tavolinë.' });
     res.json(t);
   }
 
-  /** POST /tables */
-  create(req, res) {
+  async create(req, res) {
     const { name, owner, area, capacity } = req.body;
     if (!name) return res.status(400).json({ error: 'name required' });
-    res.status(201).json(this._service.createTable({ name, owner, area, capacity }));
+    if (!this._requirePermission(req, res, 'CREATE_TABLE', 'Nuk ke leje të hapësh tavolina.')) return;
+    res.status(201).json(await this._service.createTable({ name, owner: owner || this._actor(req), area, capacity }));
   }
 
-  /** PUT /tables/:id */
-  update(req, res) {
-    const t = this._service.updateTable(parseInt(req.params.id), req.body);
+  async update(req, res) {
+    const tableId = parseInt(req.params.id);
+    const current = await this._service.getTable(tableId);
+    if (!current) return res.status(404).json({ error: 'Table not found' });
+    if (!this._service.canManageTable(current, this._actor(req))) {
+      return res.status(403).json({ error: 'Vetëm pronari i tavolinës ose admini mund ta ndryshojë.' });
+    }
+    const t = await this._service.updateTable(tableId, req.body, this._actor(req));
     if (!t) return res.status(404).json({ error: 'Table not found' });
     res.json(t);
   }
 
-  /** POST /tables/:id/items */
-  addItem(req, res) {
-    const { product, user } = req.body;
+  async addItem(req, res) {
+    const { product } = req.body;
     if (!product || !product.id) return res.status(400).json({ error: 'product required' });
-    const order = this._service.addItem(parseInt(req.params.id), product, user);
+    if (!this._requirePermission(req, res, 'ADD_ITEM', 'Nuk ke leje të shtosh artikuj.')) return;
+    const order = await this._service.addItem(parseInt(req.params.id), product, this._actor(req));
     res.status(201).json(order);
   }
 
-  /** GET /tables/:id/orders */
-  getOrders(req, res) {
-    res.json(this._service.getOrders(parseInt(req.params.id)));
+  async getOrders(req, res) {
+    const table = await this._service.getTable(parseInt(req.params.id));
+    if (!table) return res.status(404).json({ error: 'Table not found' });
+    if (!this._canViewTable(req, table)) return res.status(403).json({ error: 'Nuk ke leje për këtë tavolinë.' });
+    res.json(await this._service.getOrders(parseInt(req.params.id)));
   }
 
-  /** PUT /orders/:id/qty */
-  changeQty(req, res) {
-    const { delta, user } = req.body;
-    const result = this._service.changeQty(parseInt(req.params.id), delta, user);
+  async changeQty(req, res) {
+    const { delta } = req.body;
+    if (typeof delta !== 'number') return res.status(400).json({ error: 'delta required' });
+    const permission = delta < 0 ? 'DECREASE_QTY' : 'ADD_ITEM';
+    const message = delta < 0 ? 'Nuk ke leje të ulësh sasinë.' : 'Nuk ke leje të shtosh artikuj.';
+    if (!this._requirePermission(req, res, permission, message)) return;
+    const result = await this._service.changeQty(parseInt(req.params.id), delta, this._actor(req));
     res.json({ ok: true, order: result });
   }
 
-  /** DELETE /orders/:id */
-  removeItem(req, res) {
-    const ok = this._service.removeItem(parseInt(req.params.id), req.body.user);
+  async removeItem(req, res) {
+    if (!this._requirePermission(req, res, 'CANCEL_ITEM', 'Nuk ke leje të anulosh artikuj.')) return;
+    const ok = await this._service.removeItem(parseInt(req.params.id), this._actor(req));
     res.json({ ok });
   }
 
-  /** POST /tables/:id/pay */
-  pay(req, res) {
+  async pay(req, res) {
     const { method, amount } = req.body;
     const tid = parseInt(req.params.id);
-    let result;
-    if (amount !== undefined) {
-      result = this._service.payPartial(tid, parseFloat(amount));
-    } else {
-      result = this._service.payFull(tid, method);
-    }
+    const permission = amount !== undefined ? 'PAY_PARTIAL' : 'PAY_FULL';
+    const message = amount !== undefined ? 'Nuk ke leje për pagesë të pjesshme.' : 'Nuk ke leje për pagesë.';
+    if (!this._requirePermission(req, res, permission, message)) return;
+    const actor = this._actor(req);
+    const result = amount !== undefined
+      ? await this._service.payPartial(tid, parseFloat(amount), actor)
+      : await this._service.payFull(tid, method, actor);
     if (!result) return res.status(404).json({ error: 'Table not found' });
     res.json(result);
   }
 
-  /** POST /tables/:id/reset-payment */
-  resetPayment(req, res) {
-    const t = this._service.resetPayment(parseInt(req.params.id));
+  async resetPayment(req, res) {
+    if (!this._requirePermission(req, res, 'RESET_PAYMENT', 'Nuk ke leje të rivendosësh pagesën.')) return;
+    const t = await this._service.resetPayment(parseInt(req.params.id), this._actor(req));
     if (!t) return res.status(404).json({ error: 'Table not found' });
     res.json(t);
   }
 
-  /** POST /tables/:id/transfer */
-  transfer(req, res) {
-    const { newOwner, user } = req.body;
+  async transfer(req, res) {
+    const { newOwner } = req.body;
     if (!newOwner) return res.status(400).json({ error: 'newOwner required' });
-    const t = this._service.transferTable(parseInt(req.params.id), newOwner, user);
+    if (this._role(req) !== Roles.ADMIN) return res.status(403).json({ error: 'Vetëm admini mund ta transferojë tavolinën.' });
+    const t = await this._service.transferTable(parseInt(req.params.id), newOwner, this._actor(req));
     if (!t) return res.status(404).json({ error: 'Table not found or not open' });
     res.json(t);
   }
 
-  /** POST /tables/:id/close */
-  close(req, res) {
-    const { user } = req.body;
-    const entry = this._service.closeTable(parseInt(req.params.id), user);
+  async merge(req, res) {
+    const { toTableId } = req.body;
+    if (!toTableId) return res.status(400).json({ error: 'toTableId required' });
+    if (this._role(req) !== Roles.ADMIN) return res.status(403).json({ error: 'Vetëm admini mund të bashkojë tavolinat.' });
+    const result = await this._service.mergeTables(parseInt(req.params.id), parseInt(toTableId), this._actor(req));
+    if (!result) return res.status(400).json({ error: 'Bashkimi dështoi. Kontrollo që të dyja tavolinat janë të hapura dhe të ndryshme.' });
+    res.json(result);
+  }
+
+  async move(req, res) {
+    const { toTableId } = req.body;
+    if (!toTableId) return res.status(400).json({ error: 'toTableId required' });
+    if (this._role(req) !== Roles.ADMIN) return res.status(403).json({ error: 'Vetëm admini mund të transferojë tavolinën.' });
+    const result = await this._service.moveTable(parseInt(req.params.id), parseInt(toTableId), this._actor(req));
+    if (!result) return res.status(400).json({ error: 'Transferimi dështoi. Tavolina burimore duhet të jetë e hapur dhe ajo destinuese e lirë.' });
+    res.json(result);
+  }
+
+  async close(req, res) {
+    const tableId = parseInt(req.params.id);
+    const current = await this._service.getTable(tableId);
+    if (!current) return res.status(404).json({ error: 'Table not found' });
+    const actor = this._actor(req);
+    if (!this._service.canManageTable(current, actor)) return res.status(403).json({ error: 'Vetëm pronari i tavolinës ose admini mund ta mbyllë.' });
+    const entry = await this._service.closeTable(tableId, actor);
     if (!entry) return res.status(404).json({ error: 'Table not found' });
     res.json(entry);
   }
 
-  /** POST /tables/:id/close-unpaid */
-  closeUnpaid(req, res) {
-    const { description, user } = req.body;
+  async closeUnpaid(req, res) {
+    const { description } = req.body;
     if (!description) return res.status(400).json({ error: 'description required' });
-    const entry = this._service.closeTableUnpaid(parseInt(req.params.id), description, user);
+    const tableId = parseInt(req.params.id);
+    const current = await this._service.getTable(tableId);
+    if (!current) return res.status(404).json({ error: 'Table not found' });
+    const actor = this._actor(req);
+    if (!this._service.canManageTable(current, actor)) return res.status(403).json({ error: 'Vetëm pronari i tavolinës ose admini mund ta mbyllë.' });
+    const entry = await this._service.closeTableUnpaid(tableId, description, actor);
     if (!entry) return res.status(404).json({ error: 'Table not found' });
     res.json(entry);
   }
 
-  /** GET /tables/:id/total */
-  getTotal(req, res) {
+  async getTotal(req, res) {
     const tid = parseInt(req.params.id);
-    res.json({ total: this._service.tableTotal(tid), status: this._service.tableStatus(tid) });
+    const table = await this._service.getTable(tid);
+    if (!table) return res.status(404).json({ error: 'Table not found' });
+    if (!this._canViewTable(req, table)) return res.status(403).json({ error: 'Nuk ke leje për këtë tavolinë.' });
+    res.json({ total: await this._service.tableTotal(tid), status: await this._service.tableStatus(tid) });
   }
 
-  /** POST /end-of-day */
-  endOfDay(req, res) {
-    const { user } = req.body;
-    const results = this._service.endOfDay(user);
+  async endOfDay(req, res) {
+    if (this._role(req) !== Roles.ADMIN) return res.status(403).json({ error: 'Vetëm admini lejohet.' });
+    const results = await this._service.endOfDay(this._actor(req));
     res.json({ ok: true, closed: results });
   }
 
-  /** POST /full-reset */
-  fullReset(req, res) {
-    const { user } = req.body;
-    this._service.fullReset(user);
+  async fullReset(req, res) {
+    if (this._role(req) !== Roles.ADMIN) return res.status(403).json({ error: 'Vetëm admini lejohet.' });
+    await this._service.fullReset(this._actor(req));
     res.json({ ok: true });
   }
 
-  /* ── Archive / Unpaid / Stats ─────────────────────────────────── */
+  async getArchive(req, res) {
+    if (!this._requirePermission(req, res, 'VIEW_ARCHIVE', 'Nuk ke leje për arkivën.')) return;
+    res.json(await this._service.getArchive());
+  }
 
-  getArchive(req, res) { res.json(this._service.getArchive()); }
-  getArchiveDays(req, res) { res.json(this._service.getArchiveDays()); }
-  getArchiveByDay(req, res) { res.json(this._service.getArchiveByDay(req.params.day)); }
+  async getArchiveDays(req, res) {
+    if (!this._requirePermission(req, res, 'VIEW_ARCHIVE', 'Nuk ke leje për arkivën.')) return;
+    res.json(await this._service.getArchiveDays());
+  }
 
-  getUnpaid(req, res) { res.json(this._service.getUnpaid()); }
-  resolveUnpaid(req, res) {
-    const { user } = req.body;
-    const entry = this._service.resolveUnpaid(parseInt(req.params.id), user);
+  async getArchiveByDay(req, res) {
+    if (!this._requirePermission(req, res, 'VIEW_ARCHIVE', 'Nuk ke leje për arkivën.')) return;
+    res.json(await this._service.getArchiveByDay(req.params.day));
+  }
+
+  async getUnpaid(req, res) {
+    if (!this._requirePermission(req, res, 'RESOLVE_UNPAID', 'Nuk ke leje për faturat e papaguara.')) return;
+    res.json(await this._service.getUnpaid());
+  }
+
+  async resolveUnpaid(req, res) {
+    if (!this._requirePermission(req, res, 'RESOLVE_UNPAID', 'Nuk ke leje të zgjidhësh faturat e papaguara.')) return;
+    const entry = await this._service.resolveUnpaid(parseInt(req.params.id), this._actor(req));
     if (!entry) return res.status(404).json({ error: 'Entry not found' });
     res.json(entry);
   }
 
-  getDailyStats(req, res) {
+  async getDailyStats(req, res) {
+    if (!this._requirePermission(req, res, 'VIEW_DAILY_REPORT', 'Nuk ke leje për raportin ditor.')) return;
     res.json({
-      revenue: this._service.dailyRevenue(),
-      closedCount: this._service.dailyClosedCount(),
-      itemsSold: this._service.dailyItemsSold(),
-      closedTables: this._service.todayClosedTables()
+      revenue: await this._service.dailyRevenue(),
+      closedCount: await this._service.dailyClosedCount(),
+      itemsSold: await this._service.dailyItemsSold(),
+      closedTables: await this._service.todayClosedTables()
     });
   }
 
-  getLogs(req, res) {
-    const logRepo = this._service._logs; // accessible through service
-    res.json(logRepo.getAll());
+  async getLogs(req, res) {
+    if (!this._requirePermission(req, res, 'VIEW_LOG', 'Nuk ke leje për regjistrin.')) return;
+    res.json(await this._service.getLogs());
   }
 }
 

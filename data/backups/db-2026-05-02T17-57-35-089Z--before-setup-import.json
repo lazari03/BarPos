@@ -1,0 +1,212 @@
+{
+  "version": 1777744363167,
+  "state": {
+    "tables": [
+      {
+        "id": 2,
+        "name": "1",
+        "open": true,
+        "paid": "0.00",
+        "at": "15:05",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 2
+      },
+      {
+        "id": 1,
+        "name": "1",
+        "open": false,
+        "paid": "0.00",
+        "at": "15:05",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "outside",
+        "capacity": 4,
+        "slotId": 1
+      }
+    ],
+    "orders": [],
+    "products": [
+      {
+        "id": 1,
+        "name": "Kafe",
+        "cat": "Kafe",
+        "price": "80.00",
+        "trackInventory": true
+      }
+    ],
+    "slots": [],
+    "ntid": 3,
+    "noid": 2,
+    "npid": 2,
+    "nbid": 5,
+    "nslid": 1,
+    "cur": null,
+    "mod": null,
+    "epid": null
+  },
+  "archive": {
+    "2026-05-02": [
+      {
+        "paid": 0,
+        "items": [],
+        "owner": "admin",
+        "table": "1",
+        "total": 0,
+        "status": "empty",
+        "tableId": 1,
+        "closedAt": "5/2/2026, 3:05:23 PM",
+        "openedAt": "15:05",
+        "payMethod": "cash",
+        "remaining": 0,
+        "timestamp": 1777727123696
+      }
+    ]
+  },
+  "log": [
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 4:40:41 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777732841876
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": 80,
+        "product": "Kafe",
+        "tableId": 2,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 3:30:54 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777728654226
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": 80,
+        "product": "Kafe",
+        "tableId": 2,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 3:17:12 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777727832078
+    },
+    {
+      "data": {
+        "price": 80,
+        "category": "Kafe",
+        "productId": 1,
+        "productName": "Kafe",
+        "trackInventory": true
+      },
+      "time": "5/2/2026, 3:17:07 PM",
+      "type": "PRODUCT_CREATE",
+      "actor": "admin",
+      "timestamp": 1777727827635
+    },
+    {
+      "data": {
+        "to": "1",
+        "day": "2026-05-02",
+        "from": "d",
+        "owner": "admin",
+        "toArea": "inside",
+        "tableId": 2,
+        "fromArea": "inside"
+      },
+      "time": "5/2/2026, 3:05:38 PM",
+      "type": "TABLE_RENAME",
+      "actor": "admin",
+      "timestamp": 1777727138056
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 2,
+        "tableName": "d"
+      },
+      "time": "5/2/2026, 3:05:30 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777727130955
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "paid": 0,
+        "owner": "admin",
+        "total": 0,
+        "method": "cash",
+        "tableId": 1,
+        "remaining": 0,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 3:05:23 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1777727123697
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 1,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 3:05:15 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777727115852
+    },
+    {
+      "data": {
+        "barName": "No.22"
+      },
+      "time": "5/2/2026, 2:56:19 PM",
+      "type": "BAR_NAME_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777726579351
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 2:56:10 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777726570861
+    }
+  ],
+  "unpaid": [],
+  "waiters": [],
+  "eodReports": [],
+  "inventory": [],
+  "settings": {
+    "inventoryEnabled": false,
+    "mapLocked": true,
+    "barName": "No.22",
+    "areas": null,
+    "restoreContext": {
+      "nbid": 5,
+      "noid": 2,
+      "npid": 2,
+      "ntid": 3,
+      "nslid": 1,
+      "slots": []
+    },
+    "waiterStoreMigrated": true
+  }
+}

@@ -5,11 +5,25 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node src/server.js"
+    "dev": "node src/server.js",
+    "app": "node scripts/start-pos.js",
+    "app:stop": "node scripts/stop-pos.js",
+    "reports:recover:scan": "node scripts/find-recoverable-reports.js"
   },
-  "keywords": ["pos", "bar", "restaurant", "point-of-sale"],
+  "keywords": [
+    "pos",
+    "bar",
+    "restaurant",
+    "point-of-sale"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
   }
 }

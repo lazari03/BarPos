@@ -1,34 +1,31 @@
-/* ===================================================================
-   LogRepository — Data-access for audit logs
-   =================================================================== */
+const Log = require('../models/Log');
 
 class LogRepository {
-  /** @param {import('../database/JsonDatabase')} db */
-  constructor(db) {
-    this._db = db;
+  constructor() {}
+
+  async getAll() {
+    const logs = await Log.findAll({ order: [['id', 'DESC']] });
+    return logs.map(l => l.data);
   }
 
-  getAll() {
-    return this._db.getCollection('logs') || [];
-  }
-
-  add(entry) {
-    const logs = this._db.getCollection('logs') || [];
-    logs.unshift(entry);
-    this._db.setCollection('logs', logs);
+  async add(entry, options = {}) {
+    await Log.create({ time: entry.time || new Date().toISOString(), data: entry }, options);
     return entry;
   }
 
-  getByDay(day) {
-    return this.getAll().filter(l => l.time && l.time.startsWith(day));
+  async getByDay(day) {
+    const { Op } = require('sequelize');
+    const logs = await Log.findAll({ where: { time: { [Op.like]: `${day}%` } } });
+    return logs.map(l => l.data);
   }
 
-  clear() {
-    this._db.setCollection('logs', []);
+  async clear(options = {}) {
+    await Log.destroy({ where: {}, ...options });
   }
 
-  setAll(logs) {
-    this._db.setCollection('logs', logs);
+  async setAll(logs, options = {}) {
+    await Log.destroy({ where: {}, ...options });
+    await Log.bulkCreate(logs.map(l => ({ time: l.time || '', data: l })), options);
   }
 }
 

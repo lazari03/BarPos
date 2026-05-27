@@ -1,7 +1,25 @@
 (function () {
   function num(v) { return Number(v || 0); }
+  function tracksProduct(product) {
+    if (!product) return false;
+    return product.trackInventory !== false;
+  }
+  function getProductById(deps, pid) {
+    return deps.getProducts().find(function (p) { return p.id === pid; }) || null;
+  }
 
   function createInventoryService(deps) {
+    function logInventoryChange(pid, field, value) {
+      if (!deps.logAction) return;
+      var product = deps.getProducts().find(function (p) { return p.id === pid; }) || null;
+      deps.logAction('INVENTORY_UPDATE', {
+        productId: pid,
+        productName: product ? product.name : '',
+        field: field,
+        value: value
+      });
+    }
+
     function ensureRows() {
       var inventory = deps.getInventory();
       var products = deps.getProducts();
@@ -9,6 +27,7 @@
       var beforeLen = inventory.length;
 
       products.forEach(function (p) {
+        if (!tracksProduct(p)) return;
         var row = inventory.find(function (r) { return r.pid === p.id; });
         if (!row) {
           inventory.push({ pid: p.id, qty: 0, minQty: 0, updatedAt: deps.dtStamp() });
@@ -20,7 +39,7 @@
       });
 
       inventory = inventory.filter(function (r) {
-        return products.some(function (p) { return p.id === r.pid; });
+        return products.some(function (p) { return p.id === r.pid && tracksProduct(p); });
       });
 
       if (inventory.length !== beforeLen) changed = true;
@@ -29,11 +48,13 @@
     }
 
     function getStockQty(pid) {
+      if (!tracksProduct(getProductById(deps, pid))) return 0;
       var row = deps.getInventory().find(function (r) { return r.pid === pid; });
       return row ? num(row.qty) : 0;
     }
 
     function getStockMinQty(pid) {
+      if (!tracksProduct(getProductById(deps, pid))) return 0;
       var row = deps.getInventory().find(function (r) { return r.pid === pid; });
       return row ? num(row.minQty) : 0;
     }
@@ -47,6 +68,7 @@
     }
 
     function updateQty(pid, value) {
+      if (!tracksProduct(getProductById(deps, pid))) return 0;
       var qty = parseFloat(value);
       if (isNaN(qty) || qty < 0) qty = 0;
       var inventory = deps.getInventory();
@@ -59,10 +81,12 @@
         row.updatedAt = deps.dtStamp();
       }
       deps.setInventory(inventory);
+      logInventoryChange(pid, 'qty', qty);
       return qty;
     }
 
     function updateMinQty(pid, value) {
+      if (!tracksProduct(getProductById(deps, pid))) return 0;
       var minQty = parseFloat(value);
       if (isNaN(minQty) || minQty < 0) minQty = 0;
       var inventory = deps.getInventory();
@@ -75,10 +99,12 @@
         row.updatedAt = deps.dtStamp();
       }
       deps.setInventory(inventory);
+      logInventoryChange(pid, 'minQty', minQty);
       return minQty;
     }
 
     function applyQtyDelta(pid, delta) {
+      if (!tracksProduct(getProductById(deps, pid))) return false;
       var inventory = deps.getInventory();
       var row = inventory.find(function (r) { return r.pid === pid; });
       if (!row) return false;
@@ -95,6 +121,7 @@
     }
 
     function restoreQty(pid, qty) {
+      if (!tracksProduct(getProductById(deps, pid))) return false;
       var inventory = deps.getInventory();
       var row = inventory.find(function (r) { return r.pid === pid; });
       if (!row) return false;

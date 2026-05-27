@@ -1,38 +1,26 @@
-  <!-- Admin Reset Waiter Password Modal -->
-  <div class="modal" id="m-resetwaiterpass" style="display:none">
-    <h3>Ndrysho Fjalëkalimin e Stafit</h3>
-    <p class="msub" id="resetwaiterpass-name">-</p>
-    <div class="mf">
-      <label>Fjalëkalimi i Ri</label>
-      <input type="password" id="resetwaiter-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
-    </div>
-    <div class="mf">
-      <label>Konfirmo Fjalëkalimin e Ri</label>
-      <input type="password" id="resetwaiter-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
-    </div>
-    <div id="resetwaiterpass-err" class="login-err"></div>
-    <div class="mbtns">
-      <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc" onclick="doAdminResetWaiterPass()">Ndrysho Fjalëkalimin</button>
-    </div>
-  </div>
 <!DOCTYPE html>
 <html lang="sq">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bar POS</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no"
+  >
+  <title id="dynamic-bar-title">Bar POS</title>
+  <script src="vendor/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
 </head>
 <body>
 
-<!-- Login Screen -->
 <div id="login-screen">
   <div class="login-box">
-    <div class="login-logo">RED CORNER</div>
-    <div class="login-sub">Bar POS — Hyr në sistem</div>
+    <div class="login-kicker"><span id="bar-name-login">Bar POS</span></div>
+    <h1 class="login-title">Hyr në sistem</h1>
+    <p class="login-note">Panel i errët dhe i pastër për tavolina, porosi, pagesa dhe kontroll ditor.</p>
+
     <div class="mf">
       <label>Përdoruesi</label>
       <input type="text" id="login-user" placeholder="Përdoruesi" autocomplete="username">
@@ -41,131 +29,151 @@
       <label>Fjalëkalimi</label>
       <input type="password" id="login-pass" placeholder="Fjalëkalimi" autocomplete="current-password">
     </div>
+
     <button class="login-btn" onclick="doLogin()">Hyr</button>
     <div id="login-err" class="login-err"></div>
   </div>
 </div>
+
 <div id="app" style="display:none">
-  <!-- Mobile Menu Button -->
-  <button id="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  <button id="mobile-menu-btn" onclick="toggleMobileMenu()">Menu</button>
   <div id="sb-overlay" onclick="toggleMobileMenu()"></div>
-  <!-- Order Notification Badge -->
   <div id="notify-badge" onclick="dismissNotify()"></div>
 
-  <!-- Mobile Bottom Nav -->
   <div id="mobile-nav">
-    <button class="mnav-btn" id="mnav-dash" onclick="goDash()"><span>▤</span>Paneli</button>
-    <button class="mnav-btn" id="mnav-unpaid" onclick="goUnpaid()"><span>⚠</span>Pa Paguar</button>
-    <button class="mnav-btn mnav-add" onclick="mOpen('tbl')"><span>+</span></button>
-    <button class="mnav-btn admin-only" id="mnav-prods" onclick="goProds()"><span>⊞</span>Produktet</button>
-    <button class="mnav-btn admin-only" id="mnav-settings" onclick="goSettings()"><span>⚙</span>Cilësimet</button>
+    <button class="mnav-btn" id="mnav-dash" onclick="goDash()"><span>▥</span>Paneli</button>
+    <button class="mnav-btn" id="mnav-unpaid" onclick="goUnpaid()"><span>◌</span>Borxhet</button>
+    <button class="mnav-btn mnav-add" onclick="mOpen('tbl')"><span>+</span>Hap</button>
+    <button class="mnav-btn admin-only" id="mnav-inventory" onclick="goInventory()"><span>◫</span>Inventar</button>
+    <button class="mnav-btn admin-only" id="mnav-settings" onclick="goSettings()"><span>⌘</span>Cilësimet</button>
     <button class="mnav-btn mnav-logout" onclick="doLogout()"><span>⏻</span>Dil</button>
   </div>
 
-  <!-- Sidebar -->
-  <div id="sb">
+  <aside id="sb">
     <div id="sb-logo">
-      <div class="logo-name">Bar POS</div>
-      <div class="logo-sub">Pikë Shitjeje</div>
+      <div class="logo-name" id="sidebar-bar-name">Bar POS</div>
+      <div class="logo-sub">POS</div>
     </div>
+
     <div class="sb-sec">
-      <div class="sb-lbl">Menu</div>
-      <button class="sb-btn act" id="nav-dash" onclick="goDash()"><span>▤</span> Paneli</button>
-      <button class="sb-btn" id="nav-unpaid" onclick="goUnpaid()"><span>⚠</span> Pa Paguar</button>
-      <button class="sb-btn admin-only" id="nav-prods" onclick="goProds()"><span>⊞</span> Produktet</button>
-      <button class="sb-btn admin-only" id="nav-waiters" onclick="goWaiters()"><span>👤</span> Stafi</button>
-      <button class="sb-btn admin-only" id="nav-archive" onclick="goArchive()"><span>📋</span> Arkiva</button>
-      <button class="sb-btn admin-only" id="nav-settings" onclick="goSettings()"><span>⚙</span> Cilësimet</button>
+      <div class="sb-lbl">Navigimi</div>
+      <button class="sb-btn act" id="nav-dash" onclick="goDash()"><span>▥</span>Paneli</button>
+      <button class="sb-btn" id="nav-unpaid" onclick="goUnpaid()"><span>◌</span>Pa Paguar</button>
+      <button class="sb-btn admin-only" id="nav-prods" onclick="goProds()"><span>▦</span>Produktet</button>
+      <button class="sb-btn admin-only" id="nav-inventory" onclick="goInventory()"><span>◫</span>Inventari</button>
+      <button class="sb-btn admin-only" id="nav-waiters" onclick="goWaiters()"><span>◐</span>Stafi</button>
+      <button class="sb-btn admin-only" id="nav-archive" onclick="goArchive()"><span>≣</span>Arkiva</button>
+      <button class="sb-btn admin-only" id="nav-settings" onclick="goSettings()"><span>⌘</span>Cilësimet</button>
     </div>
-    <div class="sb-sec"><div class="sb-lbl">Tavolinat</div></div>
+
+    <div class="sb-sec">
+      <div class="sb-lbl">Tavolinat</div>
+    </div>
     <div id="sb-tlist"></div>
-    <button id="sb-add" onclick="mOpen('tbl')">+ Tavolinë e Re</button>
+    <button id="sb-add" onclick="mOpen('tbl')">Tavolinë e Re</button>
+
     <div class="sb-bottom">
+      <div id="db-health" class="db-health" title="Database status"></div>
       <div id="sb-user" class="sb-user"></div>
       <button class="sb-logout" onclick="doLogout()">Dil</button>
     </div>
-  </div>
+  </aside>
 
-  <!-- Main Content -->
-  <div id="main">
-    <!-- Top Bar -->
+  <main id="main">
     <div id="topbar">
       <h1 id="tb-ttl">Paneli</h1>
+      <button id="tb-eod-btn" class="tb-eod-btn admin-only" onclick="mOpen('eod')" title="Mbyllje ditore" style="display:none">&#9654; Mbyllje</button>
+      <button id="tb-shift-btn" class="tb-eod-btn admin-only" onclick="mOpen('shift-close')" title="Mbyll Turnin" style="display:none">&#9654; Mbyll Turnin</button>
+      <button id="tb-restore-btn" class="tb-eod-btn admin-only" onclick="doRestoreCurrentDayState()" title="Rikthe Ditën Aktuale" style="display:none">&#8635; Rikthe</button>
+
+      <div class="topbar-stats">
+        <div class="ts admin-only">
+          <div class="v" id="ts-r">0.00</div>
+          <div class="l">Të Arkëtuara Sot</div>
+        </div>
+        <div class="ts">
+          <div class="v" id="ts-o">0</div>
+          <div class="l">Tavolina Hapur</div>
+        </div>
+        <div class="ts admin-only">
+          <div class="v" id="ts-u">0</div>
+          <div class="l">Pa Paguar</div>
+        </div>
+      </div>
+
+      <div id="tb-party-toggle" class="tb-party-toggle admin-only">
+        <span class="tb-party-lbl" id="tb-party-lbl">Party OFF</span>
+        <label class="party-switch">
+          <input type="checkbox" id="party-global-toggle" onchange="togglePartyMode(this.checked)">
+          <span class="party-switch-slider"></span>
+        </label>
+      </div>
+
+      <button id="tb-save-btn" class="tb-save-btn admin-only" onclick="doManualSave()" title="Ruaj të dhënat">&#128190; Ruaj</button>
+
+      <button id="tb-health-btn" class="tb-health-btn admin-only" onclick="openHealthCheck()" title="Health Check">
+        <span class="tb-health-dot" id="tb-health-dot"></span>
+        <span>Health</span>
+      </button>
+
       <button id="tb-logout" onclick="doLogout()" title="Dil">⏻</button>
-      <div class="ts admin-only"><div class="v" id="ts-r">0.00</div><div class="l">Të Ardhura Sot</div></div>
-      <div class="tdv admin-only"></div>
-      <div class="ts"><div class="v" id="ts-o">0</div><div class="l">Hapur</div></div>
-      <div class="tdv admin-only"></div>
-      <div class="ts admin-only"><div class="v" id="ts-u" style="color:var(--color-danger)">0</div><div class="l">Pa Paguar</div></div>
     </div>
-    <!-- Dashboard View -->
+
     <div id="v-dash" class="view act">
-      <div class="admin-only">
-        <div class="sec-t">Veprime të Shpejta</div>
-        <div class="tools admin-only">
-          <button class="toolbtn" onclick="goArchive()">📋 Arkiva</button>
-          <button class="toolbtn" onclick="showLog()">Regjistri</button>
-          <button class="toolbtn" style="background:var(--color-danger);color:var(--color-text)" onclick="mOpen('eod')">Mbyllje Ditore</button>
-          <button class="toolbtn" onclick="goSettings()">⚙ Cilësimet</button>
-        </div>
-      </div>
-      <div class="admin-only">
-        <div class="sec-t">Përmbledhje</div>
-        <div class="srow" id="srow"><div class="sc ca"><div class="sv">0</div><div class="sl">Tavolina të Hapura</div></div><div class="sc cg"><div class="sv">0.00</div><div class="sl">Të Ardhura të Paguara</div></div><div class="sc cy"><div class="sv">0.00</div><div class="sl">Pa Shlyer</div></div><div class="sc"><div class="sv">0</div><div class="sl">Produkte</div></div></div>
-      </div>
-      <div class="admin-only">
-        <div class="sec-t">Sot</div>
-        <div class="repbox">
-          <div class="repgrid" id="daily-grid"><div class="repc"><div class="rv">0.00</div><div class="rl">Të Ardhura të Mbyllura</div></div><div class="repc"><div class="rv">0</div><div class="rl">Tavolina të Mbyllura</div></div><div class="repc"><div class="rv">0</div><div class="rl">Artikuj të Shitur</div></div></div>
-          <div class="repnote" id="daily-note">Shifti: — · Të Ardhura në Shift: 0.00 · Artikuj të anuluar: 0</div>
-        </div>
-      </div>
-      <div style="margin-top:18px">
-        <div class="sec-t">Tavolina të Hapura</div>
+      <section class="dash-section">
+        <div class="sec-t dash-sec-hdr" id="tgrid-hdr">Tavolina</div>
         <div class="tgrid" id="tgrid"></div>
-      </div>
+      </section>
     </div>
-    <!-- Table View -->
+
     <div id="v-table" class="view">
-      <div id="prod-p">
+      <section id="prod-p">
         <div id="ph">
-          <h2 id="cur-tn">-</h2>
+          <div class="ph-title-row">
+            <h2 id="cur-tn">-</h2>
+            <button id="cur-tn-edit" type="button" onclick="openRenameTable()" aria-label="Riemërto tavolinën" title="Riemërto tavolinën" style="display:none">
+              <span aria-hidden="true">&#9998;</span>
+            </button>
+          </div>
           <div class="sub" id="cur-ts">Zgjidh produktet për të shtuar</div>
         </div>
         <div id="psw">
           <input type="text" id="psearch" placeholder="Kërko produkte..." oninput="rGrid()">
         </div>
+        <div id="pcats"></div>
         <div id="pgrid"></div>
-      </div>
-      <div id="bill-p">
-        <div id="bh"><h3>Fatura</h3></div>
+      </section>
+
+      <aside id="bill-p">
+        <div id="bh">
+          <h3>Faturë</h3>
+        </div>
         <div id="olist"></div>
         <div id="btots"></div>
         <div id="paybtns">
-          <button class="pybtn py-full" onclick="doPaidFull()">Paguar Cash</button>
-          <button class="pybtn py-pos" onclick="doPaidPOS()">Paguar me POS</button>
-          <button class="pybtn py-split" onclick="mOpen('split')">Nda Faturën</button>
-          <button class="pybtn py-part" onclick="mOpen('part')">Pagesë e Pjesshme</button>
-          <button class="pybtn py-rst admin-only" onclick="doReset()">Rikthe Pa Paguar</button>
-          <button class="pybtn py-transfer admin-only" onclick="doTransfer()">Transfero Tavolinën</button>
-          <button class="pybtn py-prn" onclick="printBill()">Printo Faturën</button>
+          <button class="pybtn py-full" onclick="openPayModal()">Paguaj</button>
+          <button class="pybtn py-split" onclick="mOpen('split')">Nda sipas Artikujve</button>
+          <button class="pybtn py-rst admin-only" onclick="doReset()">Anulo Pagesën</button>
+          <button class="pybtn py-transfer admin-only" onclick="doTransfer()">Transfero</button>
+          <button class="pybtn py-merge admin-only" onclick="doMerge()">Bashko</button>
+          <button class="pybtn py-prn" onclick="printBill()">Printo</button>
+          <button class="pybtn py-prn py-prn-portal" onclick="printBillPortal()">Printo+</button>
           <button class="pybtn py-cls" onclick="doClose()">Mbyll Tavolinën</button>
         </div>
-      </div>
+      </aside>
     </div>
-    <!-- Unpaid View -->
+
     <div id="v-unpaid" class="view">
-      <div class="ptool">
-        <h2>Fatura Pa Paguar</h2>
-      </div>
+      <div class="ptool"><h2>Fatura Pa Paguar</h2></div>
       <div id="unpaid-list" class="unpaid-list"></div>
     </div>
 
-    <!-- Waiters Management View (admin only) -->
     <div id="v-waiters" class="view admin-only">
       <div class="ptool">
         <h2>Menaxhimi i Stafit</h2>
-        <button class="btn-add" onclick="mOpen('waiter')">+ Shto Stafin</button>
+        <div class="ptool-actions">
+          <button class="btn-add" onclick="mOpen('waiter')">Shto Stafin</button>
+        </div>
       </div>
       <div id="wtable">
         <div class="pt-h">
@@ -174,147 +182,349 @@
         <div id="wlist"></div>
       </div>
     </div>
-    <!-- Products View -->
+
     <div id="v-prods" class="view">
       <div class="ptool">
         <h2>Katalogu i Produkteve</h2>
-        <button class="btn-add" onclick="mOpen('prod')">+ Shto Produkt</button>
-        <button class="btn-imp" onclick="document.getElementById('csv-file').click()">Importo CSV</button>
-        <button class="btn-imp" onclick="exportProducts()">Eksporto Produktet</button>
-        <button class="btn-imp" id="btn-prod-select" onclick="toggleProductSelectMode()">Zgjidh</button>
-        <button class="btn-imp" id="btn-prod-del-sel" style="display:none;background:var(--color-danger);color:var(--color-text)" onclick="deleteSelectedProducts()">Fshi të Zgjedhurat (0)</button>
-        <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="importCSV(this)">
+        <div class="ptool-actions">
+          <button class="btn-add" onclick="mOpen('prod')">Shto Produkt</button>
+          <button class="btn-imp" onclick="document.getElementById('csv-file').click()">Importo CSV</button>
+          <button class="btn-imp" onclick="exportProducts()">Eksporto Produktet</button>
+          <button class="btn-imp" id="btn-prod-select" onclick="toggleProductSelectMode()">Zgjidh</button>
+          <button class="btn-imp btn-imp-danger" id="btn-prod-del-sel" style="display:none" onclick="deleteSelectedProducts()">Fshi të Zgjedhurat (0)</button>
+          <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="importCSV(this)">
+        </div>
       </div>
       <div id="ptable">
         <div class="pt-h">
-          <span>Produkti</span><span>Kategoria</span><span>Çmimi</span><span>Veprime</span>
+          <span>Produkti</span><span>Kategoria</span><span>Çmimi</span><span>Çmimi Party</span><span>Veprime</span>
+        </div>
+        <div class="prod-search-row">
+          <input type="text" id="prod-search" placeholder="Kërko produkt ose kategori..." oninput="rProds()">
+          <button class="btn-imp" onclick="clearProductSearch()">Pastro</button>
         </div>
         <div id="plist"></div>
       </div>
     </div>
 
-    <!-- Archive View (admin only) -->
-    <div id="v-archive" class="view admin-only">
+    <div id="v-inventory" class="view admin-only">
       <div class="ptool">
-        <h2>Arkiva</h2>
-        <div class="arch-search-bar">
-          <input type="date" id="arch-date-from" onchange="rArchivePage()">
-          <span style="color:var(--color-text-muted)">deri</span>
-          <input type="date" id="arch-date-to" onchange="rArchivePage()">
-          <select id="arch-period" onchange="applyArchivePeriod()">
-            <option value="">Periudha</option>
-            <option value="7">7 ditë</option>
-            <option value="30">30 ditë</option>
-            <option value="60">60 ditë</option>
-            <option value="90">90 ditë</option>
-            <option value="365">1 vit</option>
-          </select>
-          <button class="btn-imp" onclick="rArchivePage()">Kërko</button>
-          <button class="btn-imp" onclick="exportArchiveFiltered()">Eksporto XLSX</button>
-          <button class="btn-imp" onclick="clearArchiveFilter()">Pastro</button>
+        <h2>Inventari</h2>
+        <div class="ptool-actions">
+          <button class="toolbtn" id="inv-page-toggle-btn" onclick="toggleInventoryEnabled()">Aktivizo Inventarin</button>
         </div>
       </div>
-      <div id="arch-stats" class="arch-stats-bar"></div>
-      <div id="arch-day-tabs" class="arch-days"></div>
-      <div id="arch-content" class="arch-list"></div>
+
+      <div class="inventory-overview" id="inventory-overview"></div>
+
+      <div class="inventory-toolbar">
+        <input type="text" id="inventory-search" placeholder="Kërko produkt ose kategori..." oninput="setInventorySearch(this.value)">
+        <select id="inventory-filter" onchange="setInventoryFilter(this.value)">
+          <option value="all">Të gjitha</option>
+          <option value="out">Pa stok</option>
+          <option value="low">Stok i ulët</option>
+          <option value="ok">Në rregull</option>
+        </select>
+        <button class="toolbtn" onclick="clearInventoryFilters()">Pastro filtrat</button>
+      </div>
+
+      <div id="inventory-page-note" class="inventory-note"></div>
+      <div class="inventory-layout">
+        <div id="inventory-page-list" class="inventory-page-list"></div>
+        <aside class="inventory-side-panel">
+          <div class="inventory-side-title">Stok i ulët</div>
+          <div class="inventory-side-sub">Rimbush shpejt produktet që duhen porositur.</div>
+          <div id="inventory-low-list" class="inventory-low-list"></div>
+        </aside>
+      </div>
     </div>
 
-    <!-- Settings View (admin only) -->
+    <div id="v-archive" class="view admin-only">
+
+      <div class="arch-toolbar">
+        <div class="arch-presets">
+          <button class="arch-preset" data-days="1" onclick="setArchivePreset(1)">Sot</button>
+          <button class="arch-preset" data-days="7" onclick="setArchivePreset(7)">7 Ditë</button>
+          <button class="arch-preset" data-days="30" onclick="setArchivePreset(30)">30 Ditë</button>
+          <button class="arch-preset" data-days="90" onclick="setArchivePreset(90)">3 Muaj</button>
+        </div>
+        <div class="arch-daterange">
+          <input class="arch-date-inp" type="date" id="arch-date-from" onchange="_archPresetClear(); rArchivePage()" title="Nga data">
+          <span class="arch-range-sep">→</span>
+          <input class="arch-date-inp" type="date" id="arch-date-to" onchange="_archPresetClear(); rArchivePage()" title="Deri në datë">
+        </div>
+        <div class="arch-toolbar-actions">
+          <button class="toolbtn" onclick="exportArchiveFiltered()">XLSX</button>
+          <button class="toolbtn" onclick="printAllArchive()">Printo</button>
+        </div>
+      </div>
+
+      <div id="arch-stats" class="arch-stats-bar"></div>
+      <div class="arch-nav">
+        <div id="arch-view-tabs" style="display:none"></div>
+        <div id="arch-day-tabs" class="arch-days"></div>
+      </div>
+      <div id="arch-content" class="arch-list"></div>
+    </div>
     <div id="v-settings" class="view admin-only">
       <div class="ptool"><h2>Cilësimet</h2></div>
 
-      <!-- Change Password Section -->
-      <div class="settings-section">
-        <div class="settings-title">🔒 Ndrysho Fjalëkalimin</div>
-        <div class="settings-card">
-          <div class="mf">
-            <label>Fjalëkalimi Aktual</label>
-            <input type="password" id="set-cur-pass" placeholder="Fjalëkalimi aktual">
+      <!-- Tab bar -->
+      <div class="stab-bar">
+        <button class="stab active" data-tab="stab-config"   onclick="openStab(this)">Konfigurimi</button>
+        <button class="stab"        data-tab="stab-account"  onclick="openStab(this)">Llogaria</button>
+        <button class="stab"        data-tab="stab-reports"  onclick="openStab(this)">Raportet</button>
+        <button class="stab"        data-tab="stab-analytics" onclick="openStab(this)">Analitika</button>
+        <button class="stab"        data-tab="stab-system"   onclick="openStab(this)">Sistemi</button>
+      </div>
+
+      <!-- ── Tab 1: Konfigurimi ────────────────────────────── -->
+      <div id="stab-config" class="stab-panel">
+        <div class="stab-grid">
+          <div class="settings-section admin-only">
+            <div class="settings-title">Ambientet</div>
+            <div class="settings-card">
+              <div id="areas-grid"></div>
+              <div class="settings-actions" style="margin-top:12px;display:flex;gap:8px;align-items:center">
+                <input type="text" id="in-area-label" placeholder="p.sh. Llogari, Ballkon..." maxlength="30" style="flex:1;min-width:0">
+                <button class="toolbtn" onclick="doAddArea()">+ Shto Ambient</button>
+              </div>
+            </div>
           </div>
-          <div class="mf">
-            <label>Fjalëkalimi i Ri</label>
-            <input type="password" id="set-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
+
+          <div class="settings-section admin-only">
+            <div class="settings-title">Tavolinat e Regjistruara</div>
+            <div class="settings-card">
+              <div id="slots-grid"></div>
+              <div class="settings-actions" style="margin-top:12px">
+                <button class="toolbtn" onclick="mOpenSlotAdd()">+ Shto Tavolinë</button>
+              </div>
+            </div>
           </div>
-          <div class="mf">
-            <label>Konfirmo Fjalëkalimin e Ri</label>
-            <input type="password" id="set-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
+
+          <div class="settings-section">
+            <div class="settings-title">Emri i barit në faturë</div>
+            <div class="settings-card">
+              <div class="mf">
+                <label>Emri i barit</label>
+                <input type="text" id="set-bar-name" placeholder="p.sh. Red Corner" maxlength="60"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();saveBarNameSettings();}">
+              </div>
+              <button class="toolbtn" onclick="saveBarNameSettings()">Ruaj Emrin e Barit</button>
+            </div>
           </div>
-          <button class="btn-change-pass" onclick="doChangePassword()">🔑 Ndrysho Fjalëkalimin</button>
+
+          <div class="settings-section admin-root-only">
+            <div class="settings-title">Fiskalizimi (easyPos)</div>
+            <div class="settings-card">
+              <div class="mf">
+                <label>URL i easyPos <span style="font-weight:400;color:var(--color-text-dim)">(p.sh. http://localhost:8099)</span></label>
+                <input type="text" id="set-fiscal-url" placeholder="http://localhost:8099" maxlength="200">
+              </div>
+              <div class="mf">
+                <label>Authorization String <span style="font-weight:400;color:var(--color-text-dim)">(nga easyPos Settings)</span></label>
+                <input type="password" id="set-fiscal-auth" placeholder="●●●●●●●●●●●●●●●●●●●●" maxlength="500">
+              </div>
+              <div class="settings-actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button class="toolbtn" onclick="saveFiscalConfig()">Ruaj Konfig.</button>
+                <button class="toolbtn" onclick="testFiscalConnection()">Test Lidhja</button>
+              </div>
+              <div id="fiscal-config-status" class="eod-report-meta" style="margin-top:10px"></div>
+            </div>
+          </div>
         </div>
       </div>
-      <!-- EOD Reports Section -->
-      <div class="settings-section">
-        <div class="settings-title">📋 Raportet e Mbylljeve Ditore</div>
-        <div class="settings-card">
-          <div id="eod-reports-list"></div>
-        </div>
-      </div>
-      <!-- Reports Section -->
-      <div class="settings-section">
-        <div class="settings-title">📊 Eksportet</div>
-        <div class="settings-card">
-          <div class="settings-actions">
-            <button class="toolbtn" onclick="showDailyReport()">Të Ardhurat Ditore</button>
-            <button class="toolbtn" onclick="exportExcel()">Eksporto Arkivën Excel</button>
-            <button class="toolbtn" onclick="exportProducts()">Eksporto Produktet</button>
+
+      <!-- ── Tab 2: Llogaria ───────────────────────────────── -->
+      <div id="stab-account" class="stab-panel" style="display:none">
+        <div class="stab-grid stab-grid-narrow">
+          <div class="settings-section">
+            <div class="settings-title">Ndrysho fjalëkalimin</div>
+            <div class="settings-card">
+              <div class="mf">
+                <label>Fjalëkalimi Aktual</label>
+                <input type="password" id="set-cur-pass" placeholder="Fjalëkalimi aktual">
+              </div>
+              <div class="mf">
+                <label>Fjalëkalimi i Ri</label>
+                <input type="password" id="set-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
+              </div>
+              <div class="mf">
+                <label>Konfirmo Fjalëkalimin e Ri</label>
+                <input type="password" id="set-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
+              </div>
+              <button class="btn-change-pass" onclick="doChangePassword()">Ndrysho Fjalëkalimin</button>
+            </div>
           </div>
         </div>
       </div>
-      <!-- Top Products Section -->
-      <div class="settings-section">
-        <div class="settings-title">🏆 Produktet Më të Shitura</div>
-        <div class="settings-card">
-          <div class="top-prod-controls">
-            <select id="top-prod-period" onchange="rTopProducts()">
-              <option value="today">Sot</option>
-              <option value="week">Javën e Fundit</option>
-              <option value="month">Muajin e Fundit</option>
-              <option value="all" selected>Të Gjitha Kohët</option>
-            </select>
+
+      <!-- ── Tab 3: Raportet ───────────────────────────────── -->
+      <div id="stab-reports" class="stab-panel" style="display:none">
+        <div class="stab-grid">
+          <div class="settings-section stab-col-full">
+            <div class="settings-title">Raportet e mbylljeve ditore</div>
+            <div class="settings-card">
+              <div id="eod-reports-list"></div>
+            </div>
           </div>
-          <div id="top-products-list"></div>
+          <div class="settings-section">
+            <div class="settings-title">Eksportet</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" onclick="showDailyReport()">Të Ardhurat Ditore</button>
+                <button class="toolbtn" onclick="exportExcel()">Eksporto Arkivën Excel</button>
+                <button class="toolbtn" onclick="exportProducts()">Eksporto Produktet</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <!-- Inventory Section -->
-      <div class="settings-section">
-        <div class="settings-title">📦 Inventari (Opsional)</div>
-        <div class="settings-card">
-          <div class="settings-actions" style="margin-bottom:10px">
-            <button class="toolbtn" id="inv-toggle-btn" onclick="toggleInventoryEnabled()">Aktivizo Inventarin</button>
+
+      <!-- ── Tab 4: Analitika ──────────────────────────────── -->
+      <div id="stab-analytics" class="stab-panel" style="display:none">
+        <div class="settings-section">
+          <div class="settings-title">Produktet më të shitura</div>
+          <div class="settings-card">
+            <div class="top-prod-controls">
+              <select id="top-prod-period" onchange="rTopProducts()">
+                <option value="today">Sot</option>
+                <option value="week">Javën e Fundit</option>
+                <option value="month">Muajin e Fundit</option>
+                <option value="all" selected>Të Gjitha Kohët</option>
+              </select>
+            </div>
+            <div id="top-products-list"></div>
           </div>
-          <div id="inventory-note" class="eod-report-meta" style="margin-bottom:8px"></div>
-          <div id="inventory-list"></div>
+        </div>
+        <div class="settings-section" style="margin-top:16px">
+          <div class="settings-title">Analitika</div>
+          <div class="settings-card">
+            <div class="top-prod-controls">
+              <select id="analytics-period" onchange="rAnalyticsSection()">
+                <option value="today">Sot</option>
+                <option value="week">Javën e Fundit</option>
+                <option value="month">Muajin e Fundit</option>
+                <option value="all" selected>Të Gjitha Kohët</option>
+              </select>
+            </div>
+            <div id="analytics-summary" class="analytics-summary"></div>
+            <div class="analytics-layout">
+              <div class="analytics-panel">
+                <div class="analytics-panel-head">Shitjet sipas stafit</div>
+                <div class="analytics-panel-sub">Kush ka mbyllur më shumë tavolina dhe faturim në periudhën e zgjedhur.</div>
+                <div id="analytics-staff-list"></div>
+              </div>
+              <div class="analytics-panel">
+                <div class="analytics-panel-head">Shitjet sipas orës</div>
+                <div class="analytics-panel-sub">Orët ku mbyllen më shumë shitje.</div>
+                <div id="analytics-hourly-chart"></div>
+              </div>
+              <div class="analytics-panel analytics-panel-wide">
+                <div class="analytics-panel-head">Trendi ditor</div>
+                <div class="analytics-panel-sub">Ecuria e faturimit për ditë në periudhën e zgjedhur.</div>
+                <div id="analytics-trend-chart"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <!-- Backups Section -->
-      <div class="settings-section">
-        <div class="settings-title">💾 Kopjet Rezervë</div>
-        <div class="settings-card">
-          <div class="settings-actions" style="margin-bottom:10px">
-            <button class="toolbtn" onclick="rBackups()">Rifresko Listën</button>
+
+      <!-- ── Tab 5: Sistemi ────────────────────────────────── -->
+      <div id="stab-system" class="stab-panel" style="display:none">
+        <div class="stab-grid">
+          <div class="settings-section">
+            <div class="settings-title">Inventari</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" onclick="goInventory()">Hap Inventarin</button>
+              </div>
+              <div id="inventory-note" class="eod-report-meta" style="margin-top:12px"></div>
+              <div id="inventory-summary-stats" class="inventory-summary-stats"></div>
+            </div>
           </div>
-          <div id="backup-list"></div>
-        </div>
-      </div>
-      <!-- System Operations Section -->
-      <div class="settings-section">
-        <div class="settings-title">⚠ Operacionet e Sistemit</div>
-        <div class="settings-card">
-          <div class="settings-actions">
-            <button class="toolbtn" style="background:var(--color-danger);color:var(--color-text)" onclick="mOpen('eod')">Mbyllje Ditore</button>
-            <button class="toolbtn" style="background:var(--color-surface-3);color:var(--color-danger);border:1px solid var(--color-danger)" onclick="doFullReset()">Reset Total</button>
+
+          <div class="settings-section">
+            <div class="settings-title">Kopjet rezervë</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" onclick="doCreateBackupNow()">+ Krijo Kopje Tani</button>
+              </div>
+              <div id="backup-picker-wrap" style="margin-top:12px">
+                <div style="font-size:11px;color:var(--color-text-dim);margin-bottom:6px">Rikthe gjendjen e mëparshme:</div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <select id="backup-dropdown" style="flex:1;min-width:0"><option value="">— Zgjidh kopje —</option></select>
+                  <button class="toolbtn" onclick="doRestoreSelected()">&#8617; Rikthe</button>
+                  <button class="toolbtn toolbtn-ghost-danger" onclick="doDeleteSelected()">Fshi</button>
+                </div>
+                <div id="backup-picker-meta" style="font-size:10px;color:var(--color-text-dim);margin-top:6px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-title">Operacionet e sistemit</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn toolbtn-danger" onclick="mOpen('eod')">Mbyllje Ditore</button>
+                <button class="toolbtn toolbtn-danger" onclick="mOpen('shift-close')">Mbyll Turnin</button>
+                <button class="toolbtn toolbtn-ghost-danger" onclick="doFullReset()">Reset Total</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section admin-root-only">
+            <div class="settings-title">Setup i Plotë</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" onclick="exportFullSetup()">Eksporto Setup-in e Plotë</button>
+                <button class="toolbtn" onclick="triggerFullSetupImport()">Importo Setup-in e Plotë</button>
+              </div>
+              <input type="file" id="setup-import-file" accept=".json,application/json" style="display:none" onchange="importFullSetupFile(this)">
+              <div class="eod-report-meta" style="margin-top:12px">
+                Eksport dhe import JSON për migrim në PC tjetër me produktet, stafin, inventarin, raportet dhe gjendjen aktuale.
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section admin-root-only">
+            <div class="settings-title">Diagnostika</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" onclick="exportSupportDiagnostics()">Eksporto Diagnostikën</button>
+              </div>
+              <div class="eod-report-meta" style="margin-top:12px">
+                Eksport JSON me log-et e serverit, ngrok, gjendjen e runtime-it, backup-et dhe përmbledhjen e të dhënave për support.
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </div>
-<!-- Modals -->
+
 <div id="mo">
-  <!-- New Table Modal -->
+  <!-- Health Check Modal -->
+  <div class="modal modal-health" id="m-health" style="display:none">
+    <div class="hc-header">
+      <h3 class="hc-title">&#128657; System Health Check</h3>
+      <div id="hc-overall" class="hc-overall"></div>
+    </div>
+    <div id="hc-checks" class="hc-checks">
+      <div class="hc-loading">Duke kontrolluar...</div>
+    </div>
+    <div class="hc-footer">
+      <span id="hc-timestamp" class="hc-ts"></span>
+      <div style="display:flex;gap:8px">
+        <button class="bc hc-rerun-btn" onclick="runHealthCheck()">&#8635; Riprovo</button>
+        <button class="bx" onclick="mClose()">Mbyll</button>
+      </div>
+    </div>
+  </div>
   <div class="modal" id="m-tbl" style="display:none">
-    <h3>Hap Tavolinë të Re</h3>
-    <p class="msub">Emëroje si të duash</p>
+    <h3 id="tbl-modal-title">Hap Tavolinë të Re</h3>
+    <p class="msub" id="tbl-modal-sub">Krijo një tavolinë të re dhe cakto zonën e saj.</p>
     <div class="mf">
       <label>Emri i Tavolinës</label>
       <input type="text" id="in-tn" placeholder="Tavolina 1, VIP, Tarracë..." maxlength="30">
@@ -331,13 +541,32 @@
     </div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc" onclick="doAddTable()">Hap Tavolinën</button>
+      <button class="bc" id="tbl-modal-submit" onclick="doSaveTable()">Hap Tavolinën</button>
     </div>
   </div>
-  <!-- Add Product Modal -->
+
+  <div class="modal" id="m-slot" style="display:none">
+    <h3 id="slot-modal-title">Regjistro Tavolinë</h3>
+    <p class="msub">Krijo një tavolinë të përhershme në hartë.</p>
+    <div class="mf">
+      <label>Emri i Tavolinës</label>
+      <input type="text" id="in-sl-name" placeholder="Tavolina 1, Tarracë 2..." maxlength="30">
+    </div>
+    <div class="mf">
+      <label>Zona</label>
+      <select id="in-sl-area">
+        <option value="inside">Brenda</option>
+      </select>
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc" id="slot-modal-submit" onclick="doSaveSlot()">Regjistro</button>
+    </div>
+  </div>
+
   <div class="modal" id="m-prod" style="display:none">
     <h3>Shto Produkt</h3>
-    <p class="msub">Disponohet menjëherë në të gjitha porositë</p>
+    <p class="msub">Produkti bëhet menjëherë i disponueshëm në porosi.</p>
     <div class="mf">
       <label>Emri i Produktit</label>
       <input type="text" id="in-pn" placeholder="p.sh. Mojito" maxlength="40">
@@ -347,15 +576,28 @@
       <input type="text" id="in-pc" list="product-categories" placeholder="p.sh. Birrë, Verë, Koktej" maxlength="40">
     </div>
     <div class="mf">
-      <label>Çmimi (EUR)</label>
-      <input type="number" id="in-pp" placeholder="0.00" step="0.50" min="0.01">
+      <label>Çmimi (LEK)</label>
+      <input type="text" id="in-pp" placeholder="p.sh. 350" inputmode="numeric" onblur="normalizeLekInputValue('in-pp')">
+      <div class="field-hint">Përdor vlerë të plotë në lekë (p.sh. 350).</div>
+    </div>
+    <div class="mf">
+      <label>Çmimi Party (LEK) <span style="font-weight:400;color:var(--color-text-dim)">opsional</span></label>
+      <input type="text" id="in-ppp" placeholder="p.sh. 500" inputmode="numeric" onblur="normalizeLekInputValue('in-ppp')">
+      <div class="field-hint">Nëse lihet bosh, përdoret koeficienti party aktiv.</div>
+    </div>
+    <div class="mf mf-check">
+      <label class="checkline">
+        <input type="checkbox" id="in-ptrack" checked>
+        <span>Ndjek inventarin</span>
+      </label>
+      <div class="checkhelp">Kur çaktivizohet, produkti mbetet aktiv për shitje por nuk futet te stok i ulët dhe nuk ndikon në inventar.</div>
     </div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
       <button class="bc" onclick="doAddProd()">Shto Produkt</button>
     </div>
   </div>
-  <!-- Edit Product Modal -->
+
   <div class="modal" id="m-editp" style="display:none">
     <h3>Ndrysho Produktin</h3>
     <p class="msub" id="ep-s">-</p>
@@ -368,50 +610,62 @@
       <input type="text" id="ep-c" list="product-categories" maxlength="40">
     </div>
     <div class="mf">
-      <label>Çmimi (EUR)</label>
-      <input type="number" id="ep-p" step="0.50" min="0.01">
+      <label>Çmimi (LEK)</label>
+      <input type="text" id="ep-p" inputmode="numeric" onblur="normalizeLekInputValue('ep-p')">
+      <div class="field-hint">Përdor vlerë të plotë në lekë (p.sh. 350).</div>
+    </div>
+    <div class="mf">
+      <label>Çmimi Party (LEK) <span style="font-weight:400;color:var(--color-text-dim)">opsional</span></label>
+      <input type="text" id="ep-pp" inputmode="numeric" onblur="normalizeLekInputValue('ep-pp')">
+      <div class="field-hint">Nëse lihet bosh, përdoret koeficienti party aktiv.</div>
+    </div>
+    <div class="mf mf-check">
+      <label class="checkline">
+        <input type="checkbox" id="ep-track">
+        <span>Ndjek inventarin</span>
+      </label>
+      <div class="checkhelp">Kur çaktivizohet, produkti mbetet aktiv për shitje por nuk futet te stok i ulët dhe nuk ndikon në inventar.</div>
     </div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
       <button class="bc" onclick="doEditProd()">Ruaj</button>
     </div>
   </div>
-  <!-- Partial Payment Modal -->
+
   <div class="modal" id="m-part" style="display:none">
     <h3>Pagesë e Pjesshme</h3>
-    <p class="msub">Sa po paguan klienti tani?</p>
+    <p class="msub">Regjistro shumën që po paguhet tani.</p>
     <div id="piw"></div>
     <div class="mf">
-      <label>Shuma e Paguar Tani (EUR)</label>
-      <input type="number" id="in-pa" placeholder="0.00" step="0.50" min="0.01">
+      <label>Shuma e Paguar Tani (LEK)</label>
+      <input type="text" id="in-pa" placeholder="p.sh. 1000" inputmode="numeric" onblur="normalizeLekInputValue('in-pa')">
+      <div class="field-hint">Shkruaj shumën në lekë. Shembull: 1000.</div>
     </div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
       <button class="bc" onclick="doPartial()">Regjistro Pagesën</button>
     </div>
   </div>
-  <!-- Split Bill Modal -->
-  <div class="modal" id="m-split" style="display:none">
-    <h3>Nda Faturën</h3>
-    <p class="msub">Shkruaj numrin e personave për të ndarë faturën</p>
+
+  <div class="modal wide" id="m-split" style="display:none">
+    <h3>Nda Faturën sipas Artikujve</h3>
+    <p class="msub">Zgjidh artikujt që po paguhen tani dhe kaloji te pagesa e pjesshme.</p>
     <div id="split-info"></div>
-    <div class="mf">
-      <label>Numri i Personave</label>
-      <input type="number" id="in-sp" placeholder="2" step="1" min="2" max="20" value="2">
-    </div>
+    <div id="split-items"></div>
     <div id="split-result"></div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc" onclick="doSplitCalc()">Llogarit</button>
+      <button class="bx" onclick="clearSplitSelection()">Pastro</button>
+      <button class="bc" onclick="applySplitSelectionToPartial()">Për Pagesë të Pjesshme</button>
     </div>
   </div>
-  <!-- Unpaid Description Modal -->
+
   <div class="modal" id="m-unpaid-desc" style="display:none">
     <h3>Mbyll si Pa Paguar</h3>
-    <p class="msub">Shkruaj përshkrimin (emri i personit ose shënim)</p>
+    <p class="msub">Shkruaj një përshkrim për faturën që mbetet e hapur.</p>
     <div id="unpaid-desc-info"></div>
     <div class="mf">
-      <label>Përshkrimi (i detyrueshëm)</label>
+      <label>Përshkrimi</label>
       <input type="text" id="in-unpaid-desc" placeholder="p.sh. Artani, Klienti me syze..." maxlength="80">
     </div>
     <div class="mbtns">
@@ -420,33 +674,32 @@
     </div>
   </div>
 
-  <!-- Add Staff Modal -->
-    <!-- Forced Password Change Modal (Waiter) -->
-    <div class="modal" id="m-forcepass" style="display:none">
-      <h3>Ndrysho Fjalëkalimin</h3>
-      <p class="msub">Duhet të vendosësh një fjalëkalim të ri për të vazhduar.</p>
-      <div class="mf">
-        <label>Fjalëkalimi i Ri</label>
-        <input type="password" id="force-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
-      </div>
-      <div class="mf">
-        <label>Konfirmo Fjalëkalimin e Ri</label>
-        <input type="password" id="force-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
-      </div>
-      <div id="forcepass-err" class="login-err"></div>
-      <div class="mbtns">
-        <button class="bc" onclick="doForcePasswordChange()">Ndrysho Fjalëkalimin</button>
-      </div>
+  <div class="modal" id="m-forcepass" style="display:none">
+    <h3>Ndrysho Fjalëkalimin</h3>
+    <p class="msub">Duhet të krijosh një fjalëkalim të ri për të vazhduar.</p>
+    <div class="mf">
+      <label>Fjalëkalimi i Ri</label>
+      <input type="password" id="force-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
     </div>
+    <div class="mf">
+      <label>Konfirmo Fjalëkalimin e Ri</label>
+      <input type="password" id="force-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
+    </div>
+    <div id="forcepass-err" class="login-err"></div>
+    <div class="mbtns">
+      <button class="bc" onclick="doForcePasswordChange()">Ndrysho Fjalëkalimin</button>
+    </div>
+  </div>
+
   <div class="modal" id="m-waiter" style="display:none">
     <h3>Shto Stafin</h3>
-    <p class="msub">Krijo llogari të re për stafin</p>
+    <p class="msub">Krijo një llogari të re për stafin e lokalit.</p>
     <div class="mf">
       <label>Emri i Plotë</label>
       <input type="text" id="in-wname" placeholder="p.sh. Ardi" maxlength="40">
     </div>
     <div class="mf">
-      <label>Përdoruesi (username)</label>
+      <label>Përdoruesi</label>
       <input type="text" id="in-wuser" placeholder="p.sh. ardi" maxlength="20">
     </div>
     <div class="mf">
@@ -469,36 +722,138 @@
     </div>
   </div>
 
-  <!-- End of Day Modal -->
-  <div class="modal" id="m-eod" style="display:none">
-    <h3>Mbyllje Ditore</h3>
-    <p class="msub">Kjo do mbyllë të gjitha tavolinat e hapura dhe do gjeneroj raportin ditor.</p>
-    <div id="eod-summary"></div>
+  <div class="modal" id="m-resetwaiterpass" style="display:none">
+    <h3>Ndrysho Fjalëkalimin e Stafit</h3>
+    <p class="msub" id="resetwaiterpass-name">-</p>
+    <div class="mf">
+      <label>Fjalëkalimi i Ri</label>
+      <input type="password" id="resetwaiter-new-pass" placeholder="Fjalëkalimi i ri (min 4 shkronja)">
+    </div>
+    <div class="mf">
+      <label>Konfirmo Fjalëkalimin e Ri</label>
+      <input type="password" id="resetwaiter-conf-pass" placeholder="Përsërit fjalëkalimin e ri">
+    </div>
+    <div id="resetwaiterpass-err" class="login-err"></div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc" style="background:var(--color-danger)" onclick="doEndOfDay()">Konfirmo Mbylljen</button>
+      <button class="bc" onclick="doAdminResetWaiterPass()">Ndrysho Fjalëkalimin</button>
     </div>
   </div>
 
-  <!-- Archive Modal -->
-  <div class="modal wide" id="m-archive" style="display:none">
-    <h3>Arkiva</h3>
-    <p class="msub">Tavolinat e mbyllura sipas ditës</p>
-    <div id="archive-days" class="arch-days"></div>
-    <div id="archive-list" class="arch-list"></div>
-    <div class="mbtns"><button class="bx" onclick="mClose()">Mbyll</button></div>
+  <div class="modal" id="m-eod" style="display:none">
+    <h3>Mbyllje Ditore</h3>
+    <p class="msub">Kjo do mbyllë tavolinat e hapura dhe do gjenerojë raportin ditor.</p>
+    <div id="eod-summary"></div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc bc-danger" onclick="doEndOfDay()">Konfirmo Mbylljen</button>
+    </div>
   </div>
 
-  <!-- Activity Log Modal -->
+  <div class="modal" id="m-shift-close" style="display:none">
+    <h3>Mbyll Turnin</h3>
+    <p class="msub">Kjo do mbyllë tavolinat e hapura dhe do gjenerojë raportin e turnit.</p>
+    <div id="shift-close-summary"></div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc bc-danger" onclick="doEndOfDay()">Konfirmo Mbylljen</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m-confirm" style="display:none">
+    <h3 id="confirm-title">Konfirmo Veprimin</h3>
+    <p class="msub" id="confirm-sub">Kontrollo veprimin para se të vazhdosh.</p>
+    <div id="confirm-copy" class="confirm-copy"></div>
+    <div class="mbtns">
+      <button class="bx" id="confirm-cancel" onclick="mClose()">Anulo</button>
+      <button class="bc" id="confirm-submit" onclick="doConfirmModal()">Vazhdo</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m-note" style="display:none">
+    <h3>Shënim Artikulli</h3>
+    <p class="msub" id="note-sub">Shto ose ndrysho shënimin për artikullin.</p>
+    <div class="mf">
+      <label>Shënimi</label>
+      <textarea id="note-input" rows="4" maxlength="160" placeholder="p.sh. pa akull, extra limon..."></textarea>
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc" onclick="saveOrderNote()">Ruaj Shënimin</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m-pay" style="display:none">
+    <h3>Metoda e Pagesës</h3>
+    <p class="msub" id="pay-modal-sub"></p>
+    <div class="pay-method-btns">
+      <button class="pay-method-btn pay-method-cash" onclick="doPayMethod('cash')">
+        <span class="pay-method-icon">💵</span>
+        <span>Cash</span>
+      </button>
+      <button class="pay-method-btn pay-method-card" onclick="doPayMethod('pos')">
+        <span class="pay-method-icon">💳</span>
+        <span>Kartë / POS</span>
+      </button>
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m-transfer" style="display:none">
+    <h3 id="transfer-title">Transfero Tavolinën</h3>
+    <p class="msub" id="transfer-sub"></p>
+    <div class="mf">
+      <label id="transfer-select-label">Zgjidh</label>
+      <select id="transfer-owner"></select>
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc" id="transfer-submit-btn" onclick="submitTransferModal()">Transfero</button>
+    </div>
+  </div>
+
+  <div class="modal" id="m-merge" style="display:none">
+    <h3>Bashko Tavolinën</h3>
+    <p class="msub" id="merge-sub">Artikujt e kësaj tavoline do bashkohen me tavolinën që zgjedh. Tavolina burim do lihet e lirë.</p>
+    <div class="mf">
+      <label>Bashko me Tavolinën</label>
+      <select id="merge-target"></select>
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc" onclick="submitMergeModal()">Bashko</button>
+    </div>
+  </div>
+
+  <div class="modal wide" id="m-archive" style="display:none">
+    <h3>Arkiva</h3>
+    <p class="msub">Tavolinat e mbyllura sipas ditës.</p>
+    <div id="archive-days" class="arch-days"></div>
+    <div id="archive-list" class="arch-list"></div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Mbyll</button>
+    </div>
+  </div>
+
   <div class="modal wide" id="m-log" style="display:none">
     <h3>Regjistri i Aktivitetit</h3>
-    <p class="msub">Artikujt e shtuar dhe anuluar me kohën përkatëse</p>
+    <p class="msub">Të gjitha veprimet e përdoruesve dhe operacionet kryesore të kryera në sistem.</p>
     <div id="log-list" class="log-list"></div>
-    <div class="mbtns"><button class="bx" onclick="mClose()">Mbyll</button></div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Mbyll</button>
+    </div>
   </div>
 </div>
 
 <div id="toast"></div>
+<div id="sync-health" style="display:none">
+  <div id="sync-health-text">Lidhja me serverin u ndërpre.</div>
+  <button id="sync-health-retry" type="button" onclick="retryAppConnection()">
+    Riprovo
+  </button>
+</div>
 
 <datalist id="product-categories">
   <option value="Birrë"></option>
@@ -511,16 +866,22 @@
   <option value="Tjetër"></option>
 </datalist>
 
+<script src="js/app/register-sw.js"></script>
 <script src="js/core/config.js"></script>
+<script src="js/core/locale.js"></script>
 <script src="js/core/utils.js"></script>
 <script src="js/services/session-stats.service.js"></script>
 <script src="js/services/archive.service.js"></script>
+<script src="js/services/payment-breakdown.service.js"></script>
 <script src="js/services/reporting.service.js"></script>
 <script src="js/services/inventory.service.js"></script>
 <script src="js/services/product.service.js"></script>
+<script src="js/services/fiscalization-adapter.service.js"></script>
+<script src="js/services/sync-merge.service.js"></script>
 <script src="js/features/reports/reports-ui.controller.js"></script>
 <script src="js/features/waiters/waiters.controller.js"></script>
 <script src="js/features/ui/ui.controller.js"></script>
+<script src="js/app/modules/system/sync-health.js"></script>
 <script src="js/app/modules/core/foundation.js"></script>
 <script src="js/app/modules/core/stats.js"></script>
 <script src="js/app/modules/dashboard/navigation-dashboard.js"></script>
@@ -528,7 +889,48 @@
 <script src="js/app/modules/products/products-modals-print.js"></script>
 <script src="js/app/modules/reports/eod-export.js"></script>
 <script src="js/app/modules/reports/archive-analytics.js"></script>
+<script src="js/app/modules/system/setup-export.js"></script>
+<script src="js/app/modules/system/fiscal-settings.js"></script>
+<script src="js/app/modules/system/support-export.js"></script>
 <script src="js/app/modules/system/admin-sync.js"></script>
+<script src="js/app/modules/system/health-check.js"></script>
 <script src="js/app.js"></script>
+<script src="js/app/modules/reports/archive-advanced.js"></script>
+<script>
+// Update all bar name UI elements dynamically
+function updateBarNameUI(barName) {
+  if (!barName) barName = 'Bar POS';
+  // Title
+  document.title = barName + ' POS';
+  var titleEl = document.getElementById('dynamic-bar-title');
+  if (titleEl) titleEl.textContent = barName + ' POS';
+  // Login
+  var loginEl = document.getElementById('bar-name-login');
+  if (loginEl) loginEl.textContent = barName + ' POS';
+  // Sidebar
+  var sidebarEl = document.getElementById('sidebar-bar-name');
+  if (sidebarEl) sidebarEl.textContent = barName;
+}
+// On load, fetch bar name from settings API or global state
+document.addEventListener('DOMContentLoaded', function() {
+  // Apply locale strings to all [data-i18n] elements
+  if (window.L) {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (window.L[key] !== undefined) el.textContent = window.L[key];
+    });
+  }
+  if (typeof getBarName === 'function') {
+    updateBarNameUI(getBarName());
+  } else if (window.settings && window.settings.barName) {
+    updateBarNameUI(window.settings.barName);
+  } else {
+    // Fallback: try fetch from /api/settings
+    fetch('/api/settings').then(r => r.json()).then(data => {
+      if (data && data.barName) updateBarNameUI(data.barName);
+    }).catch(() => {});
+  }
+});
+</script>
 </body>
 </html>

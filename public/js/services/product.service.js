@@ -1,7 +1,22 @@
 (function () {
+  function toLekAmount(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return NaN;
+    return Math.round(n);
+  }
+
+  function resolveTrackInventory(trackInventory, currentValue) {
+    if (trackInventory === undefined) return currentValue !== false;
+    return trackInventory !== false;
+  }
+
   function createProductService(deps) {
     var selectMode = false;
     var selectedProductIds = [];
+
+    function log(type, data) {
+      if (deps.logAction) deps.logAction(type, data);
+    }
 
     function getSelectionState() {
       return {
@@ -37,27 +52,44 @@
       return deps.getProducts().find(function (x) { return x.id === id; }) || null;
     }
 
-    function addProduct(name, category, price) {
+    function addProduct(name, category, price, trackInventory, partyPrice) {
+      var normalizedPrice = toLekAmount(price);
+      if (!normalizedPrice || normalizedPrice <= 0) return null;
+      var normalizedPartyPrice = toLekAmount(partyPrice);
       var products = deps.getProducts();
       var product = {
         id: deps.nextProductId(),
         name: name,
         cat: category,
-        price: price
+        price: normalizedPrice,
+        trackInventory: resolveTrackInventory(trackInventory, true)
       };
+      if (normalizedPartyPrice > 0) product.partyPrice = normalizedPartyPrice;
       products.push(product);
       deps.ensureInventoryRows();
       deps.saveToFile();
+      log('PRODUCT_CREATE', { productId: product.id, productName: product.name, category: product.cat, price: product.price, trackInventory: product.trackInventory });
       return product;
     }
 
-    function editProduct(id, name, category, price) {
+    function editProduct(id, name, category, price, trackInventory, partyPrice) {
+      var normalizedPrice = toLekAmount(price);
+      if (!normalizedPrice || normalizedPrice <= 0) return null;
       var product = getById(id);
       if (!product) return null;
       product.name = name;
       product.cat = category;
-      product.price = price;
+      product.price = normalizedPrice;
+      product.trackInventory = resolveTrackInventory(trackInventory, product.trackInventory);
+      var normalizedPartyPrice = toLekAmount(partyPrice);
+      if (normalizedPartyPrice > 0) {
+        product.partyPrice = normalizedPartyPrice;
+      } else {
+        delete product.partyPrice;
+      }
+      deps.ensureInventoryRows();
       deps.saveToFile();
+      log('PRODUCT_UPDATE', { productId: id, productName: product.name, category: product.cat, price: product.price, trackInventory: product.trackInventory });
       return product;
     }
 
@@ -70,6 +102,7 @@
       selectedProductIds = selectedProductIds.filter(function (x) { return x !== id; });
       deps.ensureInventoryRows();
       deps.saveToFile();
+      log('PRODUCT_DELETE', { productId: id, productName: product.name });
       return product;
     }
 
@@ -86,6 +119,7 @@
       selectMode = false;
       deps.ensureInventoryRows();
       deps.saveToFile();
+      log('PRODUCT_BULK_DELETE', { removed: removed });
       return removed;
     }
 

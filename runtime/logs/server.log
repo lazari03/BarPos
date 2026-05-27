@@ -1,0 +1,623 @@
+[2026-05-12 01:38:28] === Bar POS nisur ===
+◇ injected env (7) from .env // tip: ⌘ override existing { override: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:29] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:32] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:36] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:39] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ enable debugging { debug: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:42] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ enable debugging { debug: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:46] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ override existing { override: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:49] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:52] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ enable debugging { debug: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:56] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:38:59] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ enable debugging { debug: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:03] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:06] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ suppress logs { quiet: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:09] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ override existing { override: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:13] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:16] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ suppress logs { quiet: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:20] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:23] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:26] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:30] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:33] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ suppress logs { quiet: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:36] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:40] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (7) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is already in use.
+  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.
+
+[2026-05-12 01:39:43] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (8) from .env // tip: ⌘ override existing { override: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is in use. BARPOS_AUTO_KILL_PORT=1 enabled, attempting cleanup...
+
+  ┌───────────────────────────────────────┐
+  │  Bar POS running at http://localhost:3000 │
+  │  Database: PostgreSQL (Sequelize)       │
+  │  Press Ctrl+C to stop                  │
+  └───────────────────────────────────────┘
+
+[2026-05-12 01:39:57] Bar POS u ndal.
+[2026-05-12 01:39:57] Serveri u ndal me kod 130. Rifillo pas 3s...
+[2026-05-12 01:39:58] Bar POS u ndal.
+[2026-05-12 01:39:58] Bar POS u ndal.
+[2026-05-12 01:40:00] === Bar POS nisur ===
+◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  ┌───────────────────────────────────────┐
+  │  Bar POS running at http://localhost:3000 │
+  │  Database: PostgreSQL (Sequelize)       │
+  │  Press Ctrl+C to stop                  │
+  └───────────────────────────────────────┘
+
+[AutoSave] Checkpoint saved at 1:40:30 AM
+[AutoSave] Checkpoint saved at 1:45:00 AM
+[AutoSave] Checkpoint saved at 1:50:00 AM
+[AutoSave] Checkpoint saved at 1:55:00 AM
+[AutoSave] Checkpoint saved at 2:00:00 AM
+[AutoSave] Checkpoint saved at 2:05:00 AM
+[AutoSave] Checkpoint saved at 2:10:00 AM
+[AutoSave] Checkpoint saved at 2:15:00 AM
+[AutoSave] Checkpoint saved at 2:20:00 AM
+[AutoSave] Checkpoint saved at 2:25:00 AM
+[AutoSave] Checkpoint saved at 3:17:23 AM
+[AutoSave] Checkpoint saved at 3:33:54 AM
+[AutoSave] Checkpoint saved at 3:49:22 AM
+[AutoSave] Checkpoint saved at 4:05:35 AM
+[AutoSave] Checkpoint saved at 4:21:22 AM
+[AutoSave] Checkpoint saved at 4:30:07 AM
+[AutoSave] Checkpoint saved at 4:45:44 AM
+[AutoSave] Checkpoint saved at 5:02:03 AM
+[AutoSave] Checkpoint saved at 5:18:44 AM
+[AutoSave] Checkpoint saved at 5:34:21 AM
+[AutoSave] Checkpoint saved at 5:51:36 AM
+[AutoSave] Checkpoint saved at 6:07:31 AM
+[AutoSave] Checkpoint saved at 6:24:57 AM
+[AutoSave] Checkpoint saved at 6:40:12 AM
+[AutoSave] Checkpoint saved at 6:55:41 AM
+[AutoSave] Checkpoint saved at 7:13:00 AM
+[AutoSave] Checkpoint saved at 7:28:29 AM
+[AutoSave] Checkpoint saved at 7:43:51 AM
+[AutoSave] Checkpoint saved at 8:01:40 AM
+[AutoSave] Checkpoint saved at 8:19:36 AM
+[AutoSave] Checkpoint saved at 8:36:11 AM
+[AutoSave] Checkpoint saved at 8:53:50 AM
+[AutoSave] Checkpoint saved at 9:10:15 AM
+[AutoSave] Checkpoint saved at 9:18:26 AM
+[AutoSave] Checkpoint saved at 9:35:54 AM
+[AutoSave] Checkpoint saved at 9:45:44 AM
+[AutoSave] Checkpoint saved at 10:19:54 AM
+[AutoSave] Checkpoint saved at 11:13:11 AM
+[AutoSave] Checkpoint saved at 11:22:46 AM
+[AutoSave] Checkpoint saved at 12:23:48 PM
+[AutoSave] Checkpoint saved at 12:39:39 PM
+[AutoSave] Checkpoint saved at 12:57:00 PM
+[AutoSave] Checkpoint saved at 1:12:35 PM
+[AutoSave] Checkpoint saved at 1:56:27 PM
+[AutoSave] Checkpoint saved at 2:13:04 PM
+[AutoSave] Checkpoint saved at 2:25:50 PM
+[AutoSave] Checkpoint saved at 3:14:20 PM
+[AutoSave] Checkpoint saved at 3:26:50 PM
+[AutoSave] Checkpoint saved at 3:44:19 PM
+[AutoSave] Checkpoint saved at 4:01:08 PM
+[AutoSave] Checkpoint saved at 4:18:42 PM
+[AutoSave] Checkpoint saved at 4:27:51 PM
+[AutoSave] Checkpoint saved at 5:01:09 PM
+[AutoSave] Checkpoint saved at 5:18:29 PM
+[AutoSave] Checkpoint saved at 5:28:52 PM
+[AutoSave] Checkpoint saved at 5:43:59 PM
+[AutoSave] Checkpoint saved at 5:48:59 PM
+[AutoSave] Checkpoint saved at 6:06:20 PM
+[AutoSave] Checkpoint saved at 6:30:03 PM
+[AutoSave] Checkpoint saved at 6:46:32 PM
+[AutoSave] Checkpoint saved at 7:03:53 PM
+[AutoSave] Checkpoint saved at 7:20:35 PM
+[AutoSave] Checkpoint saved at 7:46:33 PM
+[AutoSave] Checkpoint saved at 8:04:01 PM
+[AutoSave] Checkpoint saved at 8:20:47 PM
+[AutoSave] Checkpoint saved at 8:31:52 PM
+[AutoSave] Checkpoint saved at 9:20:07 PM
+[AutoSave] Checkpoint saved at 9:32:52 PM
+[AutoSave] Checkpoint saved at 9:49:56 PM
+[AutoSave] Checkpoint saved at 10:21:54 PM
+[AutoSave] Checkpoint saved at 10:33:52 PM
+[AutoSave] Checkpoint saved at 11:08:41 PM
+[AutoSave] Checkpoint saved at 11:24:45 PM
+[AutoSave] Checkpoint saved at 11:34:53 PM
+[AutoSave] Checkpoint saved at 11:50:53 PM
+[AutoSave] Checkpoint saved at 12:06:11 AM
+[AutoSave] Checkpoint saved at 12:36:00 AM
+[AutoSave] Checkpoint saved at 12:53:32 AM
+[AutoSave] Checkpoint saved at 1:07:21 AM
+[AutoSave] Checkpoint saved at 1:12:21 AM
+[AutoSave] Checkpoint saved at 1:17:21 AM
+[AutoSave] Checkpoint saved at 1:22:21 AM
+[AutoSave] Checkpoint saved at 1:27:21 AM
+[AutoSave] Checkpoint saved at 1:32:21 AM
+[AutoSave] Checkpoint saved at 1:37:21 AM
+[AutoSave] Checkpoint saved at 1:42:21 AM
+[AutoSave] Checkpoint saved at 1:47:21 AM
+[AutoSave] Checkpoint saved at 1:52:21 AM
+[AutoSave] Checkpoint saved at 1:57:21 AM
+[AutoSave] Checkpoint saved at 2:02:21 AM
+[AutoSave] Checkpoint saved at 2:07:21 AM
+[AutoSave] Checkpoint saved at 2:12:21 AM
+[AutoSave] Checkpoint saved at 2:17:21 AM
+[AutoSave] Checkpoint saved at 2:22:21 AM
+[AutoSave] Checkpoint saved at 2:27:21 AM
+[AutoSave] Checkpoint saved at 2:32:21 AM
+[AutoSave] Checkpoint saved at 2:37:21 AM
+[AutoSave] Checkpoint saved at 2:42:21 AM
+[AutoSave] Checkpoint saved at 2:47:21 AM
+[AutoSave] Checkpoint saved at 2:52:21 AM
+[AutoSave] Checkpoint saved at 2:57:21 AM
+[AutoSave] Checkpoint saved at 3:02:21 AM
+[AutoSave] Checkpoint saved at 3:07:21 AM
+[AutoSave] Checkpoint saved at 3:12:21 AM
+[AutoSave] Checkpoint saved at 3:17:21 AM
+[AutoSave] Checkpoint saved at 3:22:21 AM
+[AutoSave] Checkpoint saved at 3:27:21 AM
+[AutoSave] Checkpoint saved at 3:32:21 AM
+[AutoSave] Checkpoint saved at 3:37:21 AM
+[AutoSave] Checkpoint saved at 3:42:21 AM
+[AutoSave] Checkpoint saved at 3:47:21 AM
+[AutoSave] Checkpoint saved at 3:52:21 AM
+[AutoSave] Checkpoint saved at 3:57:21 AM
+[AutoSave] Checkpoint saved at 4:02:21 AM
+[AutoSave] Checkpoint saved at 4:07:21 AM
+[AutoSave] Checkpoint saved at 4:12:21 AM
+[AutoSave] Checkpoint saved at 4:17:21 AM
+[AutoSave] Checkpoint saved at 4:22:21 AM
+[AutoSave] Checkpoint saved at 4:27:21 AM
+[AutoSave] Checkpoint saved at 4:32:21 AM
+[AutoSave] Checkpoint saved at 4:37:21 AM
+[AutoSave] Checkpoint saved at 4:42:21 AM
+[AutoSave] Checkpoint saved at 4:47:21 AM
+[AutoSave] Checkpoint saved at 4:52:21 AM
+[AutoSave] Checkpoint saved at 4:57:21 AM
+[AutoSave] Checkpoint saved at 5:02:21 AM
+[AutoSave] Checkpoint saved at 5:07:21 AM
+[AutoSave] Checkpoint saved at 5:12:21 AM
+[AutoSave] Checkpoint saved at 5:17:21 AM
+[AutoSave] Checkpoint saved at 5:22:21 AM
+[AutoSave] Checkpoint saved at 5:27:21 AM
+[AutoSave] Checkpoint saved at 5:32:21 AM
+[AutoSave] Checkpoint saved at 5:37:21 AM
+[AutoSave] Checkpoint saved at 5:42:21 AM
+[AutoSave] Checkpoint saved at 5:47:21 AM
+[AutoSave] Checkpoint saved at 5:52:21 AM
+[AutoSave] Checkpoint saved at 5:57:21 AM
+[AutoSave] Checkpoint saved at 6:02:21 AM
+[AutoSave] Checkpoint saved at 6:07:21 AM
+[AutoSave] Checkpoint saved at 6:12:21 AM
+[AutoSave] Checkpoint saved at 6:17:21 AM
+[AutoSave] Checkpoint saved at 6:22:21 AM
+[AutoSave] Checkpoint saved at 6:27:21 AM
+[AutoSave] Checkpoint saved at 6:32:21 AM
+[AutoSave] Checkpoint saved at 6:37:21 AM
+[AutoSave] Checkpoint saved at 6:42:21 AM
+[AutoSave] Checkpoint saved at 6:47:21 AM
+[AutoSave] Checkpoint saved at 6:52:21 AM
+[AutoSave] Checkpoint saved at 6:57:21 AM
+[AutoSave] Checkpoint saved at 7:02:21 AM
+[AutoSave] Checkpoint saved at 7:07:21 AM
+[AutoSave] Checkpoint saved at 7:12:21 AM
+[AutoSave] Checkpoint saved at 7:17:21 AM
+[AutoSave] Checkpoint saved at 7:22:21 AM
+[AutoSave] Checkpoint saved at 7:27:21 AM
+[AutoSave] Checkpoint saved at 7:32:21 AM
+[AutoSave] Checkpoint saved at 7:37:21 AM
+[AutoSave] Checkpoint saved at 7:42:21 AM
+[AutoSave] Checkpoint saved at 8:22:34 PM
+[AutoSave] Checkpoint saved at 8:27:32 PM
+[AutoSave] Checkpoint saved at 8:32:32 PM
+[AutoSave] Checkpoint saved at 8:37:32 PM
+[AutoSave] Checkpoint saved at 8:42:32 PM
+[AutoSave] Checkpoint saved at 8:47:32 PM
+[AutoSave] Checkpoint saved at 8:52:32 PM
+[AutoSave] Checkpoint saved at 8:57:32 PM
+[AutoSave] Checkpoint saved at 9:02:32 PM
+[AutoSave] Checkpoint saved at 10:44:48 PM
+[AutoSave] Checkpoint saved at 10:59:59 PM
+[AutoSave] Checkpoint saved at 12:05:20 AM
+[AutoSave] Checkpoint saved at 12:22:18 AM
+[AutoSave] Checkpoint saved at 12:38:54 AM
+[AutoSave] Checkpoint saved at 12:52:44 AM
+[AutoSave] Checkpoint saved at 12:57:44 AM
+[AutoSave] Checkpoint saved at 1:02:44 AM
+[AutoSave] Checkpoint saved at 1:07:44 AM
+[AutoSave] Checkpoint saved at 1:12:44 AM
+[AutoSave] Checkpoint saved at 1:17:44 AM
+[AutoSave] Checkpoint saved at 1:22:44 AM
+[AutoSave] Checkpoint saved at 1:27:44 AM
+[AutoSave] Checkpoint saved at 1:32:44 AM
+[AutoSave] Checkpoint saved at 1:37:44 AM
+[AutoSave] Checkpoint saved at 1:42:44 AM
+[AutoSave] Checkpoint saved at 1:47:44 AM
+[AutoSave] Checkpoint saved at 1:52:44 AM
+[AutoSave] Checkpoint saved at 1:57:44 AM
+[2026-05-14 01:59:22] Serveri u ndal me kod 137. Rifillo pas 3s...
+◇ injected env (8) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  Port 3000 is in use. BARPOS_AUTO_KILL_PORT=1 enabled, attempting cleanup...
+
+  ┌───────────────────────────────────────┐
+  │  Bar POS running at http://localhost:3000 │
+  │  Database: PostgreSQL (Sequelize)       │
+  │  Press Ctrl+C to stop                  │
+  └───────────────────────────────────────┘
+
+[AutoSave] Checkpoint saved at 1:59:56 AM
+[AutoSave] Checkpoint saved at 2:04:26 AM
+[AutoSave] Checkpoint saved at 2:09:27 AM
+[AutoSave] Checkpoint saved at 2:14:26 AM
+[AutoSave] Checkpoint saved at 2:19:26 AM
+[AutoSave] Checkpoint saved at 2:24:26 AM
+[AutoSave] Checkpoint saved at 2:29:26 AM
+[AutoSave] Checkpoint saved at 2:34:26 AM
+[AutoSave] Checkpoint saved at 2:39:26 AM
+[AutoSave] Checkpoint saved at 2:44:26 AM
+[AutoSave] Checkpoint saved at 2:49:26 AM
+[AutoSave] Checkpoint saved at 2:54:26 AM
+[AutoSave] Checkpoint saved at 2:59:26 AM
+[AutoSave] Checkpoint saved at 3:04:26 AM
+[AutoSave] Checkpoint saved at 3:09:26 AM
+[AutoSave] Checkpoint saved at 3:14:26 AM
+[AutoSave] Checkpoint saved at 3:19:26 AM
+[AutoSave] Checkpoint saved at 3:24:26 AM
+[AutoSave] Checkpoint saved at 3:29:26 AM
+[AutoSave] Checkpoint saved at 3:44:58 AM
+[AutoSave] Checkpoint saved at 3:52:07 AM
+[AutoSave] Checkpoint saved at 4:35:40 AM
+[AutoSave] Checkpoint saved at 4:53:10 AM
+[AutoSave] Checkpoint saved at 5:10:45 AM
+[AutoSave] Checkpoint saved at 5:27:13 AM
+[AutoSave] Checkpoint saved at 6:31:30 AM
+[AutoSave] Checkpoint saved at 6:46:57 AM
+[AutoSave] Checkpoint saved at 6:53:29 AM
+[AutoSave] Checkpoint saved at 7:09:40 AM
+[AutoSave] Checkpoint saved at 7:25:08 AM
+[AutoSave] Checkpoint saved at 7:32:28 AM
+[AutoSave] Checkpoint saved at 8:18:24 AM
+[AutoSave] Checkpoint saved at 8:33:29 AM
+[AutoSave] Checkpoint saved at 8:50:47 AM
+[AutoSave] Checkpoint saved at 9:07:13 AM
+[AutoSave] Checkpoint saved at 9:22:47 AM
+[AutoSave] Checkpoint saved at 9:34:30 AM
+[AutoSave] Checkpoint saved at 10:07:32 AM
+[AutoSave] Checkpoint saved at 10:23:00 AM
+[AutoSave] Checkpoint saved at 10:35:30 AM
+[AutoSave] Checkpoint saved at 10:53:12 AM
+[AutoSave] Checkpoint saved at 11:08:17 AM
+[AutoSave] Checkpoint saved at 11:24:26 AM
+[AutoSave] Checkpoint saved at 11:36:31 AM
+[AutoSave] Checkpoint saved at 11:52:31 AM
+[AutoSave] Checkpoint saved at 12:04:17 PM
+[AutoSave] Checkpoint saved at 12:37:41 PM
+[AutoSave] Checkpoint saved at 12:48:35 PM
+[AutoSave] Checkpoint saved at 1:06:22 PM
+[AutoSave] Checkpoint saved at 1:24:18 PM
+[AutoSave] Checkpoint saved at 1:38:32 PM
+[AutoSave] Checkpoint saved at 2:10:48 PM
+[AutoSave] Checkpoint saved at 2:39:36 PM
+[AutoSave] Checkpoint saved at 2:55:10 PM
+[AutoSave] Checkpoint saved at 3:10:50 PM
+[AutoSave] Checkpoint saved at 3:56:42 PM
+[AutoSave] Checkpoint saved at 4:12:11 PM
+[AutoSave] Checkpoint saved at 4:28:42 PM
+[AutoSave] Checkpoint saved at 5:12:20 PM
+[AutoSave] Checkpoint saved at 5:28:30 PM
+[AutoSave] Checkpoint saved at 5:42:31 PM
+[AutoSave] Checkpoint saved at 5:59:57 PM
+[AutoSave] Checkpoint saved at 6:17:50 PM
+[AutoSave] Checkpoint saved at 6:34:19 PM
+[AutoSave] Checkpoint saved at 6:43:31 PM
+[AutoSave] Checkpoint saved at 7:18:39 PM
+[AutoSave] Checkpoint saved at 7:34:31 PM
+[AutoSave] Checkpoint saved at 7:44:31 PM
+[AutoSave] Checkpoint saved at 7:53:00 PM
+[AutoSave] Checkpoint saved at 8:00:38 PM
+[AutoSave] Checkpoint saved at 8:05:38 PM
+[AutoSave] Checkpoint saved at 8:10:38 PM
+[AutoSave] Checkpoint saved at 8:15:38 PM
+[AutoSave] Checkpoint saved at 8:20:38 PM
+[AutoSave] Checkpoint saved at 8:25:38 PM
+[AutoSave] Checkpoint saved at 8:30:39 PM
+[AutoSave] Checkpoint saved at 8:35:38 PM
+[AutoSave] Checkpoint saved at 9:03:24 PM
+[AutoSave] Checkpoint saved at 9:08:20 PM
+[AutoSave] Checkpoint saved at 9:13:20 PM
+[AutoSave] Checkpoint saved at 9:18:20 PM
+[AutoSave] Checkpoint saved at 9:23:20 PM
+[AutoSave] Checkpoint saved at 9:28:20 PM
+[AutoSave] Checkpoint saved at 9:33:20 PM
+[AutoSave] Checkpoint saved at 9:38:20 PM
+[AutoSave] Checkpoint saved at 9:43:20 PM
+[AutoSave] Checkpoint saved at 9:48:20 PM
+[AutoSave] Checkpoint saved at 9:53:20 PM
+[AutoSave] Checkpoint saved at 9:58:20 PM
+[AutoSave] Checkpoint saved at 10:03:20 PM
+[AutoSave] Checkpoint saved at 10:08:20 PM
+[AutoSave] Checkpoint saved at 10:14:41 PM
+[AutoSave] Checkpoint saved at 10:32:40 PM
+[AutoSave] Checkpoint saved at 10:48:53 PM
+[AutoSave] Checkpoint saved at 11:05:37 PM
+[AutoSave] Checkpoint saved at 11:22:19 PM
+[AutoSave] Checkpoint saved at 11:39:53 PM
+[AutoSave] Checkpoint saved at 11:57:53 PM
+[AutoSave] Checkpoint saved at 1:14:08 AM
+[AutoSave] Checkpoint saved at 1:20:19 AM
+[AutoSave] Checkpoint saved at 1:25:18 AM
+[AutoSave] Checkpoint saved at 1:30:18 AM
+[AutoSave] Checkpoint saved at 1:35:18 AM
+[AutoSave] Checkpoint saved at 1:40:18 AM
+[AutoSave] Checkpoint saved at 1:45:18 AM
+[AutoSave] Checkpoint saved at 1:50:18 AM
+[AutoSave] Checkpoint saved at 1:55:18 AM
+[AutoSave] Checkpoint saved at 2:00:18 AM
+[AutoSave] Checkpoint saved at 2:05:19 AM
+[AutoSave] Checkpoint saved at 2:10:18 AM
+[AutoSave] Checkpoint saved at 2:15:18 AM
+[AutoSave] Checkpoint saved at 2:20:18 AM
+[AutoSave] Checkpoint saved at 2:25:18 AM
+[AutoSave] Checkpoint saved at 2:30:18 AM
+[AutoSave] Checkpoint saved at 2:35:18 AM
+[AutoSave] Checkpoint saved at 2:40:18 AM
+[AutoSave] Checkpoint saved at 2:45:18 AM
+[AutoSave] Checkpoint saved at 2:50:18 AM
+[AutoSave] Checkpoint saved at 2:55:18 AM
+[AutoSave] Checkpoint saved at 3:00:18 AM
+[AutoSave] Checkpoint saved at 3:05:18 AM
+[AutoSave] Checkpoint saved at 3:10:18 AM
+[AutoSave] Checkpoint saved at 3:26:21 AM
+[AutoSave] Checkpoint saved at 3:43:07 AM
+[AutoSave] Checkpoint saved at 4:00:04 AM
+[AutoSave] Checkpoint saved at 4:17:47 AM
+[AutoSave] Checkpoint saved at 4:34:41 AM
+[AutoSave] Checkpoint saved at 4:51:12 AM
+[AutoSave] Checkpoint saved at 5:08:09 AM
+[AutoSave] Checkpoint saved at 5:25:23 AM
+[AutoSave] Checkpoint saved at 5:41:58 AM
+[AutoSave] Checkpoint saved at 5:58:09 AM
+[AutoSave] Checkpoint saved at 6:09:11 AM
+[AutoSave] Checkpoint saved at 6:25:55 AM
+[AutoSave] Checkpoint saved at 6:41:19 AM
+[AutoSave] Checkpoint saved at 6:57:33 AM
+[AutoSave] Checkpoint saved at 7:10:11 AM
+[AutoSave] Checkpoint saved at 7:27:03 AM
+[AutoSave] Checkpoint saved at 7:43:28 AM
+[AutoSave] Checkpoint saved at 7:59:45 AM
+[AutoSave] Checkpoint saved at 8:11:14 AM
+[AutoSave] Checkpoint saved at 8:28:59 AM
+[AutoSave] Checkpoint saved at 8:46:20 AM
+[AutoSave] Checkpoint saved at 9:03:44 AM
+[AutoSave] Checkpoint saved at 9:12:14 AM
+/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:206
+        throw new errors.ConnectionAcquireTimeoutError(error);
+              ^
+
+ConnectionAcquireTimeoutError [SequelizeConnectionAcquireTimeoutError]: Operation timeout
+    at ConnectionManager.getConnection (/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:206:15)
+    at runNextTicks (node:internal/process/task_queues:60:5)
+    at listOnTimeout (node:internal/timers:545:9)
+    at process.processTimers (node:internal/timers:519:7)
+    at async /Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize/lib/sequelize.js:305:26
+    at async PostgresQueryInterface.select (/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize/lib/dialects/abstract/query-interface.js:407:12)
+    at async Table.findAll (/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize/lib/model.js:1140:21)
+    at async TableRepository.getAll (/Users/fonzi/Desktop/test/BarPOS/src/repositories/TableRepository.js:7:12)
+    at async Promise.all (index 0)
+    at async DataSyncService.buildSnapshot (/Users/fonzi/Desktop/test/BarPOS/src/services/DataSyncService.js:105:59) {
+  parent: TimeoutError: Operation timeout
+      at Timeout.<anonymous> (/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize-pool/lib/Deferred.js:17:25)
+      at listOnTimeout (node:internal/timers:581:17)
+      at process.processTimers (node:internal/timers:519:7),
+  original: TimeoutError: Operation timeout
+      at Timeout.<anonymous> (/Users/fonzi/Desktop/test/BarPOS/node_modules/sequelize-pool/lib/Deferred.js:17:25)
+      at listOnTimeout (node:internal/timers:581:17)
+      at process.processTimers (node:internal/timers:519:7)
+}
+
+Node.js v20.19.4
+[2026-05-15 09:45:34] Serveri u ndal me kod 1. Rifillo pas 3s...
+◇ injected env (8) from .env // tip: ⌘ suppress logs { quiet: true }
+Database connection established.
+All models synchronized successfully.
+[AutoSave] Started — interval 300s
+
+  ┌───────────────────────────────────────┐
+  │  Bar POS running at http://localhost:3000 │
+  │  Database: PostgreSQL (Sequelize)       │
+  │  Press Ctrl+C to stop                  │
+  └───────────────────────────────────────┘
+
+[AutoSave] Checkpoint saved at 11:14:18 AM
+[AutoSave] Checkpoint saved at 11:30:52 AM
+[2026-05-15 11:35:15] Bar POS u ndal.

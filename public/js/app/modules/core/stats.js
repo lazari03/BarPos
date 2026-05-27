@@ -26,7 +26,8 @@ var _inventoryService = (typeof window.createInventoryService === 'function')
       getProducts: function () { return S.products; },
       getSettingsData: getSettingsData,
       dtStamp: dtStamp,
-      saveToFile: saveToFile
+      saveToFile: saveToFile,
+      logAction: logAction
     })
   : null;
 
@@ -36,7 +37,15 @@ var _productService = (typeof window.createProductService === 'function')
       setProducts: function (products) { S.products = products; },
       nextProductId: function () { return S.npid++; },
       ensureInventoryRows: ensureInventoryRows,
-      saveToFile: saveToFile
+      saveToFile: saveToFile,
+      logAction: logAction
+    })
+  : null;
+
+var _fiscalizationAdapter = (typeof window.createFiscalizationAdapter === 'function')
+  ? window.createFiscalizationAdapter({
+      getSettingsData: getSettingsData,
+      setSettingsData: setSettingsData
     })
   : null;
 
@@ -48,6 +57,8 @@ var _reportsUiController = (typeof window.createReportsUiController === 'functio
       shiftLabel: shiftLabel,
       closedTablesSinceLastEod: closedTablesSinceLastEod,
       dailyRevenue: dailyRevenue,
+      dailyCollectedRevenue: dailyCollectedRevenue,
+      dailyOutstandingAmount: dailyOutstandingAmount,
       dailyItemsSold: dailyItemsSold,
       dailyCancels: dailyCancels,
       esc: esc,
@@ -63,9 +74,8 @@ var _waitersController = (typeof window.createWaitersController === 'function')
       can: can,
       roles: Roles,
       roleLabels: RoleLabels,
-      hashPassword: hashPassword,
-      dtStamp: dtStamp,
       esc: esc,
+      logAction: logAction,
       toast: function (m, t) { toast(m, t); },
       mClose: function () { mClose(); }
     })
@@ -88,8 +98,9 @@ function getLastEodAt() {
 
 function shiftLabel() {
   if (_sessionStats) return _sessionStats.shiftLabel();
-  var lastEodAt = getLastEodAt();
-  return isoDay(lastEodAt ? new Date(lastEodAt) : new Date());
+  var now = new Date();
+  if (now.getHours() < 6) return isoDay(new Date(now.getTime() - 24 * 3600 * 1000));
+  return isoDay(now);
 }
 
 function todayClosedTables() {
@@ -101,6 +112,15 @@ function myTodayClosedTables() {
 }
 
 function dailyRevenue()    { return _sessionStats ? _sessionStats.dailyRevenue() : closedTablesSinceLastEod().reduce(function (s, t) { return s + (t.total || 0); }, 0); }
+function dailyCollectedRevenue() { return _sessionStats ? _sessionStats.dailyCollectedRevenue() : closedTablesSinceLastEod().reduce(function (s, t) { return s + Number(t.paid || 0); }, 0); }
+function dailyOutstandingAmount() {
+  return _sessionStats
+    ? _sessionStats.dailyOutstandingAmount()
+    : closedTablesSinceLastEod().reduce(function (s, t) {
+        if (t.remaining != null && t.remaining !== '') return s + Number(t.remaining || 0);
+        return s + Math.max(0, Number(t.total || 0) - Number(t.paid || 0));
+      }, 0);
+}
 function dailyClosedCount(){ return _sessionStats ? _sessionStats.dailyClosedCount() : closedTablesSinceLastEod().length; }
 function dailyItemsSold()  { return _sessionStats ? _sessionStats.dailyItemsSold() : closedTablesSinceLastEod().reduce(function (s, t) { return s + (t.items || []).reduce(function (n, i) { return n + (i.qty || 0); }, 0); }, 0); }
 
@@ -167,5 +187,3 @@ function shiftItemsSold() {
     return s + (t.items || []).reduce(function (n, i) { return n + (i.qty || 0); }, 0);
   }, 0);
 }
-
-

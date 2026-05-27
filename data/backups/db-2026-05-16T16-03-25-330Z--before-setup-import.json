@@ -1,0 +1,5622 @@
+{
+  "version": 1778947392696,
+  "state": {
+    "tables": [
+      {
+        "id": 12,
+        "name": "2",
+        "open": false,
+        "paid": "0.00",
+        "at": "20:17",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "outside",
+        "capacity": 4,
+        "slotId": 8
+      },
+      {
+        "id": 13,
+        "name": "4",
+        "open": false,
+        "paid": "350.00",
+        "at": "20:51",
+        "owner": "admin",
+        "payMethod": "partial",
+        "area": "outside",
+        "capacity": 4,
+        "slotId": 10
+      },
+      {
+        "id": 14,
+        "name": "Banaku",
+        "open": false,
+        "paid": "7570.00",
+        "at": "21:23",
+        "owner": "admin",
+        "payMethod": "cash",
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 1
+      },
+      {
+        "id": 15,
+        "name": "5",
+        "open": false,
+        "paid": "0.00",
+        "at": "21:27",
+        "owner": "admin",
+        "payMethod": "cash",
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 6
+      },
+      {
+        "id": 16,
+        "name": "3333",
+        "open": false,
+        "paid": "0.00",
+        "at": "22:31",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 20
+      },
+      {
+        "id": 17,
+        "name": "3",
+        "open": false,
+        "paid": "450.00",
+        "at": "20:20",
+        "owner": "admin",
+        "payMethod": "partial",
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 4
+      },
+      {
+        "id": 18,
+        "name": "Banaku",
+        "open": false,
+        "paid": "350.00",
+        "at": "12:25",
+        "owner": "admin",
+        "payMethod": "cash",
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 1
+      },
+      {
+        "id": 19,
+        "name": "3",
+        "open": true,
+        "paid": "0.00",
+        "at": "18:02",
+        "owner": "admin",
+        "payMethod": null,
+        "area": "inside",
+        "capacity": 4,
+        "slotId": 4
+      }
+    ],
+    "orders": [],
+    "products": [
+      {
+        "id": 129,
+        "name": "Long Drink",
+        "cat": "Spritz & Drinks",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 130,
+        "name": "Aperol Spritz",
+        "cat": "Spritz & Drinks",
+        "price": "500.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 131,
+        "name": "Campari Spritz",
+        "cat": "Spritz & Drinks",
+        "price": "500.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 132,
+        "name": "Corona",
+        "cat": "Beers",
+        "price": "400.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 133,
+        "name": "Heineken",
+        "cat": "Beers",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 134,
+        "name": "Heineken 0.0",
+        "cat": "Beers",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 135,
+        "name": "Korca",
+        "cat": "Beers",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 136,
+        "name": "Augustiner",
+        "cat": "Beers",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 137,
+        "name": "Baladin",
+        "cat": "Beers",
+        "price": "700.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 138,
+        "name": "ABK",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 139,
+        "name": "Budweiser",
+        "cat": "Beers",
+        "price": "250.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 140,
+        "name": "Erdinger",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 141,
+        "name": "Bavaria kriko 0.4",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 142,
+        "name": "Franziskaner 0.5",
+        "cat": "Beers",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 143,
+        "name": "Bravo P.M.L.",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 144,
+        "name": "Cola",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 145,
+        "name": "Cola 0",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 146,
+        "name": "Fanta ex",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 147,
+        "name": "Fanta Portokall",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 148,
+        "name": "Lemon Soda",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 149,
+        "name": "Oran Soda",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 150,
+        "name": "Red Bull",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "400.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 151,
+        "name": "Rose Lemonade",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "500.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 152,
+        "name": "Çaj i ftohtë pjeshkë",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 153,
+        "name": "Çaj i ftohtë limon",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 154,
+        "name": "Glina",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 155,
+        "name": "Tepelena",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 156,
+        "name": "Lajthiza",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 157,
+        "name": "Ujë Tonik",
+        "cat": "Water & Tonics",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 158,
+        "name": "B-52",
+        "cat": "Water & Tonics",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 159,
+        "name": "Kafe Espresso",
+        "cat": "Coffees & Hot Drinks",
+        "price": "80.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 160,
+        "name": "Kafe e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "130.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 161,
+        "name": "Kafe latte",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 162,
+        "name": "Kapuçino",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 163,
+        "name": "Kakao",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 164,
+        "name": "Kapuçino Bustin",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 165,
+        "name": "Çaj",
+        "cat": "Coffees & Hot Drinks",
+        "price": "80.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 166,
+        "name": "Çokollatë e nxehtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 167,
+        "name": "Frape",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 168,
+        "name": "Korneto",
+        "cat": "Coffees & Hot Drinks",
+        "price": "150.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 169,
+        "name": "Kakao e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "220.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 170,
+        "name": "Kapuçino e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 171,
+        "name": "Konjak Durrësi",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "150.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 172,
+        "name": "Raki",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "150.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 173,
+        "name": "Vodka",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 174,
+        "name": "Tanqueray Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 175,
+        "name": "Bombay Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "320.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 176,
+        "name": "Hendrick's Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "500.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 177,
+        "name": "Gin Mare",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "650.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 178,
+        "name": "Gin Alchemist",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "500.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 179,
+        "name": "Amaro Montenegro",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 180,
+        "name": "Disaronno",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 181,
+        "name": "Amaro Del Capo",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 182,
+        "name": "Baileys",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "250.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 183,
+        "name": "Tequila",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 184,
+        "name": "Lëng Portokalli",
+        "cat": "Fresh Juices & Food",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 185,
+        "name": "Lëng Frutash",
+        "cat": "Fresh Juices & Food",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 186,
+        "name": "Briosh",
+        "cat": "Fresh Juices & Food",
+        "price": "120.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 187,
+        "name": "Tost",
+        "cat": "Fresh Juices & Food",
+        "price": "150.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 188,
+        "name": "Jack Daniels",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 189,
+        "name": "Fernet Branca",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 190,
+        "name": "Jägermeister",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 191,
+        "name": "Absolut Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 192,
+        "name": "Belvedere Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 193,
+        "name": "Tito's Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 194,
+        "name": "Chivas",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 195,
+        "name": "Johnnie Walker Red",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true,
+        "partyPrice": null
+      },
+      {
+        "id": 196,
+        "name": "Johnnie Walker Black Label",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "450.00",
+        "trackInventory": true,
+        "partyPrice": null
+      }
+    ],
+    "slots": [
+      {
+        "id": 1,
+        "area": "inside",
+        "mapX": 164,
+        "mapY": 37,
+        "name": "Banaku"
+      },
+      {
+        "id": 2,
+        "area": "inside",
+        "mapX": 165,
+        "mapY": 224,
+        "name": "1"
+      },
+      {
+        "id": 3,
+        "area": "inside",
+        "mapX": 430,
+        "mapY": 215,
+        "name": "2"
+      },
+      {
+        "id": 4,
+        "area": "inside",
+        "mapX": 769,
+        "mapY": 212,
+        "name": "3"
+      },
+      {
+        "id": 5,
+        "area": "inside",
+        "mapX": 432,
+        "mapY": 363,
+        "name": "4"
+      },
+      {
+        "id": 6,
+        "area": "inside",
+        "mapX": 776,
+        "mapY": 358,
+        "name": "5"
+      },
+      {
+        "id": 7,
+        "area": "outside",
+        "mapX": 20,
+        "mapY": 72,
+        "name": "1"
+      },
+      {
+        "id": 8,
+        "area": "outside",
+        "mapX": 176,
+        "mapY": 73,
+        "name": "2"
+      },
+      {
+        "id": 9,
+        "area": "outside",
+        "mapX": 333,
+        "mapY": 73,
+        "name": "3"
+      },
+      {
+        "id": 10,
+        "area": "outside",
+        "mapX": 564,
+        "mapY": 74,
+        "name": "4"
+      },
+      {
+        "id": 11,
+        "area": "outside",
+        "mapX": 729,
+        "mapY": 74,
+        "name": "5"
+      },
+      {
+        "id": 12,
+        "area": "outside",
+        "mapX": 925,
+        "mapY": 73,
+        "name": "6"
+      },
+      {
+        "id": 13,
+        "area": "outside",
+        "mapX": 21,
+        "mapY": 218,
+        "name": "8"
+      },
+      {
+        "id": 15,
+        "area": "outside",
+        "mapX": 177,
+        "mapY": 217,
+        "name": "9"
+      },
+      {
+        "id": 16,
+        "area": "outside",
+        "mapX": 337,
+        "mapY": 216,
+        "name": "10"
+      },
+      {
+        "id": 17,
+        "area": "outside",
+        "mapX": 562,
+        "mapY": 217,
+        "name": "11"
+      },
+      {
+        "id": 18,
+        "area": "outside",
+        "mapX": 726,
+        "mapY": 213,
+        "name": "12"
+      },
+      {
+        "id": 19,
+        "area": "outside",
+        "mapX": 922,
+        "mapY": 204,
+        "name": "13"
+      }
+    ],
+    "ntid": 20,
+    "noid": 39,
+    "npid": 197,
+    "nbid": 19,
+    "nslid": 21,
+    "cur": null,
+    "mod": null,
+    "epid": null
+  },
+  "archive": {
+    "2026-05-16": [
+      {
+        "paid": 450,
+        "items": [
+          {
+            "id": 36,
+            "pid": 192,
+            "qty": 7,
+            "name": "Belvedere Vodka",
+            "note": "",
+            "price": "450.00",
+            "paidAmount": 450
+          }
+        ],
+        "owner": "admin",
+        "table": "3",
+        "total": 3150,
+        "billNo": 14,
+        "status": "partial",
+        "tableId": 17,
+        "closedAt": "5/16/2026, 1:52:43 AM",
+        "openedAt": "20:20",
+        "payMethod": "partial",
+        "remaining": 2700,
+        "timestamp": 1778889163743
+      },
+      {
+        "paid": 0,
+        "items": [],
+        "owner": "admin",
+        "table": "5",
+        "total": 0,
+        "billNo": 17,
+        "status": "empty",
+        "tableId": 15,
+        "closedAt": "5/16/2026, 1:54:25 AM",
+        "openedAt": "21:27",
+        "payMethod": "cash",
+        "remaining": 0,
+        "timestamp": 1778889265938
+      },
+      {
+        "paid": 7570,
+        "items": [
+          {
+            "id": 34,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "500.00",
+            "paidAmount": 500
+          },
+          {
+            "id": 35,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "420.00",
+            "paidAmount": 420
+          },
+          {
+            "id": 37,
+            "pid": 138,
+            "qty": 19,
+            "name": "ABK",
+            "note": "",
+            "price": "350.00",
+            "paidAmount": 6650
+          }
+        ],
+        "owner": "admin",
+        "table": "Banaku",
+        "total": 7570,
+        "billNo": 13,
+        "status": "paid",
+        "tableId": 14,
+        "closedAt": "5/16/2026, 1:52:38 AM",
+        "openedAt": "21:23",
+        "payMethod": "cash",
+        "remaining": 0,
+        "timestamp": 1778889158144
+      },
+      {
+        "paid": 350,
+        "items": [
+          {
+            "id": 38,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "350.00",
+            "paidAmount": 350
+          }
+        ],
+        "owner": "admin",
+        "table": "Banaku",
+        "total": 350,
+        "billNo": 18,
+        "status": "paid",
+        "tableId": 18,
+        "closedAt": "5/16/2026, 5:57:27 PM",
+        "openedAt": "12:25",
+        "payMethod": "cash",
+        "remaining": 0,
+        "timestamp": 1778947047961
+      },
+      {
+        "paid": 0,
+        "items": [
+          {
+            "id": 30,
+            "pid": 141,
+            "qty": 3,
+            "name": "Bavaria kriko 0.4",
+            "note": "",
+            "price": "525.00",
+            "paidAmount": 0
+          },
+          {
+            "id": 31,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "350.00",
+            "paidAmount": 0
+          },
+          {
+            "id": 32,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "525.00",
+            "paidAmount": 0
+          },
+          {
+            "id": 33,
+            "pid": 141,
+            "qty": 1,
+            "name": "Bavaria kriko 0.4",
+            "note": "",
+            "price": "350.00",
+            "paidAmount": 0
+          }
+        ],
+        "owner": "admin",
+        "table": "2",
+        "total": 2800,
+        "billNo": 15,
+        "status": "unpaid",
+        "tableId": 12,
+        "closedAt": "5/16/2026, 1:54:25 AM",
+        "openedAt": "20:17",
+        "payMethod": "cash",
+        "remaining": 2800,
+        "timestamp": 1778889265931
+      },
+      {
+        "paid": 350,
+        "items": [
+          {
+            "id": 18,
+            "pid": 144,
+            "qty": 1,
+            "name": "Cola",
+            "note": "",
+            "price": "180.00",
+            "paidAmount": 0
+          },
+          {
+            "id": 23,
+            "pid": 138,
+            "qty": 1,
+            "name": "ABK",
+            "note": "",
+            "price": "350.00",
+            "paidAmount": 350
+          },
+          {
+            "id": 24,
+            "pid": 136,
+            "qty": 4,
+            "name": "Augustiner",
+            "note": "",
+            "price": "450.00",
+            "paidAmount": 0
+          }
+        ],
+        "owner": "admin",
+        "table": "4",
+        "total": 2330,
+        "billNo": 16,
+        "status": "partial",
+        "tableId": 13,
+        "closedAt": "5/16/2026, 1:54:25 AM",
+        "openedAt": "20:51",
+        "payMethod": "partial",
+        "remaining": 1980,
+        "timestamp": 1778889265936
+      }
+    ],
+    "2026-05-11": [
+      {
+        "paid": 0,
+        "items": [],
+        "owner": "admin",
+        "table": "3333",
+        "total": 0,
+        "billNo": 12,
+        "status": "empty",
+        "tableId": 16,
+        "closedAt": "5/11/2026, 10:31:49 PM",
+        "openedAt": "22:31",
+        "payMethod": "cash",
+        "remaining": 0,
+        "timestamp": 1778531509556
+      }
+    ]
+  },
+  "log": [
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 19,
+        "tableName": "3"
+      },
+      "time": "5/16/2026, 6:02:43 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778947363760
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/16/2026, 6:02:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778947362417
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "revenue": 700,
+        "itemsSold": 13,
+        "paidRevenue": 700,
+        "grossRevenue": 5480,
+        "tablesClosed": 4,
+        "outstandingAmount": 4780
+      },
+      "time": "5/16/2026, 5:57:27 PM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "timestamp": 1778947047945
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 350,
+        "total": 350,
+        "tableId": 18,
+        "remaining": 0,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 5:57:27 PM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778947047945
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "revenue": 8370,
+        "itemsSold": 40,
+        "paidRevenue": 8370,
+        "grossRevenue": 15850,
+        "tablesClosed": 6,
+        "outstandingAmount": 7480
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "timestamp": 1778889265924
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 0,
+        "total": 0,
+        "tableId": 15,
+        "remaining": 0,
+        "tableName": "5"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 350,
+        "total": 2330,
+        "tableId": 13,
+        "remaining": 1980,
+        "tableName": "4"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 0,
+        "total": 2800,
+        "tableId": 12,
+        "remaining": 2800,
+        "tableName": "2"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "owner": "admin",
+        "amount": 450,
+        "method": "partial",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:31 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778869231371
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:22 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869222038
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221939
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221806
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221670
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221554
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221406
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221255
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:17 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778869217455
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 8:07:45 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778868465732
+    },
+    {
+      "data": {
+        "price": 350,
+        "category": "Beers",
+        "productId": 138,
+        "productName": "ABK",
+        "trackInventory": true
+      },
+      "time": "5/15/2026, 7:23:37 PM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778865817525
+    },
+    {
+      "data": {
+        "price": 350,
+        "category": "Beers",
+        "productId": 138,
+        "productName": "ABK",
+        "trackInventory": true
+      },
+      "time": "5/15/2026, 7:23:37 PM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778865817518
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 7:23:15 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778865795608
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:37 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865757014
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:37 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865757000
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865728619
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865728614
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864862778
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864862770
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:21:47 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862107901
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:21:47 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862107879
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:03:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860996344
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:03:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860996336
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 5:55:17 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778860517466
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 5:54:55 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860495347
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/13/2026, 1:07:49 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778627269524
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:30 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537610533
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:49 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537209861
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:47 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537207249
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": 675,
+        "product": "Amaro Del Capo",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199628
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 2,
+        "mode": "remove",
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199427
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199242
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 2,
+        "mode": "remove",
+        "price": 480,
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199077
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:38 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537198760
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:39 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536839756
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:33 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536833723
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:27 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536827623
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:17 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536817739
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "320.00",
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:11 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536811884
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "320.00",
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:08 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536808839
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "paid": 0,
+        "owner": "admin",
+        "total": 0,
+        "method": "cash",
+        "tableId": 16,
+        "remaining": 0,
+        "tableName": "3333"
+      },
+      "time": "5/11/2026, 10:31:49 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1778531509559
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "300.00",
+        "product": "Absolut Vodka",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:11 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529431995
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:11 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529431595
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "owner": "admin",
+        "amount": 750,
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:10 PM",
+      "type": "PAYMENT_RESET",
+      "actor": "admin",
+      "timestamp": 1778529430191
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "700.00",
+        "product": "ABK",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:01 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529421058
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "owner": "admin",
+        "amount": 750,
+        "method": "cash",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:14 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778528354692
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Absolut Vodka",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:11 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778528351975
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:11 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778528351635
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "180.00",
+        "product": "Cola",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 9:22:53 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778527373338
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 8:40:05 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778524805466
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 7:58:46 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778522326299
+    },
+    {
+      "data": {
+        "role": "waiter"
+      },
+      "time": "5/11/2026, 1:54:23 AM",
+      "type": "LOGOUT",
+      "actor": "jon",
+      "timestamp": 1778457263857
+    },
+    {
+      "data": {
+        "role": "waiter"
+      },
+      "time": "5/11/2026, 1:54:20 AM",
+      "type": "LOGIN",
+      "actor": "jon",
+      "timestamp": 1778457260892
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 1:54:27 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778457267117
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/11/2026, 8:17:30 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778523450072
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 8:51:51 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778525511574
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/11/2026, 9:23:31 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778527411006
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:27:55 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778527675694
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:51:56 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529116425
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 16,
+        "tableName": "3333"
+      },
+      "time": "5/11/2026, 10:31:28 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778531488507
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:13 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533933615
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:13 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533933778
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:17 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533937046
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533941231
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:24 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533944562
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:26 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533946284
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533947046
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533948379
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 7,
+        "mode": "remove",
+        "price": 675,
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:33 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533953347
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:34 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533954429
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:38 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533958646
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:43 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533963364
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:46 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533966297
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/11/2026, 11:54:50 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536490269
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:36 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537616335
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:39 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537619998
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:47 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537627032
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/14/2026, 1:59:32 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778716772388
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 5,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:31 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716831125
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 10,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:31 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716831289
+    },
+    {
+      "data": {
+        "field": "minQty",
+        "value": 5,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:33 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716833097
+    },
+    {
+      "data": {
+        "day": "2026-05-14",
+        "owner": "admin",
+        "amount": 350,
+        "method": "partial",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/14/2026, 2:01:58 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778716918210
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:02:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860970347
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:02:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860970356
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:06:43 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778861203563
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:06:43 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778861203567
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:22:58 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862178104
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:22:58 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862178122
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:01:51 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864511376
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:01:51 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864511382
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:49 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864869185
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:49 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864869188
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:25 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865745992
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:26 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865746002
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:23:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865788120
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:48:55 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778867335787
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 15,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/15/2026, 8:21:44 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778869304962
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 20,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/15/2026, 8:21:45 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778869305360
+    },
+    {
+      "data": {
+        "enabled": true
+      },
+      "time": "5/15/2026, 8:22:19 PM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "timestamp": 1778869339975
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347458
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347589
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347723
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347873
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347991
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348110
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348256
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348408
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348523
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348690
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348840
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348990
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349122
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349290
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349441
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349573
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349724
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:30 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869350290
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:30 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869350772
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:31 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869351206
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "mode": "decrease",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:33 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869353974
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "owner": "admin",
+        "amount": 7570,
+        "method": "cash",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:37 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778869357557
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:41 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869361226
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "mode": "decrease",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:43 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869363474
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 7570,
+        "owner": "admin",
+        "total": 7570,
+        "method": "cash",
+        "tableId": 14,
+        "remaining": 0,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 1:52:38 AM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1778889158154
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 450,
+        "owner": "admin",
+        "total": 3150,
+        "method": "partial",
+        "tableId": 17,
+        "remaining": 2700,
+        "tableName": "3",
+        "description": "jm"
+      },
+      "time": "5/16/2026, 1:52:43 AM",
+      "type": "TABLE_CLOSE_UNPAID",
+      "actor": "admin",
+      "timestamp": 1778889163747
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/16/2026, 12:25:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778927150366
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:51 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778927151707
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:53 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778927153122
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "owner": "admin",
+        "amount": 350,
+        "method": "cash",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:55 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778927155423
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "owner": "admin",
+        "amount": 350,
+        "method": "cash",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:55 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778927155423
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:53 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778927153122
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 18,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 12:25:51 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778927151707
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/16/2026, 12:25:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778927150366
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 450,
+        "owner": "admin",
+        "total": 3150,
+        "method": "partial",
+        "tableId": 17,
+        "remaining": 2700,
+        "tableName": "3",
+        "description": "jm"
+      },
+      "time": "5/16/2026, 1:52:43 AM",
+      "type": "TABLE_CLOSE_UNPAID",
+      "actor": "admin",
+      "timestamp": 1778889163747
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 7570,
+        "owner": "admin",
+        "total": 7570,
+        "method": "cash",
+        "tableId": 14,
+        "remaining": 0,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 1:52:38 AM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1778889158154
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "mode": "decrease",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:43 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869363474
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:41 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869361226
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "owner": "admin",
+        "amount": 7570,
+        "method": "cash",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:37 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778869357557
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "mode": "decrease",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:33 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869353974
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:31 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869351206
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:30 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869350772
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:30 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869350290
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349724
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349573
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349441
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349290
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:29 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869349122
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348990
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348840
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348690
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348523
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348408
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348256
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869348110
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347991
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347873
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347723
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347589
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 8:22:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869347458
+    },
+    {
+      "data": {
+        "enabled": true
+      },
+      "time": "5/15/2026, 8:22:19 PM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "timestamp": 1778869339975
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 20,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/15/2026, 8:21:45 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778869305360
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 15,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/15/2026, 8:21:44 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778869304962
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:48:55 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778867335787
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:23:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865788120
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:26 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865746002
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:25 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865745992
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:49 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864869188
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:49 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864869185
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:01:51 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864511382
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:01:51 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864511376
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:22:58 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862178122
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:22:58 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862178104
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:06:43 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778861203567
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:06:43 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778861203563
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:02:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860970356
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:02:50 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860970347
+    },
+    {
+      "data": {
+        "day": "2026-05-14",
+        "owner": "admin",
+        "amount": 350,
+        "method": "partial",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/14/2026, 2:01:58 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778716918210
+    },
+    {
+      "data": {
+        "field": "minQty",
+        "value": 5,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:33 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716833097
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 10,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:31 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716831289
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 5,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/14/2026, 2:00:31 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778716831125
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/14/2026, 1:59:32 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778716772388
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:47 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537627032
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:39 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537619998
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:36 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537616335
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/11/2026, 11:54:50 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536490269
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:46 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533966297
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:43 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533963364
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:38 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533958646
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:34 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533954429
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 7,
+        "mode": "remove",
+        "price": 675,
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:33 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533953347
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:28 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533948379
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:27 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533947046
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:26 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533946284
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:24 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533944562
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533941231
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:17 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533937046
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:13 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533933778
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 11:12:13 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778533933615
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 16,
+        "tableName": "3333"
+      },
+      "time": "5/11/2026, 10:31:28 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778531488507
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:51:56 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529116425
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:27:55 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778527675694
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/11/2026, 9:23:31 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778527411006
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 8:51:51 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778525511574
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/11/2026, 8:17:30 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778523450072
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 1:54:27 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778457267117
+    },
+    {
+      "data": {
+        "role": "waiter"
+      },
+      "time": "5/11/2026, 1:54:20 AM",
+      "type": "LOGIN",
+      "actor": "jon",
+      "timestamp": 1778457260892
+    },
+    {
+      "data": {
+        "role": "waiter"
+      },
+      "time": "5/11/2026, 1:54:23 AM",
+      "type": "LOGOUT",
+      "actor": "jon",
+      "timestamp": 1778457263857
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 7:58:46 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778522326299
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/11/2026, 8:40:05 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778524805466
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "180.00",
+        "product": "Cola",
+        "tableId": 13,
+        "tableName": "4"
+      },
+      "time": "5/11/2026, 9:22:53 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778527373338
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:11 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778528351635
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Absolut Vodka",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:11 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778528351975
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "owner": "admin",
+        "amount": 750,
+        "method": "cash",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:39:14 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778528354692
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "700.00",
+        "product": "ABK",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:01 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529421058
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "owner": "admin",
+        "amount": 750,
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:10 PM",
+      "type": "PAYMENT_RESET",
+      "actor": "admin",
+      "timestamp": 1778529430191
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:11 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529431595
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "qty": 1,
+        "mode": "remove",
+        "price": "300.00",
+        "product": "Absolut Vodka",
+        "tableId": 15,
+        "tableName": "5"
+      },
+      "time": "5/11/2026, 9:57:11 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778529431995
+    },
+    {
+      "data": {
+        "day": "2026-05-11",
+        "paid": 0,
+        "owner": "admin",
+        "total": 0,
+        "method": "cash",
+        "tableId": 16,
+        "remaining": 0,
+        "tableName": "3333"
+      },
+      "time": "5/11/2026, 10:31:49 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1778531509559
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "320.00",
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:08 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536808839
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "320.00",
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:11 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536811884
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:17 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536817739
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:27 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536827623
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:33 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536833723
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Amaro Del Capo",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:00:39 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778536839756
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": "450.00",
+        "product": "Augustiner",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:38 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537198760
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 2,
+        "mode": "remove",
+        "price": 480,
+        "product": "Bombay Gin",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199077
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199242
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 2,
+        "mode": "remove",
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199427
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "mode": "remove",
+        "price": 675,
+        "product": "Amaro Del Capo",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:39 AM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537199628
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:47 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537207249
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:06:49 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537209861
+    },
+    {
+      "data": {
+        "day": "2026-05-12",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 12,
+        "tableName": "2"
+      },
+      "time": "5/12/2026, 12:13:30 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778537610533
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/13/2026, 1:07:49 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778627269524
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 5:54:55 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860495347
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 5:55:17 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778860517466
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:03:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860996336
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:03:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778860996344
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:21:47 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862107879
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 6:21:47 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778862107901
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864862770
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:07:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778864862778
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865728614
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:08 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865728619
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:37 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865757000
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 7:22:37 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778865757014
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 14,
+        "tableName": "Banaku"
+      },
+      "time": "5/15/2026, 7:23:15 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778865795608
+    },
+    {
+      "data": {
+        "price": 350,
+        "category": "Beers",
+        "productId": 138,
+        "productName": "ABK",
+        "trackInventory": true
+      },
+      "time": "5/15/2026, 7:23:37 PM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778865817518
+    },
+    {
+      "data": {
+        "price": 350,
+        "category": "Beers",
+        "productId": 138,
+        "productName": "ABK",
+        "trackInventory": true
+      },
+      "time": "5/15/2026, 7:23:37 PM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "timestamp": 1778865817525
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/15/2026, 8:07:45 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778868465732
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:17 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778869217455
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221255
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221406
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221554
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221670
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221806
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:21 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869221939
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:22 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1778869222038
+    },
+    {
+      "data": {
+        "day": "2026-05-15",
+        "owner": "admin",
+        "amount": 450,
+        "method": "partial",
+        "tableId": 17,
+        "tableName": "3"
+      },
+      "time": "5/15/2026, 8:20:31 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1778869231371
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 0,
+        "total": 2800,
+        "tableId": 12,
+        "remaining": 2800,
+        "tableName": "2"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 350,
+        "total": 2330,
+        "tableId": 13,
+        "remaining": 1980,
+        "tableName": "4"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 0,
+        "total": 0,
+        "tableId": 15,
+        "remaining": 0,
+        "tableName": "5"
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778889265923
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "revenue": 8370,
+        "itemsSold": 40,
+        "paidRevenue": 8370,
+        "grossRevenue": 15850,
+        "tablesClosed": 6,
+        "outstandingAmount": 7480
+      },
+      "time": "5/16/2026, 1:54:25 AM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "timestamp": 1778889265924
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "paid": 350,
+        "total": 350,
+        "tableId": 18,
+        "remaining": 0,
+        "tableName": "Banaku"
+      },
+      "time": "5/16/2026, 5:57:27 PM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "timestamp": 1778947047945
+    },
+    {
+      "data": {
+        "day": "2026-05-16",
+        "revenue": 700,
+        "itemsSold": 13,
+        "paidRevenue": 700,
+        "grossRevenue": 5480,
+        "tablesClosed": 4,
+        "outstandingAmount": 4780
+      },
+      "time": "5/16/2026, 5:57:27 PM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "timestamp": 1778947047945
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/16/2026, 6:02:42 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778947362417
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 19,
+        "tableName": "3"
+      },
+      "time": "5/16/2026, 6:02:43 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1778947363760
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/16/2026, 6:03:12 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1778947392587
+    }
+  ],
+  "unpaid": [
+    {
+      "id": 113,
+      "paid": 450,
+      "items": [
+        {
+          "id": 36,
+          "pid": 192,
+          "qty": 7,
+          "name": "Belvedere Vodka",
+          "note": "",
+          "price": "450.00",
+          "paidAmount": 450
+        }
+      ],
+      "owner": "admin",
+      "table": "3",
+      "total": 3150,
+      "status": "partial",
+      "tableId": 17,
+      "closedAt": "5/16/2026, 1:52:43 AM",
+      "openedAt": "20:20",
+      "resolved": false,
+      "remaining": 2700,
+      "timestamp": 1778889163743,
+      "archiveDay": "2026-05-16",
+      "resolvedAt": null,
+      "description": "jm",
+      "archiveTimestamp": 1778889163743
+    },
+    {
+      "id": 112,
+      "paid": 0,
+      "items": [
+        {
+          "id": 30,
+          "pid": 141,
+          "qty": 3,
+          "name": "Bavaria kriko 0.4",
+          "note": "",
+          "price": "525.00",
+          "paidAmount": 0
+        },
+        {
+          "id": 31,
+          "pid": 138,
+          "qty": 1,
+          "name": "ABK",
+          "note": "",
+          "price": "350.00",
+          "paidAmount": 0
+        },
+        {
+          "id": 32,
+          "pid": 138,
+          "qty": 1,
+          "name": "ABK",
+          "note": "",
+          "price": "525.00",
+          "paidAmount": 0
+        },
+        {
+          "id": 33,
+          "pid": 141,
+          "qty": 1,
+          "name": "Bavaria kriko 0.4",
+          "note": "",
+          "price": "350.00",
+          "paidAmount": 0
+        }
+      ],
+      "owner": "admin",
+      "table": "2",
+      "total": 2800,
+      "status": "unpaid",
+      "tableId": 12,
+      "closedAt": "5/16/2026, 1:54:25 AM",
+      "openedAt": "20:17",
+      "resolved": false,
+      "remaining": 2800,
+      "timestamp": 1778889265931,
+      "archiveDay": "2026-05-16",
+      "resolvedAt": null,
+      "description": "Mbyllje ditore automatike",
+      "archiveTimestamp": 1778889265931
+    },
+    {
+      "id": 111,
+      "paid": 350,
+      "items": [
+        {
+          "id": 18,
+          "pid": 144,
+          "qty": 1,
+          "name": "Cola",
+          "note": "",
+          "price": "180.00",
+          "paidAmount": 0
+        },
+        {
+          "id": 23,
+          "pid": 138,
+          "qty": 1,
+          "name": "ABK",
+          "note": "",
+          "price": "350.00",
+          "paidAmount": 350
+        },
+        {
+          "id": 24,
+          "pid": 136,
+          "qty": 4,
+          "name": "Augustiner",
+          "note": "",
+          "price": "450.00",
+          "paidAmount": 0
+        }
+      ],
+      "owner": "admin",
+      "table": "4",
+      "total": 2330,
+      "status": "partial",
+      "tableId": 13,
+      "closedAt": "5/16/2026, 1:54:25 AM",
+      "openedAt": "20:51",
+      "resolved": false,
+      "remaining": 1980,
+      "timestamp": 1778889265936,
+      "archiveDay": "2026-05-16",
+      "resolvedAt": null,
+      "description": "Mbyllje ditore automatike",
+      "archiveTimestamp": 1778889265936
+    }
+  ],
+  "waiters": [
+    {
+      "username": "jon",
+      "name": "Jon",
+      "role": "waiter",
+      "mustChangePassword": false,
+      "createdAt": "2026-05-01T16:56:31.107Z"
+    }
+  ],
+  "eodReports": [
+    {
+      "id": "1778889265924",
+      "day": "2026-05-16",
+      "createdAt": "2026-05-15T23:54:25.000Z",
+      "tablesClosed": 6,
+      "revenue": "8370.00",
+      "paidRevenue": "8370.00",
+      "grossRevenue": "15850.00",
+      "outstandingAmount": "7480.00",
+      "itemsSold": 40,
+      "cancels": 11,
+      "unpaidCount": 3
+    },
+    {
+      "id": "1778947047945",
+      "day": "2026-05-16",
+      "createdAt": "2026-05-16T15:57:27.000Z",
+      "tablesClosed": 4,
+      "revenue": "700.00",
+      "paidRevenue": "700.00",
+      "grossRevenue": "5480.00",
+      "outstandingAmount": "4780.00",
+      "itemsSold": 13,
+      "cancels": 0,
+      "unpaidCount": 3
+    }
+  ],
+  "inventory": [
+    {
+      "pid": 129,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 130,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 131,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 132,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 133,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 134,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 135,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 136,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 137,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 138,
+      "qty": 0,
+      "minQty": 5,
+      "updatedAt": "5/16/2026, 12:25:53 PM"
+    },
+    {
+      "pid": 139,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 140,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 141,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 142,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 143,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 144,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 145,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 146,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 147,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 148,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 149,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 150,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 151,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 152,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 153,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 154,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 155,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 156,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 157,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 158,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 159,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 160,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 161,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 162,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 163,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 164,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 165,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 166,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 167,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 168,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 169,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 170,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 171,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 172,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 173,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 174,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 175,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 176,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 177,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 178,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 179,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 180,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 181,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 182,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 183,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 184,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 185,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 186,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 187,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 188,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 189,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 190,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 191,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 192,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 193,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 194,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 195,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    },
+    {
+      "pid": 196,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "5/11/2026, 7:58:46 PM"
+    }
+  ],
+  "settings": {
+    "inventoryEnabled": true,
+    "mapLocked": true,
+    "barName": "No.22",
+    "areas": null,
+    "lastEodAt": 1778947047945,
+    "restoreContext": {
+      "nbid": 19,
+      "noid": 39,
+      "npid": 197,
+      "ntid": 20,
+      "nslid": 21,
+      "slots": [
+        {
+          "id": 1,
+          "area": "inside",
+          "mapX": 164,
+          "mapY": 37,
+          "name": "Banaku"
+        },
+        {
+          "id": 2,
+          "area": "inside",
+          "mapX": 165,
+          "mapY": 224,
+          "name": "1"
+        },
+        {
+          "id": 3,
+          "area": "inside",
+          "mapX": 430,
+          "mapY": 215,
+          "name": "2"
+        },
+        {
+          "id": 4,
+          "area": "inside",
+          "mapX": 769,
+          "mapY": 212,
+          "name": "3"
+        },
+        {
+          "id": 5,
+          "area": "inside",
+          "mapX": 432,
+          "mapY": 363,
+          "name": "4"
+        },
+        {
+          "id": 6,
+          "area": "inside",
+          "mapX": 776,
+          "mapY": 358,
+          "name": "5"
+        },
+        {
+          "id": 7,
+          "area": "outside",
+          "mapX": 20,
+          "mapY": 72,
+          "name": "1"
+        },
+        {
+          "id": 8,
+          "area": "outside",
+          "mapX": 176,
+          "mapY": 73,
+          "name": "2"
+        },
+        {
+          "id": 9,
+          "area": "outside",
+          "mapX": 333,
+          "mapY": 73,
+          "name": "3"
+        },
+        {
+          "id": 10,
+          "area": "outside",
+          "mapX": 564,
+          "mapY": 74,
+          "name": "4"
+        },
+        {
+          "id": 11,
+          "area": "outside",
+          "mapX": 729,
+          "mapY": 74,
+          "name": "5"
+        },
+        {
+          "id": 12,
+          "area": "outside",
+          "mapX": 925,
+          "mapY": 73,
+          "name": "6"
+        },
+        {
+          "id": 13,
+          "area": "outside",
+          "mapX": 21,
+          "mapY": 218,
+          "name": "8"
+        },
+        {
+          "id": 15,
+          "area": "outside",
+          "mapX": 177,
+          "mapY": 217,
+          "name": "9"
+        },
+        {
+          "id": 16,
+          "area": "outside",
+          "mapX": 337,
+          "mapY": 216,
+          "name": "10"
+        },
+        {
+          "id": 17,
+          "area": "outside",
+          "mapX": 562,
+          "mapY": 217,
+          "name": "11"
+        },
+        {
+          "id": 18,
+          "area": "outside",
+          "mapX": 726,
+          "mapY": 213,
+          "name": "12"
+        },
+        {
+          "id": 19,
+          "area": "outside",
+          "mapX": 922,
+          "mapY": 204,
+          "name": "13"
+        }
+      ],
+      "inventory": [
+        {
+          "pid": 129,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 130,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 131,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 132,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 133,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 134,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 135,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 136,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 137,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 138,
+          "qty": 0,
+          "minQty": 5,
+          "updatedAt": "5/16/2026, 12:25:53 PM"
+        },
+        {
+          "pid": 139,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 140,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 141,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 142,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 143,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 144,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 145,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 146,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 147,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 148,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 149,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 150,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 151,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 152,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 153,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 154,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 155,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 156,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 157,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 158,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 159,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 160,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 161,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 162,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 163,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 164,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 165,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 166,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 167,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 168,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 169,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 170,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 171,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 172,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 173,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 174,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 175,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 176,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 177,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 178,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 179,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 180,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 181,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 182,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 183,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 184,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 185,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 186,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 187,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 188,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 189,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 190,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 191,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 192,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 193,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 194,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 195,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        },
+        {
+          "pid": 196,
+          "qty": 0,
+          "minQty": 0,
+          "updatedAt": "5/11/2026, 7:58:46 PM"
+        }
+      ],
+      "lastEodAt": 1778947047945,
+      "partyMode": {
+        "enabled": false,
+        "multiplier": 1.2
+      }
+    },
+    "waiterStoreMigrated": true,
+    "partyMode": {
+      "enabled": false,
+      "multiplier": 1.2
+    }
+  }
+}

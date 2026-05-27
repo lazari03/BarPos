@@ -3,63 +3,71 @@
    Single Responsibility: parse HTTP, delegate to ProductService
    =================================================================== */
 
+const { hasPermission } = require('../models/Roles');
+
 class ProductController {
-  /** @param {import('../services/ProductService')} service */
   constructor(service) {
     this._service = service;
   }
 
-  /** GET /products */
-  getAll(req, res) {
-    const products = this._service.getAll();
-    res.json(products);
+  _actor(req) {
+    if (req && req.auth && req.auth.username) return req.auth.username;
+    return req && req.body && req.body.user ? req.body.user : '';
   }
 
-  /** GET /products/:id */
-  getById(req, res) {
-    const id = parseInt(req.params.id);
-    const product = this._service.getById(id);
+  _requireManageProducts(req, res) {
+    if (req && req.auth && hasPermission(req.auth.role, 'MANAGE_PRODUCTS')) return true;
+    res.status(403).json({ error: 'Nuk ke leje për produktet.' });
+    return false;
+  }
+
+  async getAll(req, res) {
+    res.json(await this._service.getAll());
+  }
+
+  async getById(req, res) {
+    const product = await this._service.getById(parseInt(req.params.id));
     if (!product) return res.status(404).json({ error: 'Product not found' });
     res.json(product);
   }
 
-  /** POST /products */
-  create(req, res) {
-    const { name, cat, price, user } = req.body;
+  async create(req, res) {
+    const { name, cat, price, trackInventory } = req.body;
     if (!name || !price) return res.status(400).json({ error: 'name and price required' });
-    const product = this._service.create({ name, cat, price, user });
+    if (!this._requireManageProducts(req, res)) return;
+    const product = await this._service.create({ name, cat, price, trackInventory, user: this._actor(req) });
     res.status(201).json(product);
   }
 
-  /** PUT /products/:id */
-  update(req, res) {
+  async update(req, res) {
     const id = parseInt(req.params.id);
-    const product = this._service.update(id, req.body);
+    if (!this._requireManageProducts(req, res)) return;
+    const product = await this._service.update(id, Object.assign({}, req.body, { user: this._actor(req) }));
     if (!product) return res.status(404).json({ error: 'Product not found' });
     res.json(product);
   }
 
-  /** DELETE /products/:id */
-  delete(req, res) {
+  async delete(req, res) {
     const id = parseInt(req.params.id);
-    const ok = this._service.delete(id, req.body.user);
+    if (!this._requireManageProducts(req, res)) return;
+    const ok = await this._service.delete(id, this._actor(req));
     if (!ok) return res.status(404).json({ error: 'Product not found' });
     res.json({ ok: true });
   }
 
-  /** POST /products/import — UPSERT logic */
-  import(req, res) {
-    const { products, user } = req.body;
+  async import(req, res) {
+    const { products } = req.body;
     if (!Array.isArray(products)) return res.status(400).json({ error: 'products array required' });
-    const result = this._service.importProducts(products, user);
+    if (!this._requireManageProducts(req, res)) return;
+    const result = await this._service.importProducts(products, this._actor(req));
     res.json(result);
   }
 
-  /** DELETE /products/bulk */
-  deleteBulk(req, res) {
-    const { ids, user } = req.body;
+  async deleteBulk(req, res) {
+    const { ids } = req.body;
     if (!Array.isArray(ids)) return res.status(400).json({ error: 'ids array required' });
-    const result = this._service.deleteBulk(ids.map(Number), user);
+    if (!this._requireManageProducts(req, res)) return;
+    const result = await this._service.deleteBulk(ids.map(Number), this._actor(req));
     res.json(result);
   }
 }

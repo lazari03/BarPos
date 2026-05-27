@@ -1,173 +1,418 @@
-# Bar POS — Production Point of Sale
+# Bar POS
 
-A zero-dependency Node.js Bar POS application following SOLID principles and clean architecture.
+Local-first bar and restaurant POS built with Node.js and JSON storage.
+It runs on the shop PC, works on the local network, and can also be
+reached remotely through `ngrok` when needed.
 
-## Architecture
+This copy is prepared to run without `npm install` on the customer PC.
 
-```
-Controller → Service → Repository → Database (JSON file)
-```
+## What It Does
 
-| Layer        | Location              | Responsibility                        |
-|--------------|-----------------------|---------------------------------------|
-| Database     | `src/database/`       | Atomic JSON read/write (tmp+rename)   |
-| Repository   | `src/repositories/`   | Raw CRUD per collection               |
-| Service      | `src/services/`       | Business logic, validation, logging   |
-| Controller   | `src/controllers/`    | HTTP request/response, route handlers |
-| Server       | `src/server.js`       | DI composition root, routing, static  |
-| Frontend     | `public/`             | HTML, CSS (theme + components), JS    |
+- Table management with open, rename, transfer, close, and archive flow
+- Waiter and admin accounts with role-based actions
+- Item ordering, notes, quantity changes, and live bill updates
+- Split bill by item in a dedicated modal
+- Partial payment and `Pa Paguar` debt handling
+- Inventory page with low-stock list and quick restock
+- Product-level option to disable inventory while keeping sales active
+- Daily reports, archive reports, and analytics
+- Backups, restore, and `Rikthe Diten Aktuale`
+- Activity log for admin actions
+- Full setup export and support diagnostics export
+- Mobile-friendly layout for waiter use on phone
 
-## Quick Start
+## Requirements
+
+- Windows 10 or newer recommended
+- Node.js `18+`
+- `ngrok` only if you want remote access outside the local network
+
+## Quick Start (Recommended)
+
+Use the same command on Windows, macOS, and Linux:
 
 ```bash
-# Requires Node.js 14+
-npm start
-# → Opens on http://localhost:3000
+npm run app
 ```
 
-### Requirements
+This starts the server and opens:
 
-- Node.js 14+ installed
-- Grok installed (if your deployment workflow depends on Grok-based tooling)
+`http://localhost:3000`
 
-Or use the launch scripts:
-- **macOS / Linux:** `./start.sh`
-- **Windows:** `start.bat`
+To stop:
 
-## Default Login
-
-| Role   | Username | Password |
-|--------|----------|----------|
-| Admin  | admin    | admin    |
-
-Waiters are created by the admin from the "Kamarieret" panel.
-
-## API Endpoints
-
-### Sync (backward-compatible)
-| Method | Endpoint       | Description                    |
-|--------|----------------|--------------------------------|
-| GET    | `/api/version` | Current data version counter   |
-| GET    | `/api/data`    | Full state snapshot            |
-| POST   | `/api/data`    | Replace full state             |
-
-### Products
-| Method | Endpoint            | Description              |
-|--------|---------------------|--------------------------|
-| GET    | `/products`         | List all products        |
-| POST   | `/products`         | Create product           |
-| PUT    | `/products/:id`     | Update product           |
-| DELETE | `/products/:id`     | Delete product           |
-| POST   | `/products/import`  | Upsert import (array)    |
-| DELETE | `/products/bulk`    | Bulk delete `{ids:[…]}`  |
-
-### Tables & Orders
-| Method | Endpoint               | Description                  |
-|--------|------------------------|------------------------------|
-| POST   | `/tables`              | Open new table               |
-| PUT    | `/tables/:id`          | Update table                 |
-| POST   | `/orders`              | Add item to table            |
-| PUT    | `/orders/:id`          | Update order quantity        |
-| DELETE | `/orders/:id`          | Remove order                 |
-| POST   | `/tables/:id/pay`      | Record payment               |
-| POST   | `/tables/:id/close`    | Close and archive table      |
-
-### Archive, Logs, Unpaid
-| Method | Endpoint                  | Description              |
-|--------|---------------------------|--------------------------|
-| GET    | `/archive`                | All archived data        |
-| GET    | `/archive/:day`           | Archive for specific day |
-| GET    | `/unpaid`                 | All unpaid bills         |
-| POST   | `/unpaid/:id/resolve`     | Mark unpaid as resolved |
-| GET    | `/logs`                   | Activity log             |
-| GET    | `/stats/daily`            | Today's revenue stats    |
-
-### Auth & Waiters
-| Method | Endpoint        | Description            |
-|--------|-----------------|------------------------|
-| POST   | `/auth/login`   | Authenticate user      |
-| GET    | `/waiters`      | List all waiters       |
-| POST   | `/waiters`      | Create waiter          |
-| DELETE | `/waiters/:id`  | Delete waiter          |
-
-### Operations
-| Method | Endpoint      | Description                              |
-|--------|---------------|------------------------------------------|
-| POST   | `/end-of-day` | Close all tables, archive, create unpaid |
-| POST   | `/full-reset` | Wipe all data (irreversible)             |
-
-## Project Structure
-
-```
-BarPOS/
-├── package.json
-├── README.md
-├── start.sh / start.bat
-├── data/
-│   └── database.json          # Auto-created, atomic writes
-├── src/
-│   ├── server.js              # HTTP server + DI root
-│   ├── database/
-│   │   └── JsonDatabase.js    # Persistence layer
-│   ├── repositories/          # Data access (7 repos)
-│   │   ├── ProductRepository.js
-│   │   ├── TableRepository.js
-│   │   ├── OrderRepository.js
-│   │   ├── ArchiveRepository.js
-│   │   ├── LogRepository.js
-│   │   ├── UnpaidRepository.js
-│   │   └── WaiterRepository.js
-│   ├── services/              # Business logic (4 services)
-│   │   ├── ProductService.js
-│   │   ├── TableService.js
-│   │   ├── AuthService.js
-│   │   └── SyncService.js
-│   ├── controllers/           # HTTP handlers (4 controllers)
-│   │   ├── ProductController.js
-│   │   ├── TableController.js
-│   │   ├── AuthController.js
-│   │   └── SyncController.js
-│   └── utils/
-│       └── Router.js          # Lightweight URL router
-└── public/
-    ├── index.html
-    ├── css/
-    │   ├── theme.css          # ⚠️ ONLY place to define colors
-    │   └── styles.css         # Component styles (uses var() only)
-    └── js/
-        └── app.js             # Client-side application
+```bash
+npm run app:stop
 ```
 
-## Theme Policy
+You can still use `start.bat` and `stop.bat` on Windows if you prefer supervisor mode with auto-restart + ngrok integration.
 
-> **Do NOT define color values outside `public/css/theme.css`.**
+## Installation On Windows
 
-All colors are centralized as CSS custom properties in `theme.css`. Every other file — `styles.css`, `index.html`, `app.js` — must reference colors exclusively via `var(--color-xxx)`.
+### 1. Install Node.js
 
-### Available CSS Variables
+Install the LTS version of Node.js from:
 
-| Variable              | Default     | Usage                    |
-|-----------------------|-------------|--------------------------|
-| `--color-primary`     | `#ff4d2e`   | Primary accent (red)     |
-| `--color-secondary`   | `#ffb020`   | Secondary accent (amber) |
-| `--color-bg`          | `#0c0c10`   | Page background          |
-| `--color-surface-1`   | `#13131a`   | Sidebar, cards           |
-| `--color-surface-2`   | `#1a1a24`   | Table cards, inputs      |
-| `--color-surface-3`   | `#22222f`   | Hover states             |
-| `--color-border`      | `#2e2e42`   | Borders                  |
-| `--color-text`        | `#f0f0f8`   | Primary text             |
-| `--color-text-muted`  | `#8888aa`   | Secondary text           |
-| `--color-text-dim`    | `#44445a`   | Disabled text            |
-| `--color-success`     | `#22c55e`   | Success states           |
-| `--color-warning`     | `#f59e0b`   | Warning states           |
-| `--color-danger`      | `#ef4444`   | Error / danger states    |
+`https://nodejs.org`
 
-## Data Safety
+After install, open `Command Prompt` and verify:
 
-- **Atomic writes:** Database writes use tmp file + rename to prevent corruption on crash.
-- **Migration:** On first start, the server auto-migrates from the legacy `data.json` format.
-- **Backup:** The original `data.json` is preserved as `data.json.backup` during migration.
+```bat
+node --version
+```
+
+You should see version `18` or newer.
+
+### 2. Install ngrok (optional, for remote access)
+
+If you want to open the POS from a phone outside the local network,
+install `ngrok`.
+
+Download from:
+
+`https://ngrok.com/download`
+
+Then do one of these:
+
+- Put `ngrok.exe` in your system `PATH`
+- Or copy `ngrok.exe` into the Bar POS main folder
+
+Recommended first-time setup:
+
+```bat
+ngrok config add-authtoken YOUR_TOKEN_HERE
+```
+
+If `ngrok` is not installed, the POS still works locally on the shop PC.
+
+### 3. Copy The Project Folder
+
+Copy the full `BarPOS` folder to the target PC.
+
+Important:
+
+- Keep the full folder structure
+- Do not remove `src/`, `public/`, `data/`, or `scripts/`
+- Do not rename files like `start.bat` or `stop.bat`
+
+### 4. No npm install needed
+
+This project is prepared to run directly.
+
+You do **not** need:
+
+```bat
+npm install
+```
+
+### 5. Start The App
+
+Double-click:
+
+`start.bat`
+
+Or run:
+
+```bat
+start.bat
+```
+
+The app opens at:
+
+`http://localhost:3000`
+
+If `ngrok` is available, the public URL is written to:
+
+`runtime/ngrok-url.txt`
+
+### 6. Stop The App
+
+To stop everything cleanly, use:
+
+`stop.bat`
+
+This stops:
+
+- the Bar POS server
+- the background supervisor
+- `ngrok`
+
+## Windows Launch Behavior
+
+On Windows, `start.bat` launches a hidden supervisor process.
+
+This means:
+
+- closing the visible CMD window does not stop the app
+- if `node` stops, it is started again
+- if `ngrok` stops, it is started again
+- the local app keeps running in the background
+
+Runtime files:
+
+- `runtime/barpos-server.pid`
+- `runtime/ngrok.pid`
+- `runtime/supervisor.pid`
+- `runtime/ngrok-url.txt`
+
+Logs:
+
+- `runtime/logs/supervisor.log`
+- `runtime/logs/server.out.log`
+- `runtime/logs/server.err.log`
+- `runtime/logs/ngrok.out.log`
+- `runtime/logs/ngrok.err.log`
+
+## First Login
+
+Default admin account:
+
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | `admin` | `admin` |
+
+After first login:
+
+1. Change the admin password
+2. Add waiter accounts from `Kamarieret`
+3. Add your products
+4. Check inventory settings
+5. Create a backup after initial setup
+
+## Daily Use
+
+### Open And Manage Tables
+
+From `Paneli`:
+
+- open a new table
+- tap a table to enter the bill
+- use the pencil icon to rename the table
+- the waiter who opened the table can manage it
+- admin can also manage and close it
+
+### Add Products
+
+Inside the table screen:
+
+- tap products to add them
+- change quantities
+- add notes
+- remove items if needed
+
+### Split Bill
+
+Use `Nda Faturen` to open the split modal.
+
+You can:
+
+- choose exact item quantities
+- see how much belongs to the split part
+- move that amount into partial payment flow
+
+### Payments
+
+Supported flow:
+
+- full payment
+- partial payment
+- unpaid closing with description
+- later unpaid resolution by admin
+
+### Inventory
+
+Inventory has its own page.
+
+You can:
+
+- activate or deactivate inventory globally
+- keep products active for sale even when inventory is off
+- disable inventory for a single product
+- see low-stock items
+- restock quickly from the side panel
+
+Important:
+
+- if inventory is disabled for a product, it still sells normally
+- that product does not count as low stock
+- that product does not appear in quick restock warnings
+
+### Reports And Analytics
+
+Inside `Cilesimet`, admin can access:
+
+- end-of-day reports
+- archive reports
+- analytics by staff
+- hourly sales analytics
+- daily trend analytics
+- activity log
+
+### Backups And Restore
+
+Inside `Cilesimet`, admin can:
+
+- create backups
+- restore a previous backup
+- delete one or many restore points
+- return to the current day with `Rikthe Diten Aktuale`
+
+Important:
+
+- the `Rikthe Diten Aktuale` button appears only after restoring
+  a past state
+- before restore, the app creates a safety backup of the current state
+
+### Exports
+
+Admin can export:
+
+- reports
+- full setup
+- support diagnostics
+
+Excel export uses a bundled local XLSX file, so it does not depend
+on a CDN.
+
+## Admin-Only Tools
+
+Admin has access to:
+
+- waiter management
+- password reset for staff
+- reports and analytics
+- inventory management
+- backup and restore
+- full setup export
+- support diagnostics export
+- full reset
+
+## Full Setup Export
+
+`Eksporto Setup-in e Plote` creates a JSON package containing the
+current business setup and report data.
+
+Use it when:
+
+- moving to another PC
+- creating a safe migration copy
+- preparing a clean deployment transfer
+
+## Support Diagnostics Export
+
+`Eksporto Diagnostiken` creates a support package with:
+
+- app version
+- sync version
+- data summary
+- backup list
+- log tails
+- runtime state
+
+Use it when a customer reports a problem and you need support data
+without manually browsing the files.
+
+## Data And Safety
+
+Main data locations:
+
+- `data/database.json`
+- `data/backups/`
+- `data/eod-reports/`
+- `runtime/logs/`
+
+Safety features:
+
+- atomic JSON writes
+- temp-file recovery
+- backup restore with safety snapshot
+- current-day return after restore
+- generated session secret
+- generated waiter encryption secret
+- password hashes upgraded to salted `scrypt`
+
+## Local And Remote Access
+
+### Local
+
+Open on the same PC:
+
+`http://localhost:3000`
+
+### Same Wi-Fi / Local Network
+
+Open from another device on the same network with the PC IP:
+
+`http://YOUR-PC-IP:3000`
+
+### Remote Through ngrok
+
+If `ngrok` is installed and running, read the public URL from:
+
+`runtime/ngrok-url.txt`
+
+Open that URL from the remote phone or another PC.
+
+## Troubleshooting
+
+### App does not open
+
+Check:
+
+- Node.js is installed
+- `node --version` works
+- `src/server.js` exists
+- port `3000` is free
+
+### Local works but ngrok does not
+
+Check:
+
+- `ngrok.exe` is in PATH or in the project root
+- `ngrok config add-authtoken ...` was done once
+- `runtime/ngrok-url.txt` exists
+- `runtime/logs/ngrok.err.log` for errors
+
+### App looks frozen
+
+Use the in-app retry button first.
+
+If needed, check:
+
+- `runtime/logs/server.err.log`
+- `runtime/logs/ngrok.err.log`
+- `runtime/logs/supervisor.log`
+
+### Restore or sync issue
+
+Use support export from `Cilesimet` and inspect:
+
+- current backup list
+- runtime logs
+- recent activity log
+
+## Other Ways To Start
+
+### macOS / Linux
+
+```bash
+./start.sh
+```
+
+### Manual start
+
+```bash
+node src/server.js
+```
+
+## Technical Notes
+
+- Backend: Node.js HTTP server
+- Frontend: HTML, CSS, vanilla JavaScript
+- Storage: JSON files on disk
+- Sync: versioned snapshot sync with merge support
+- Security: signed session cookies and local password hashing
 
 ## License
 
-Private — All rights reserved.
+Private. All rights reserved.

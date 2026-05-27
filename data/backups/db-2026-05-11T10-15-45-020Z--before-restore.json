@@ -1,0 +1,2252 @@
+{
+  "version": 1778494533782,
+  "state": {
+    "tables": [],
+    "orders": [],
+    "products": [
+      {
+        "id": 129,
+        "name": "Long Drink",
+        "cat": "Spritz & Drinks",
+        "price": "450.00",
+        "trackInventory": true
+      },
+      {
+        "id": 130,
+        "name": "Aperol Spritz",
+        "cat": "Spritz & Drinks",
+        "price": "500.00",
+        "trackInventory": true
+      },
+      {
+        "id": 131,
+        "name": "Campari Spritz",
+        "cat": "Spritz & Drinks",
+        "price": "500.00",
+        "trackInventory": true
+      },
+      {
+        "id": 132,
+        "name": "Corona",
+        "cat": "Beers",
+        "price": "400.00",
+        "trackInventory": true
+      },
+      {
+        "id": 133,
+        "name": "Heineken",
+        "cat": "Beers",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 134,
+        "name": "Heineken 0.0",
+        "cat": "Beers",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 135,
+        "name": "Korca",
+        "cat": "Beers",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 136,
+        "name": "Augustiner",
+        "cat": "Beers",
+        "price": "450.00",
+        "trackInventory": true
+      },
+      {
+        "id": 137,
+        "name": "Baladin",
+        "cat": "Beers",
+        "price": "700.00",
+        "trackInventory": true
+      },
+      {
+        "id": 138,
+        "name": "ABK",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 139,
+        "name": "Budweiser",
+        "cat": "Beers",
+        "price": "250.00",
+        "trackInventory": true
+      },
+      {
+        "id": 140,
+        "name": "Erdinger",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 141,
+        "name": "Bavaria kriko 0.4",
+        "cat": "Beers",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 142,
+        "name": "Franziskaner 0.5",
+        "cat": "Beers",
+        "price": "450.00",
+        "trackInventory": true
+      },
+      {
+        "id": 143,
+        "name": "Bravo P.M.L.",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 144,
+        "name": "Cola",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 145,
+        "name": "Cola 0",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 146,
+        "name": "Fanta ex",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 147,
+        "name": "Fanta Portokall",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 148,
+        "name": "Lemon Soda",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 149,
+        "name": "Oran Soda",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 150,
+        "name": "Red Bull",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "400.00",
+        "trackInventory": true
+      },
+      {
+        "id": 151,
+        "name": "Rose Lemonade",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "500.00",
+        "trackInventory": true
+      },
+      {
+        "id": 152,
+        "name": "Çaj i ftohtë pjeshkë",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 153,
+        "name": "Çaj i ftohtë limon",
+        "cat": "Soft Drinks & Iced Teas",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 154,
+        "name": "Glina",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true
+      },
+      {
+        "id": 155,
+        "name": "Tepelena",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true
+      },
+      {
+        "id": 156,
+        "name": "Lajthiza",
+        "cat": "Water & Tonics",
+        "price": "80.00",
+        "trackInventory": true
+      },
+      {
+        "id": 157,
+        "name": "Ujë Tonik",
+        "cat": "Water & Tonics",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 158,
+        "name": "B-52",
+        "cat": "Water & Tonics",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 159,
+        "name": "Kafe Espresso",
+        "cat": "Coffees & Hot Drinks",
+        "price": "80.00",
+        "trackInventory": true
+      },
+      {
+        "id": 160,
+        "name": "Kafe e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "130.00",
+        "trackInventory": true
+      },
+      {
+        "id": 161,
+        "name": "Kafe latte",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 162,
+        "name": "Kapuçino",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 163,
+        "name": "Kakao",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 164,
+        "name": "Kapuçino Bustin",
+        "cat": "Coffees & Hot Drinks",
+        "price": "180.00",
+        "trackInventory": true
+      },
+      {
+        "id": 165,
+        "name": "Çaj",
+        "cat": "Coffees & Hot Drinks",
+        "price": "80.00",
+        "trackInventory": true
+      },
+      {
+        "id": 166,
+        "name": "Çokollatë e nxehtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 167,
+        "name": "Frape",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 168,
+        "name": "Korneto",
+        "cat": "Coffees & Hot Drinks",
+        "price": "150.00",
+        "trackInventory": true
+      },
+      {
+        "id": 169,
+        "name": "Kakao e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "220.00",
+        "trackInventory": true
+      },
+      {
+        "id": 170,
+        "name": "Kapuçino e ftohtë",
+        "cat": "Coffees & Hot Drinks",
+        "price": "200.00",
+        "trackInventory": true
+      },
+      {
+        "id": 171,
+        "name": "Konjak Durrësi",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "150.00",
+        "trackInventory": true
+      },
+      {
+        "id": 172,
+        "name": "Raki",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "150.00",
+        "trackInventory": true
+      },
+      {
+        "id": 173,
+        "name": "Vodka",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 174,
+        "name": "Tanqueray Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 175,
+        "name": "Bombay Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "320.00",
+        "trackInventory": true
+      },
+      {
+        "id": 176,
+        "name": "Hendrick's Gin",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "500.00",
+        "trackInventory": true
+      },
+      {
+        "id": 177,
+        "name": "Gin Mare",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "650.00",
+        "trackInventory": true
+      },
+      {
+        "id": 178,
+        "name": "Gin Alchemist",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "500.00",
+        "trackInventory": true
+      },
+      {
+        "id": 179,
+        "name": "Amaro Montenegro",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 180,
+        "name": "Disaronno",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 181,
+        "name": "Amaro Del Capo",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "450.00",
+        "trackInventory": true
+      },
+      {
+        "id": 182,
+        "name": "Baileys",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "250.00",
+        "trackInventory": true
+      },
+      {
+        "id": 183,
+        "name": "Tequila",
+        "cat": "Spirits Liqueurs & Gins",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 184,
+        "name": "Lëng Portokalli",
+        "cat": "Fresh Juices & Food",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 185,
+        "name": "Lëng Frutash",
+        "cat": "Fresh Juices & Food",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 186,
+        "name": "Briosh",
+        "cat": "Fresh Juices & Food",
+        "price": "120.00",
+        "trackInventory": true
+      },
+      {
+        "id": 187,
+        "name": "Tost",
+        "cat": "Fresh Juices & Food",
+        "price": "150.00",
+        "trackInventory": true
+      },
+      {
+        "id": 188,
+        "name": "Jack Daniels",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 189,
+        "name": "Fernet Branca",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 190,
+        "name": "Jägermeister",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 191,
+        "name": "Absolut Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 192,
+        "name": "Belvedere Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "450.00",
+        "trackInventory": true
+      },
+      {
+        "id": 193,
+        "name": "Tito's Vodka",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 194,
+        "name": "Chivas",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "350.00",
+        "trackInventory": true
+      },
+      {
+        "id": 195,
+        "name": "Johnnie Walker Red",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "300.00",
+        "trackInventory": true
+      },
+      {
+        "id": 196,
+        "name": "Johnnie Walker Black Label",
+        "cat": "Whiskeys & Premium Spirits",
+        "price": "450.00",
+        "trackInventory": true
+      }
+    ],
+    "slots": [],
+    "ntid": 9,
+    "noid": 11,
+    "npid": 197,
+    "nbid": 3,
+    "nslid": 1,
+    "cur": null,
+    "mod": null,
+    "epid": null
+  },
+  "archive": {},
+  "log": [
+    {
+      "data": {
+        "filename": "BarPOS_Backup_2026-05-02.json"
+      },
+      "time": "5/2/2026, 7:06:57 PM",
+      "type": "SETUP_EXPORT",
+      "actor": "admin",
+      "timestamp": 1777741617770
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "mode": "remove",
+        "price": "300.00",
+        "product": "Disaronno",
+        "tableId": 8,
+        "tableName": "Banaku"
+      },
+      "time": "5/2/2026, 7:02:36 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1777741356423
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "mode": "remove",
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 8,
+        "tableName": "Banaku"
+      },
+      "time": "5/2/2026, 7:02:36 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1777741356223
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "mode": "remove",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 8,
+        "tableName": "Banaku"
+      },
+      "time": "5/2/2026, 7:02:36 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1777741356020
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "mode": "remove",
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 8,
+        "tableName": "Banaku"
+      },
+      "time": "5/2/2026, 7:02:35 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1777741355839
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "mode": "remove",
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 8,
+        "tableName": "Banaku"
+      },
+      "time": "5/2/2026, 7:02:35 PM",
+      "type": "CANCEL_ITEM",
+      "actor": "admin",
+      "timestamp": 1777741355089
+    },
+    {
+      "data": {
+        "to": "Banaku",
+        "day": "2026-05-02",
+        "from": "1",
+        "owner": "admin",
+        "toArea": "inside",
+        "tableId": 8,
+        "fromArea": "inside"
+      },
+      "time": "5/2/2026, 6:57:49 PM",
+      "type": "TABLE_RENAME",
+      "actor": "admin",
+      "timestamp": 1777741069297
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "owner": "admin",
+        "amount": 0,
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:54:28 PM",
+      "type": "PAYMENT_RESET",
+      "actor": "admin",
+      "timestamp": 1777740868105
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Disaronno",
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:53:30 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777740810155
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": "350.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:53:19 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777740799939
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:53:11 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777740791660
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": "350.00",
+        "product": "ABK",
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:53:05 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777740785538
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 8,
+        "tableName": "1"
+      },
+      "time": "5/2/2026, 6:51:00 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777740660771
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:47:31 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736851253
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:47:31 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736851251
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:44:05 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736645661
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:44:05 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736645660
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:43:23 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736603130
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:43:23 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736603129
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:43:11 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736591120
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:43:11 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736591119
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:38:41 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736321463
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:38:41 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736321462
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:36:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736176747
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:36:16 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736176746
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:35:03 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736103281
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:35:03 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777736103280
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:30:11 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777735811517
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 5:30:06 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777735806370
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 3:09:15 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777727355474
+    },
+    {
+      "data": {
+        "role": "admin"
+      },
+      "time": "5/2/2026, 2:28:47 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "timestamp": 1777724927453
+    },
+    {
+      "data": {
+        "day": "2026-05-02",
+        "qty": 1,
+        "price": "700.00",
+        "product": "Baladin",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/2/2026, 1:21:11 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777677671377
+    },
+    {
+      "data": {
+        "enabled": false
+      },
+      "time": "5/2/2026, 1:20:53 AM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "timestamp": 1777677653362
+    },
+    {
+      "data": {
+        "enabled": true
+      },
+      "time": "5/1/2026, 8:41:41 PM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "timestamp": 1777660901195
+    },
+    {
+      "data": {
+        "field": "minQty",
+        "value": 5,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/1/2026, 8:41:32 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777660892912
+    },
+    {
+      "data": {
+        "field": "qty",
+        "value": 24,
+        "productId": 138,
+        "productName": "ABK"
+      },
+      "time": "5/1/2026, 8:41:31 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777660891765
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "owner": "admin",
+        "amount": 300,
+        "method": "partial",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/1/2026, 8:41:11 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "timestamp": 1777660871563
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Amaro Montenegro",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/1/2026, 8:40:18 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777660818129
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "300.00",
+        "product": "Absolut Vodka",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/1/2026, 8:40:16 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777660816914
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "500.00",
+        "product": "Aperol Spritz",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/1/2026, 8:40:02 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777660802159
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 7,
+        "tableName": "BANAK"
+      },
+      "time": "5/1/2026, 8:39:49 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777660789645
+    },
+    {
+      "data": {
+        "price": 350,
+        "category": "Beers",
+        "productId": 141,
+        "productName": "Bavaria kriko 0.4",
+        "trackInventory": true
+      },
+      "time": "5/1/2026, 8:09:54 PM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777658994952
+    },
+    {
+      "data": {
+        "added": 68,
+        "skipped": 0
+      },
+      "time": "5/1/2026, 8:07:16 PM",
+      "type": "PRODUCT_IMPORT",
+      "actor": "admin",
+      "timestamp": 1777658836120
+    },
+    {
+      "data": {
+        "productId": 107,
+        "productName": "Vodka"
+      },
+      "time": "5/1/2026, 8:07:10 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658830512
+    },
+    {
+      "data": {
+        "productId": 43,
+        "productName": "Vodka"
+      },
+      "time": "5/1/2026, 8:07:09 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658829736
+    },
+    {
+      "data": {
+        "productId": 91,
+        "productName": "Ujë Tonik"
+      },
+      "time": "5/1/2026, 8:07:09 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658829134
+    },
+    {
+      "data": {
+        "productId": 27,
+        "productName": "Ujë Tonik"
+      },
+      "time": "5/1/2026, 8:07:08 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658828548
+    },
+    {
+      "data": {
+        "productId": 119,
+        "productName": "Tost"
+      },
+      "time": "5/1/2026, 8:07:08 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658828062
+    },
+    {
+      "data": {
+        "productId": 55,
+        "productName": "Tost"
+      },
+      "time": "5/1/2026, 8:07:06 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658826382
+    },
+    {
+      "data": {
+        "productId": 125,
+        "productName": "Tito's Vodka"
+      },
+      "time": "5/1/2026, 8:07:05 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658825939
+    },
+    {
+      "data": {
+        "productId": 61,
+        "productName": "Tito's Vodka"
+      },
+      "time": "5/1/2026, 8:07:05 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658825500
+    },
+    {
+      "data": {
+        "productId": 89,
+        "productName": "Tepelena"
+      },
+      "time": "5/1/2026, 8:07:05 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658825047
+    },
+    {
+      "data": {
+        "productId": 25,
+        "productName": "Tepelena"
+      },
+      "time": "5/1/2026, 8:07:04 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658824569
+    },
+    {
+      "data": {
+        "productId": 108,
+        "productName": "Tanqueray Gin"
+      },
+      "time": "5/1/2026, 8:07:04 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658824116
+    },
+    {
+      "data": {
+        "productId": 44,
+        "productName": "Tanqueray Gin"
+      },
+      "time": "5/1/2026, 8:07:03 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658823482
+    },
+    {
+      "data": {
+        "productId": 85,
+        "productName": "Rose Lemonade"
+      },
+      "time": "5/1/2026, 8:07:02 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658822702
+    },
+    {
+      "data": {
+        "productId": 21,
+        "productName": "Rose Lemonade"
+      },
+      "time": "5/1/2026, 8:07:00 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658820763
+    },
+    {
+      "data": {
+        "productId": 84,
+        "productName": "Red Bull"
+      },
+      "time": "5/1/2026, 8:07:00 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658820280
+    },
+    {
+      "data": {
+        "productId": 20,
+        "productName": "Red Bull"
+      },
+      "time": "5/1/2026, 8:06:59 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658819815
+    },
+    {
+      "data": {
+        "productId": 106,
+        "productName": "Raki"
+      },
+      "time": "5/1/2026, 8:06:59 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658819348
+    },
+    {
+      "data": {
+        "productId": 42,
+        "productName": "Raki"
+      },
+      "time": "5/1/2026, 8:06:58 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658818864
+    },
+    {
+      "data": {
+        "productId": 83,
+        "productName": "Oran Soda"
+      },
+      "time": "5/1/2026, 8:06:58 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658818406
+    },
+    {
+      "data": {
+        "productId": 19,
+        "productName": "Oran Soda"
+      },
+      "time": "5/1/2026, 8:06:57 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658817896
+    },
+    {
+      "data": {
+        "productId": 65,
+        "productName": "Long Drink"
+      },
+      "time": "5/1/2026, 8:06:57 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658817446
+    },
+    {
+      "data": {
+        "productId": 1,
+        "productName": "Long Drink"
+      },
+      "time": "5/1/2026, 8:06:56 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658816881
+    },
+    {
+      "data": {
+        "productId": 116,
+        "productName": "Lëng Portokalli"
+      },
+      "time": "5/1/2026, 8:06:56 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658816297
+    },
+    {
+      "data": {
+        "productId": 52,
+        "productName": "Lëng Portokalli"
+      },
+      "time": "5/1/2026, 8:06:55 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658815709
+    },
+    {
+      "data": {
+        "productId": 117,
+        "productName": "Lëng Frutash"
+      },
+      "time": "5/1/2026, 8:06:53 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658813854
+    },
+    {
+      "data": {
+        "productId": 53,
+        "productName": "Lëng Frutash"
+      },
+      "time": "5/1/2026, 8:06:53 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658813414
+    },
+    {
+      "data": {
+        "productId": 82,
+        "productName": "Lemon Soda"
+      },
+      "time": "5/1/2026, 8:06:52 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658812965
+    },
+    {
+      "data": {
+        "productId": 18,
+        "productName": "Lemon Soda"
+      },
+      "time": "5/1/2026, 8:06:52 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658812514
+    },
+    {
+      "data": {
+        "productId": 90,
+        "productName": "Lajthiza"
+      },
+      "time": "5/1/2026, 8:06:52 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658812072
+    },
+    {
+      "data": {
+        "productId": 26,
+        "productName": "Lajthiza"
+      },
+      "time": "5/1/2026, 8:06:51 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658811647
+    },
+    {
+      "data": {
+        "productId": 102,
+        "productName": "Korneto"
+      },
+      "time": "5/1/2026, 8:06:51 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658811132
+    },
+    {
+      "data": {
+        "productId": 38,
+        "productName": "Korneto"
+      },
+      "time": "5/1/2026, 8:06:49 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658809282
+    },
+    {
+      "data": {
+        "productId": 71,
+        "productName": "Korca"
+      },
+      "time": "5/1/2026, 8:06:48 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658808830
+    },
+    {
+      "data": {
+        "productId": 7,
+        "productName": "Korca"
+      },
+      "time": "5/1/2026, 8:06:48 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658808406
+    },
+    {
+      "data": {
+        "productId": 105,
+        "productName": "Konjak Durrësi"
+      },
+      "time": "5/1/2026, 8:06:47 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658807912
+    },
+    {
+      "data": {
+        "productId": 41,
+        "productName": "Konjak Durrësi"
+      },
+      "time": "5/1/2026, 8:06:47 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658807466
+    },
+    {
+      "data": {
+        "productId": 104,
+        "productName": "Kapuçino e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:46 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658806986
+    },
+    {
+      "data": {
+        "productId": 40,
+        "productName": "Kapuçino e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:46 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658806497
+    },
+    {
+      "data": {
+        "productId": 98,
+        "productName": "Kapuçino Bustin"
+      },
+      "time": "5/1/2026, 8:06:46 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658806064
+    },
+    {
+      "data": {
+        "productId": 34,
+        "productName": "Kapuçino Bustin"
+      },
+      "time": "5/1/2026, 8:06:45 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658805582
+    },
+    {
+      "data": {
+        "productId": 96,
+        "productName": "Kapuçino"
+      },
+      "time": "5/1/2026, 8:06:45 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658805047
+    },
+    {
+      "data": {
+        "productId": 32,
+        "productName": "Kapuçino"
+      },
+      "time": "5/1/2026, 8:06:44 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658804585
+    },
+    {
+      "data": {
+        "productId": 103,
+        "productName": "Kakao e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:44 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658804098
+    },
+    {
+      "data": {
+        "productId": 39,
+        "productName": "Kakao e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:43 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658803647
+    },
+    {
+      "data": {
+        "productId": 97,
+        "productName": "Kakao"
+      },
+      "time": "5/1/2026, 8:06:43 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658803128
+    },
+    {
+      "data": {
+        "productId": 33,
+        "productName": "Kakao"
+      },
+      "time": "5/1/2026, 8:06:42 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658802378
+    },
+    {
+      "data": {
+        "productId": 95,
+        "productName": "Kafe latte"
+      },
+      "time": "5/1/2026, 8:06:40 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658800362
+    },
+    {
+      "data": {
+        "productId": 31,
+        "productName": "Kafe latte"
+      },
+      "time": "5/1/2026, 8:06:39 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658799879
+    },
+    {
+      "data": {
+        "productId": 93,
+        "productName": "Kafe Espresso"
+      },
+      "time": "5/1/2026, 8:06:39 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658799413
+    },
+    {
+      "data": {
+        "productId": 29,
+        "productName": "Kafe Espresso"
+      },
+      "time": "5/1/2026, 8:06:38 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658798908
+    },
+    {
+      "data": {
+        "productId": 94,
+        "productName": "Kafe e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:38 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658798418
+    },
+    {
+      "data": {
+        "productId": 79,
+        "productName": "Cola 0"
+      },
+      "time": "5/1/2026, 8:06:37 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658797918
+    },
+    {
+      "data": {
+        "productId": 15,
+        "productName": "Cola 0"
+      },
+      "time": "5/1/2026, 8:06:37 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658797414
+    },
+    {
+      "data": {
+        "productId": 78,
+        "productName": "Cola"
+      },
+      "time": "5/1/2026, 8:06:36 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658796913
+    },
+    {
+      "data": {
+        "productId": 14,
+        "productName": "Cola"
+      },
+      "time": "5/1/2026, 8:06:36 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658796347
+    },
+    {
+      "data": {
+        "productId": 126,
+        "productName": "Chivas"
+      },
+      "time": "5/1/2026, 8:06:35 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658795815
+    },
+    {
+      "data": {
+        "productId": 62,
+        "productName": "Chivas"
+      },
+      "time": "5/1/2026, 8:06:35 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658795181
+    },
+    {
+      "data": {
+        "productId": 67,
+        "productName": "Campari Spritz"
+      },
+      "time": "5/1/2026, 8:06:34 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658794547
+    },
+    {
+      "data": {
+        "productId": 3,
+        "productName": "Campari Spritz"
+      },
+      "time": "5/1/2026, 8:06:33 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658793997
+    },
+    {
+      "data": {
+        "productId": 74,
+        "productName": "Budweiser"
+      },
+      "time": "5/1/2026, 8:06:33 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658793331
+    },
+    {
+      "data": {
+        "productId": 10,
+        "productName": "Budweiser"
+      },
+      "time": "5/1/2026, 8:06:32 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658792651
+    },
+    {
+      "data": {
+        "productId": 118,
+        "productName": "Briosh"
+      },
+      "time": "5/1/2026, 8:06:31 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658791021
+    },
+    {
+      "data": {
+        "productId": 77,
+        "productName": "Bravo P.M.L."
+      },
+      "time": "5/1/2026, 8:06:30 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658790530
+    },
+    {
+      "data": {
+        "productId": 30,
+        "productName": "Kafe e ftohtë"
+      },
+      "time": "5/1/2026, 8:06:20 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658780302
+    },
+    {
+      "data": {
+        "productId": 127,
+        "productName": "Johnnie Walker Red"
+      },
+      "time": "5/1/2026, 8:06:19 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658779461
+    },
+    {
+      "data": {
+        "productId": 63,
+        "productName": "Johnnie Walker Red"
+      },
+      "time": "5/1/2026, 8:06:19 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658779015
+    },
+    {
+      "data": {
+        "productId": 128,
+        "productName": "Johnnie Walker Black Label"
+      },
+      "time": "5/1/2026, 8:06:17 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658777664
+    },
+    {
+      "data": {
+        "productId": 64,
+        "productName": "Johnnie Walker Black Label"
+      },
+      "time": "5/1/2026, 8:06:17 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658777240
+    },
+    {
+      "data": {
+        "productId": 122,
+        "productName": "Jägermeister"
+      },
+      "time": "5/1/2026, 8:06:16 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658776782
+    },
+    {
+      "data": {
+        "productId": 58,
+        "productName": "Jägermeister"
+      },
+      "time": "5/1/2026, 8:06:16 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658776332
+    },
+    {
+      "data": {
+        "productId": 120,
+        "productName": "Jack Daniels"
+      },
+      "time": "5/1/2026, 8:06:15 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658775814
+    },
+    {
+      "data": {
+        "productId": 56,
+        "productName": "Jack Daniels"
+      },
+      "time": "5/1/2026, 8:06:15 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658775396
+    },
+    {
+      "data": {
+        "productId": 110,
+        "productName": "Hendrick's Gin"
+      },
+      "time": "5/1/2026, 8:06:14 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658774931
+    },
+    {
+      "data": {
+        "productId": 46,
+        "productName": "Hendrick's Gin"
+      },
+      "time": "5/1/2026, 8:06:14 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658774401
+    },
+    {
+      "data": {
+        "productId": 70,
+        "productName": "Heineken 0.0"
+      },
+      "time": "5/1/2026, 8:06:13 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658773817
+    },
+    {
+      "data": {
+        "productId": 6,
+        "productName": "Heineken 0.0"
+      },
+      "time": "5/1/2026, 8:06:13 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658773246
+    },
+    {
+      "data": {
+        "productId": 69,
+        "productName": "Heineken"
+      },
+      "time": "5/1/2026, 8:06:12 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658772847
+    },
+    {
+      "data": {
+        "productId": 5,
+        "productName": "Heineken"
+      },
+      "time": "5/1/2026, 8:06:12 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658772263
+    },
+    {
+      "data": {
+        "productId": 88,
+        "productName": "Glina"
+      },
+      "time": "5/1/2026, 8:06:11 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658771715
+    },
+    {
+      "data": {
+        "productId": 24,
+        "productName": "Glina"
+      },
+      "time": "5/1/2026, 8:06:11 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658771262
+    },
+    {
+      "data": {
+        "productId": 111,
+        "productName": "Gin Mare"
+      },
+      "time": "5/1/2026, 8:06:10 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658770684
+    },
+    {
+      "data": {
+        "productId": 47,
+        "productName": "Gin Mare"
+      },
+      "time": "5/1/2026, 8:06:10 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658770197
+    },
+    {
+      "data": {
+        "productId": 101,
+        "productName": "Frape"
+      },
+      "time": "5/1/2026, 8:06:09 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658769617
+    },
+    {
+      "data": {
+        "productId": 37,
+        "productName": "Frape"
+      },
+      "time": "5/1/2026, 8:06:09 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658769029
+    },
+    {
+      "data": {
+        "productId": 121,
+        "productName": "Fernet Branca"
+      },
+      "time": "5/1/2026, 8:06:08 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658768437
+    },
+    {
+      "data": {
+        "productId": 57,
+        "productName": "Fernet Branca"
+      },
+      "time": "5/1/2026, 8:06:07 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658767861
+    },
+    {
+      "data": {
+        "productId": 81,
+        "productName": "Fanta Portokall"
+      },
+      "time": "5/1/2026, 8:06:07 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658767144
+    },
+    {
+      "data": {
+        "productId": 17,
+        "productName": "Fanta Portokall"
+      },
+      "time": "5/1/2026, 8:06:06 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658766182
+    },
+    {
+      "data": {
+        "productId": 80,
+        "productName": "Fanta ex"
+      },
+      "time": "5/1/2026, 8:06:03 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658763548
+    },
+    {
+      "data": {
+        "productId": 16,
+        "productName": "Fanta ex"
+      },
+      "time": "5/1/2026, 8:06:02 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658762230
+    },
+    {
+      "data": {
+        "productId": 75,
+        "productName": "Erdinger"
+      },
+      "time": "5/1/2026, 8:06:01 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658761797
+    },
+    {
+      "data": {
+        "productId": 11,
+        "productName": "Erdinger"
+      },
+      "time": "5/1/2026, 8:06:01 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658761395
+    },
+    {
+      "data": {
+        "productId": 113,
+        "productName": "Disaronno"
+      },
+      "time": "5/1/2026, 8:06:00 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658760896
+    },
+    {
+      "data": {
+        "productId": 49,
+        "productName": "Disaronno"
+      },
+      "time": "5/1/2026, 8:06:00 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658760377
+    },
+    {
+      "data": {
+        "productId": 100,
+        "productName": "Çokollatë e nxehtë"
+      },
+      "time": "5/1/2026, 8:05:59 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658759798
+    },
+    {
+      "data": {
+        "productId": 36,
+        "productName": "Çokollatë e nxehtë"
+      },
+      "time": "5/1/2026, 8:05:59 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658759231
+    },
+    {
+      "data": {
+        "productId": 86,
+        "productName": "Çaj i ftohtë pjeshkë"
+      },
+      "time": "5/1/2026, 8:05:58 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658758528
+    },
+    {
+      "data": {
+        "productId": 22,
+        "productName": "Çaj i ftohtë pjeshkë"
+      },
+      "time": "5/1/2026, 8:05:55 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658755998
+    },
+    {
+      "data": {
+        "productId": 87,
+        "productName": "Çaj i ftohtë limon"
+      },
+      "time": "5/1/2026, 8:05:55 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658755514
+    },
+    {
+      "data": {
+        "productId": 23,
+        "productName": "Çaj i ftohtë limon"
+      },
+      "time": "5/1/2026, 8:05:54 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658754967
+    },
+    {
+      "data": {
+        "productId": 99,
+        "productName": "Çaj"
+      },
+      "time": "5/1/2026, 8:05:54 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658754302
+    },
+    {
+      "data": {
+        "productId": 35,
+        "productName": "Çaj"
+      },
+      "time": "5/1/2026, 8:05:53 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658753610
+    },
+    {
+      "data": {
+        "productId": 68,
+        "productName": "Corona"
+      },
+      "time": "5/1/2026, 8:05:48 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658748828
+    },
+    {
+      "data": {
+        "productId": 4,
+        "productName": "Corona"
+      },
+      "time": "5/1/2026, 8:05:47 PM",
+      "type": "PRODUCT_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658747908
+    },
+    {
+      "data": {
+        "removed": 24
+      },
+      "time": "5/1/2026, 8:05:42 PM",
+      "type": "PRODUCT_BULK_DELETE",
+      "actor": "admin",
+      "timestamp": 1777658742301
+    },
+    {
+      "data": {
+        "added": 64,
+        "skipped": 4
+      },
+      "time": "5/1/2026, 8:01:55 PM",
+      "type": "PRODUCT_IMPORT",
+      "actor": "admin",
+      "timestamp": 1777658515969
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 6,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:55:08 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777658108034
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 5,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:53:59 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777658039114
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "paid": 0,
+        "owner": "admin",
+        "total": 250,
+        "method": "cash",
+        "tableId": 4,
+        "remaining": 250,
+        "tableName": "1",
+        "description": "2"
+      },
+      "time": "5/1/2026, 7:53:57 PM",
+      "type": "TABLE_CLOSE_UNPAID",
+      "actor": "admin",
+      "timestamp": 1777658037434
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "250.00",
+        "product": "Bavaria kriko 0.4",
+        "tableId": 4,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:53:18 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777657998696
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 4,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:53:17 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777657997681
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "paid": 0,
+        "owner": "admin",
+        "total": 0,
+        "method": "cash",
+        "tableId": 2,
+        "remaining": 0,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:53:15 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1777657995400
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "paid": 0,
+        "owner": "admin",
+        "total": 0,
+        "method": "cash",
+        "tableId": 3,
+        "remaining": 0,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:53:12 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "timestamp": 1777657992150
+    },
+    {
+      "data": {
+        "day": "2026-05-01",
+        "qty": 1,
+        "price": "450.00",
+        "product": "Belvedere Vodka",
+        "tableId": 1,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:50:33 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "timestamp": 1777657833562
+    },
+    {
+      "data": {
+        "area": "outside",
+        "owner": "admin",
+        "tableId": 3,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:50:25 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777657825480
+    },
+    {
+      "data": {
+        "barName": "No.22"
+      },
+      "time": "5/1/2026, 7:49:26 PM",
+      "type": "BAR_NAME_UPDATE",
+      "actor": "admin",
+      "timestamp": 1777657766584
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 2,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:47:04 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777657624477
+    },
+    {
+      "data": {
+        "area": "inside",
+        "owner": "admin",
+        "tableId": 1,
+        "tableName": "1"
+      },
+      "time": "5/1/2026, 7:47:01 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "timestamp": 1777657621793
+    },
+    {
+      "data": {
+        "added": 64,
+        "skipped": 4
+      },
+      "time": "5/1/2026, 7:46:34 PM",
+      "type": "PRODUCT_IMPORT",
+      "actor": "admin",
+      "timestamp": 1777657594794
+    },
+    {
+      "data": {},
+      "time": "2026-05-01T17:55:05.056Z",
+      "user": "admin",
+      "action": "FULL_RESET"
+    },
+    {
+      "data": {},
+      "time": "2026-05-02T17:07:13.961Z",
+      "user": "admin",
+      "action": "FULL_RESET"
+    }
+  ],
+  "unpaid": [],
+  "waiters": [
+    {
+      "username": "jon",
+      "name": "Jon",
+      "role": "waiter",
+      "mustChangePassword": false,
+      "createdAt": "2026-05-01T16:56:31.107Z"
+    }
+  ],
+  "eodReports": [],
+  "inventory": [],
+  "settings": {
+    "inventoryEnabled": false,
+    "mapLocked": true,
+    "barName": "No.22",
+    "areas": null,
+    "restoreContext": {
+      "nbid": 3,
+      "noid": 11,
+      "npid": 197,
+      "ntid": 9,
+      "nslid": 1,
+      "slots": []
+    },
+    "waiterStoreMigrated": true
+  }
+}

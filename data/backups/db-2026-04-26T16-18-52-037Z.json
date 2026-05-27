@@ -1,0 +1,2065 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Birrë Fuçie 0.5L",
+      "cat": "Birrë",
+      "price": 3.5
+    },
+    {
+      "id": 2,
+      "name": "Birrë Fuçie 0.3L",
+      "cat": "Birrë",
+      "price": 2.5
+    },
+    {
+      "id": 3,
+      "name": "Birrë Shishe",
+      "cat": "Birrë",
+      "price": 3,
+      "trackInventory": true
+    },
+    {
+      "id": 4,
+      "name": "Craft IPA",
+      "cat": "Birrë",
+      "price": 4.5
+    },
+    {
+      "id": 5,
+      "name": "Corona",
+      "cat": "Birrë",
+      "price": 4
+    },
+    {
+      "id": 6,
+      "name": "Verë e Kuqe",
+      "cat": "Verë",
+      "price": 5
+    },
+    {
+      "id": 7,
+      "name": "Verë e Bardhë",
+      "cat": "Verë",
+      "price": 5
+    },
+    {
+      "id": 8,
+      "name": "Verë Rozë",
+      "cat": "Verë",
+      "price": 5
+    },
+    {
+      "id": 9,
+      "name": "Prosecco",
+      "cat": "Verë",
+      "price": 6
+    },
+    {
+      "id": 10,
+      "name": "Shampanjë",
+      "cat": "Verë",
+      "price": 12
+    },
+    {
+      "id": 11,
+      "name": "Whisky",
+      "cat": "Pije Spiriti",
+      "price": 6
+    },
+    {
+      "id": 12,
+      "name": "Vodka",
+      "cat": "Pije Spiriti",
+      "price": 5
+    },
+    {
+      "id": 13,
+      "name": "Gin",
+      "cat": "Pije Spiriti",
+      "price": 5.5
+    },
+    {
+      "id": 14,
+      "name": "Rum",
+      "cat": "Pije Spiriti",
+      "price": 5
+    },
+    {
+      "id": 15,
+      "name": "Tequila",
+      "cat": "Pije Spiriti",
+      "price": 5.5
+    },
+    {
+      "id": 16,
+      "name": "Mojito",
+      "cat": "Koktej",
+      "price": 9
+    },
+    {
+      "id": 17,
+      "name": "Margarita",
+      "cat": "Koktej",
+      "price": 9.5
+    },
+    {
+      "id": 18,
+      "name": "Aperol Spritz",
+      "cat": "Koktej",
+      "price": 9,
+      "trackInventory": true
+    },
+    {
+      "id": 19,
+      "name": "Long Island Iced Tea",
+      "cat": "Koktej",
+      "price": 12
+    },
+    {
+      "id": 20,
+      "name": "Cosmopolitan",
+      "cat": "Koktej",
+      "price": 9
+    },
+    {
+      "id": 21,
+      "name": "Coca-Cola",
+      "cat": "Pije Freskuese",
+      "price": 2.5
+    },
+    {
+      "id": 22,
+      "name": "Ujë me Gaz",
+      "cat": "Pije Freskuese",
+      "price": 2
+    },
+    {
+      "id": 23,
+      "name": "Ujë pa Gaz",
+      "cat": "Pije Freskuese",
+      "price": 1.5
+    },
+    {
+      "id": 24,
+      "name": "Lëng Portokalli",
+      "cat": "Pije Freskuese",
+      "price": 3
+    },
+    {
+      "id": 25,
+      "name": "Energjike",
+      "cat": "Pije Freskuese",
+      "price": 4
+    },
+    {
+      "id": 26,
+      "name": "Fruta të Thata",
+      "cat": "Snack",
+      "price": 3.5
+    },
+    {
+      "id": 27,
+      "name": "Chips",
+      "cat": "Snack",
+      "price": 2.5
+    },
+    {
+      "id": 28,
+      "name": "Ullinj",
+      "cat": "Snack",
+      "price": 4
+    },
+    {
+      "id": 29,
+      "name": "Pjatë Djathi",
+      "cat": "Snack",
+      "price": 12
+    }
+  ],
+  "tables": [
+    {
+      "id": 12,
+      "name": "banaku",
+      "open": true,
+      "paid": 8,
+      "at": "10:31",
+      "owner": "bruno",
+      "payMethod": "partial",
+      "area": "inside",
+      "capacity": 4
+    },
+    {
+      "id": 13,
+      "name": "54",
+      "open": true,
+      "paid": 0,
+      "at": "18:18",
+      "owner": "admin",
+      "area": "inside",
+      "capacity": 4
+    }
+  ],
+  "orders": [
+    {
+      "id": 42,
+      "tid": 12,
+      "pid": 2,
+      "name": "Birrë Fuçie 0.3L",
+      "price": 2.5,
+      "qty": 3,
+      "note": "",
+      "paidAmount": 7.5
+    },
+    {
+      "id": 43,
+      "tid": 12,
+      "pid": 24,
+      "name": "Lëng Portokalli",
+      "price": 3,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0.5
+    },
+    {
+      "id": 44,
+      "tid": 12,
+      "pid": 13,
+      "name": "Gin",
+      "price": 5.5,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    },
+    {
+      "id": 45,
+      "tid": 12,
+      "pid": 26,
+      "name": "Fruta të Thata",
+      "price": 3.5,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    },
+    {
+      "id": 46,
+      "tid": 12,
+      "pid": 21,
+      "name": "Coca-Cola",
+      "price": 2.5,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    },
+    {
+      "id": 47,
+      "tid": 12,
+      "pid": 5,
+      "name": "Corona",
+      "price": 4,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    },
+    {
+      "id": 48,
+      "tid": 12,
+      "pid": 1,
+      "name": "Birrë Fuçie 0.5L",
+      "price": 3.5,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    },
+    {
+      "id": 49,
+      "tid": 12,
+      "pid": 3,
+      "name": "Birrë Shishe",
+      "price": 3,
+      "qty": 1,
+      "note": "",
+      "paidAmount": 0
+    }
+  ],
+  "archive": {},
+  "logs": [
+    {
+      "timestamp": 1777220332012,
+      "time": "4/26/2026, 6:18:52 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 13,
+        "tableName": "54",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777219349819,
+      "time": "4/26/2026, 6:02:29 PM",
+      "type": "BAR_NAME_UPDATE",
+      "actor": "admin",
+      "data": {
+        "barName": "No 22"
+      }
+    },
+    {
+      "timestamp": 1777218634180,
+      "time": "4/26/2026, 5:50:34 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1777192539866,
+      "time": "4/26/2026, 10:35:39 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "amount": 8,
+        "method": "partial",
+        "owner": "bruno"
+      }
+    },
+    {
+      "timestamp": 1777192529266,
+      "time": "4/26/2026, 10:35:29 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1777192528918,
+      "time": "4/26/2026, 10:35:28 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Birrë Fuçie 0.5L",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1777192528637,
+      "time": "4/26/2026, 10:35:28 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777192528284,
+      "time": "4/26/2026, 10:35:28 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Corona",
+        "qty": 1,
+        "price": 4
+      }
+    },
+    {
+      "timestamp": 1777192528014,
+      "time": "4/26/2026, 10:35:28 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Coca-Cola",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777192527699,
+      "time": "4/26/2026, 10:35:27 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Fruta të Thata",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1777192527355,
+      "time": "4/26/2026, 10:35:27 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Gin",
+        "qty": 1,
+        "price": 5.5
+      }
+    },
+    {
+      "timestamp": 1777192526908,
+      "time": "4/26/2026, 10:35:26 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Lëng Portokalli",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1777192421370,
+      "time": "4/26/2026, 10:33:41 AM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "data": {
+        "enabled": true
+      }
+    },
+    {
+      "timestamp": 1777192415120,
+      "time": "4/26/2026, 10:33:35 AM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "data": {
+        "enabled": false
+      }
+    },
+    {
+      "timestamp": 1777192358124,
+      "time": "4/26/2026, 10:32:38 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 25,
+        "productName": "Energjike",
+        "field": "minQty",
+        "value": 5
+      }
+    },
+    {
+      "timestamp": 1777192278150,
+      "time": "26/04/2026, 10:31:18",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777192269786,
+      "time": "26/04/2026, 10:31:09",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 12,
+        "tableName": "banaku",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777192265675,
+      "time": "26/04/2026, 10:31:05",
+      "type": "TABLE_OPEN",
+      "actor": "bruno",
+      "data": {
+        "tableId": 12,
+        "tableName": "banaku",
+        "area": "inside",
+        "owner": "bruno"
+      }
+    },
+    {
+      "timestamp": 1777160172660,
+      "time": "26/04/2026, 01:36:12",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Ujë pa Gaz",
+        "qty": 1,
+        "price": 1.5
+      }
+    },
+    {
+      "timestamp": 1777160165157,
+      "time": "26/04/2026, 01:36:05",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Ujë me Gaz",
+        "qty": 1,
+        "price": 2
+      }
+    },
+    {
+      "timestamp": 1777160142773,
+      "time": "26/04/2026, 01:35:42",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Corona",
+        "qty": 1,
+        "price": 4
+      }
+    },
+    {
+      "timestamp": 1777160142338,
+      "time": "26/04/2026, 01:35:42",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Coca-Cola",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777160142024,
+      "time": "26/04/2026, 01:35:42",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Chips",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777160140336,
+      "time": "26/04/2026, 01:35:40",
+      "type": "ADD_ITEM",
+      "actor": "bruno",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 11,
+        "tableName": "7",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1777160137438,
+      "time": "26/04/2026, 01:35:37",
+      "type": "TABLE_OPEN",
+      "actor": "bruno",
+      "data": {
+        "tableId": 11,
+        "tableName": "7",
+        "area": "inside",
+        "owner": "bruno"
+      }
+    },
+    {
+      "timestamp": 1777160124278,
+      "time": "26/04/2026, 01:35:24",
+      "type": "LOGIN",
+      "actor": "bruno",
+      "data": {
+        "role": "waiter"
+      }
+    },
+    {
+      "timestamp": 1777160075048,
+      "time": "4/26/2026, 1:34:35 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1777159140736,
+      "time": "4/26/2026, 1:19:00 AM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 10,
+        "tableName": "fonsi",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777159124612,
+      "time": "4/26/2026, 1:18:44 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1777159119040,
+      "time": "4/26/2026, 1:18:39 AM",
+      "type": "LOGOUT",
+      "actor": "bruno",
+      "data": {
+        "role": "waiter"
+      }
+    },
+    {
+      "timestamp": 1777159076800,
+      "time": "4/26/2026, 1:17:56 AM",
+      "type": "LOGIN",
+      "actor": "bruno",
+      "data": {
+        "role": "waiter"
+      }
+    },
+    {
+      "timestamp": 1777159072023,
+      "time": "4/26/2026, 1:17:52 AM",
+      "type": "LOGOUT",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158984349,
+      "time": "4/26/2026, 1:16:24 AM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 3,
+        "productName": "Birrë Shishe",
+        "field": "minQty",
+        "value": 5
+      }
+    },
+    {
+      "timestamp": 1777158824506,
+      "time": "4/26/2026, 1:13:44 AM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "total": 12,
+        "paid": 12,
+        "remaining": 0,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158813175,
+      "time": "4/26/2026, 1:13:33 AM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 9,
+        "tableName": "5",
+        "total": 0,
+        "paid": 0,
+        "remaining": 0,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158792468,
+      "time": "4/26/2026, 1:13:12 AM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 9,
+        "tableName": "5",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158784721,
+      "time": "4/26/2026, 1:13:04 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "amount": 9,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158763472,
+      "time": "4/26/2026, 1:12:43 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "amount": 3,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158687820,
+      "time": "4/26/2026, 1:11:27 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "product": "Lëng Portokalli",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1777158682953,
+      "time": "4/26/2026, 1:11:22 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1777158681887,
+      "time": "4/26/2026, 1:11:21 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "product": "Birrë Fuçie 0.5L",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1777158680353,
+      "time": "4/26/2026, 1:11:20 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-04-26",
+        "tableId": 8,
+        "tableName": "§",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1777158675612,
+      "time": "4/26/2026, 1:11:15 AM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 8,
+        "tableName": "§",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1777158632005,
+      "time": "4/26/2026, 1:10:32 AM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 3,
+        "productName": "Birrë Shishe",
+        "category": "Birrë",
+        "price": 3,
+        "trackInventory": true
+      }
+    },
+    {
+      "timestamp": 1777158621873,
+      "time": "4/26/2026, 1:10:21 AM",
+      "type": "PRODUCT_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 18,
+        "productName": "Aperol Spritz",
+        "category": "Koktej",
+        "price": 9,
+        "trackInventory": true
+      }
+    },
+    {
+      "timestamp": 1777158570305,
+      "time": "4/26/2026, 1:09:30 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1777118827432,
+      "time": "4/25/2026, 2:07:07 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1774045788239,
+      "time": "3/20/2026, 11:29:48 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 7,
+        "tableName": "hhh",
+        "product": "Chips",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1774045787622,
+      "time": "3/20/2026, 11:29:47 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 7,
+        "tableName": "hhh",
+        "product": "Birrë Fuçie 0.5L",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1774045787089,
+      "time": "3/20/2026, 11:29:47 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 7,
+        "tableName": "hhh",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1774045784675,
+      "time": "3/20/2026, 11:29:44 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 7,
+        "tableName": "hhh",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1774045597124,
+      "time": "3/20/2026, 11:26:37 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 6,
+        "tableName": "jozi",
+        "total": 29,
+        "paid": 29,
+        "remaining": 0,
+        "method": "cash",
+        "owner": "test"
+      }
+    },
+    {
+      "timestamp": 1774045594902,
+      "time": "3/20/2026, 11:26:34 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 6,
+        "tableName": "jozi",
+        "amount": 29,
+        "method": "cash",
+        "owner": "test"
+      }
+    },
+    {
+      "timestamp": 1774045593006,
+      "time": "3/20/2026, 11:26:33 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-20",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Prosecco",
+        "qty": 1,
+        "price": 6
+      }
+    },
+    {
+      "timestamp": 1774045570691,
+      "time": "3/20/2026, 11:26:10 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763998986,
+      "time": "17/03/2026, 17:13:18",
+      "type": "LOGOUT",
+      "actor": "test",
+      "data": {
+        "role": "waiter"
+      }
+    },
+    {
+      "timestamp": 1773763988485,
+      "time": "17/03/2026, 17:13:08",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Ujë me Gaz",
+        "qty": 1,
+        "price": 2
+      }
+    },
+    {
+      "timestamp": 1773763986014,
+      "time": "17/03/2026, 17:13:06",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Prosecco",
+        "qty": 1,
+        "price": 6
+      }
+    },
+    {
+      "timestamp": 1773763983577,
+      "time": "17/03/2026, 17:13:03",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Lëng Portokalli",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1773763937002,
+      "time": "17/03/2026, 17:12:17",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Energjike",
+        "qty": 1,
+        "price": 4
+      }
+    },
+    {
+      "timestamp": 1773763927815,
+      "time": "17/03/2026, 17:12:07",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Coca-Cola",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1773763924782,
+      "time": "17/03/2026, 17:12:04",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1773763920398,
+      "time": "17/03/2026, 17:12:00",
+      "type": "ADD_ITEM",
+      "actor": "test",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 6,
+        "tableName": "jozi",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1773763918329,
+      "time": "17/03/2026, 17:11:58",
+      "type": "TABLE_OPEN",
+      "actor": "test",
+      "data": {
+        "tableId": 6,
+        "tableName": "jozi",
+        "area": "inside",
+        "owner": "test"
+      }
+    },
+    {
+      "timestamp": 1773763907199,
+      "time": "17/03/2026, 17:11:47",
+      "type": "LOGIN",
+      "actor": "test",
+      "data": {
+        "role": "waiter"
+      }
+    },
+    {
+      "timestamp": 1773763897857,
+      "time": "17/03/2026, 17:11:37",
+      "type": "LOGOUT",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763848064,
+      "time": "3/17/2026, 5:10:48 PM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tablesClosed": 1,
+        "revenue": 25.5,
+        "paidRevenue": 25.5,
+        "grossRevenue": 25.5,
+        "outstandingAmount": 0,
+        "itemsSold": 3
+      }
+    },
+    {
+      "timestamp": 1773763841167,
+      "time": "3/17/2026, 5:10:41 PM",
+      "type": "END_OF_DAY",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tablesClosed": 5,
+        "revenue": 138,
+        "paidRevenue": 138,
+        "grossRevenue": 138,
+        "outstandingAmount": 0,
+        "itemsSold": 23
+      }
+    },
+    {
+      "timestamp": 1773763841167,
+      "time": "3/17/2026, 5:10:41 PM",
+      "type": "TABLE_CLOSE_EOD",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 5,
+        "tableName": "rt",
+        "total": 25.5,
+        "paid": 25.5,
+        "remaining": 0
+      }
+    },
+    {
+      "timestamp": 1773763821992,
+      "time": "3/17/2026, 5:10:21 PM",
+      "type": "BACKUP_RESTORE",
+      "actor": "admin",
+      "data": {
+        "restoredBackup": "db-2026-03-17T16-09-09-127Z.json",
+        "safetyBackup": "db-2026-03-17T16-10-21-985Z--before-restore.json",
+        "mode": "restore_past_state"
+      }
+    },
+    {
+      "timestamp": 1773763745712,
+      "time": "3/17/2026, 5:09:05 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 5,
+        "tableName": "rt",
+        "amount": 25.5,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763740213,
+      "time": "3/17/2026, 5:09:00 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 5,
+        "tableName": "rt",
+        "product": "Aperol Spritz",
+        "qty": 1,
+        "price": 8.5
+      }
+    },
+    {
+      "timestamp": 1773763739611,
+      "time": "3/17/2026, 5:08:59 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 5,
+        "tableName": "rt",
+        "product": "Aperol Spritz",
+        "qty": 1,
+        "price": 8.5
+      }
+    },
+    {
+      "timestamp": 1773763739111,
+      "time": "3/17/2026, 5:08:59 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 5,
+        "tableName": "rt",
+        "product": "Aperol Spritz",
+        "qty": 1,
+        "price": 8.5
+      }
+    },
+    {
+      "timestamp": 1773763731378,
+      "time": "3/17/2026, 5:08:51 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 5,
+        "tableName": "rt",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763726095,
+      "time": "3/17/2026, 5:08:46 PM",
+      "type": "INVENTORY_TOGGLE",
+      "actor": "admin",
+      "data": {
+        "enabled": true
+      }
+    },
+    {
+      "timestamp": 1773763722981,
+      "time": "3/17/2026, 5:08:42 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 18,
+        "productName": "Aperol Spritz",
+        "field": "minQty",
+        "value": 1
+      }
+    },
+    {
+      "timestamp": 1773763718832,
+      "time": "3/17/2026, 5:08:38 PM",
+      "type": "INVENTORY_UPDATE",
+      "actor": "admin",
+      "data": {
+        "productId": 18,
+        "productName": "Aperol Spritz",
+        "field": "qty",
+        "value": 3
+      }
+    },
+    {
+      "timestamp": 1773763685098,
+      "time": "3/17/2026, 5:08:05 PM",
+      "type": "UNPAID_RESOLVED",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "table": "cvgh",
+        "description": "ska lek",
+        "amount": 39
+      }
+    },
+    {
+      "timestamp": 1773763663496,
+      "time": "3/17/2026, 5:07:43 PM",
+      "type": "TABLE_CLOSE_UNPAID",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "description": "ska lek",
+        "total": 39,
+        "paid": 0,
+        "remaining": 39,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763654211,
+      "time": "3/17/2026, 5:07:34 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "product": "Corona",
+        "qty": 1,
+        "price": 4
+      }
+    },
+    {
+      "timestamp": 1773763653444,
+      "time": "3/17/2026, 5:07:33 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "product": "Cosmopolitan",
+        "qty": 1,
+        "price": 9
+      }
+    },
+    {
+      "timestamp": 1773763653060,
+      "time": "3/17/2026, 5:07:33 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "product": "Craft IPA",
+        "qty": 1,
+        "price": 4.5
+      }
+    },
+    {
+      "timestamp": 1773763652628,
+      "time": "3/17/2026, 5:07:32 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "product": "Long Island Iced Tea",
+        "qty": 1,
+        "price": 12
+      }
+    },
+    {
+      "timestamp": 1773763652195,
+      "time": "3/17/2026, 5:07:32 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 4,
+        "tableName": "cvgh",
+        "product": "Margarita",
+        "qty": 1,
+        "price": 9.5
+      }
+    },
+    {
+      "timestamp": 1773763651377,
+      "time": "3/17/2026, 5:07:31 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 4,
+        "tableName": "cvgh",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763640079,
+      "time": "3/17/2026, 5:07:20 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 1,
+        "tableName": "fo",
+        "total": 19,
+        "paid": 19,
+        "remaining": 0,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763631214,
+      "time": "3/17/2026, 5:07:11 PM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "total": 25.5,
+        "paid": 25.5,
+        "remaining": 0,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763588228,
+      "time": "3/17/2026, 5:06:28 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "amount": 25.5,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763566278,
+      "time": "3/17/2026, 5:06:06 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1773763561395,
+      "time": "3/17/2026, 5:06:01 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "amount": 22.5,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763546882,
+      "time": "3/17/2026, 5:05:46 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "amount": 3.5,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773763535461,
+      "time": "3/17/2026, 5:05:35 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "product": "Birrë Fuçie 0.5L",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1773763522829,
+      "time": "3/17/2026, 5:05:22 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "product": "Cosmopolitan",
+        "qty": 1,
+        "price": 9
+      }
+    },
+    {
+      "timestamp": 1773763520977,
+      "time": "3/17/2026, 5:05:20 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "product": "Aperol Spritz",
+        "qty": 1,
+        "price": 8.5
+      }
+    },
+    {
+      "timestamp": 1773763519195,
+      "time": "3/17/2026, 5:05:19 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 3,
+        "tableName": "jozi",
+        "product": "Ujë pa Gaz",
+        "qty": 1,
+        "price": 1.5
+      }
+    },
+    {
+      "timestamp": 1773763515344,
+      "time": "3/17/2026, 5:05:15 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 3,
+        "tableName": "jozi",
+        "area": "outside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773745122668,
+      "time": "3/17/2026, 11:58:42 AM",
+      "type": "TABLE_CLOSE",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "total": 29,
+        "paid": 29,
+        "remaining": 0,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773745120484,
+      "time": "3/17/2026, 11:58:40 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "amount": 29,
+        "method": "cash",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773745071180,
+      "time": "17/03/2026, 11:57:51",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Gin",
+        "qty": 1,
+        "price": 5.5
+      }
+    },
+    {
+      "timestamp": 1773745061767,
+      "time": "3/17/2026, 11:57:41 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773745056592,
+      "time": "17/03/2026, 11:57:36",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Fruta të Thata",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1773744913797,
+      "time": "17/03/2026, 11:55:13",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773744896438,
+      "time": "3/17/2026, 11:54:56 AM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "amount": 8.5,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773744886263,
+      "time": "3/17/2026, 11:54:46 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Chips",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1773744885695,
+      "time": "3/17/2026, 11:54:45 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Birrë Shishe",
+        "qty": 1,
+        "price": 3
+      }
+    },
+    {
+      "timestamp": 1773744885313,
+      "time": "3/17/2026, 11:54:45 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Birrë Fuçie 0.5L",
+        "qty": 1,
+        "price": 3.5
+      }
+    },
+    {
+      "timestamp": 1773744884964,
+      "time": "3/17/2026, 11:54:44 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Birrë Fuçie 0.3L",
+        "qty": 1,
+        "price": 2.5
+      }
+    },
+    {
+      "timestamp": 1773744884381,
+      "time": "3/17/2026, 11:54:44 AM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-17",
+        "tableId": 2,
+        "tableName": "xhuli",
+        "product": "Aperol Spritz",
+        "qty": 1,
+        "price": 8.5
+      }
+    },
+    {
+      "timestamp": 1773744879582,
+      "time": "3/17/2026, 11:54:39 AM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 2,
+        "tableName": "xhuli",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773744854455,
+      "time": "3/17/2026, 11:54:14 AM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773696384303,
+      "time": "16/03/2026, 22:26:24",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773696369743,
+      "time": "16/03/2026, 22:26:09",
+      "type": "LOGOUT",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773696366045,
+      "time": "16/03/2026, 22:26:06",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773675105790,
+      "time": "16/03/2026, 16:31:45",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "timestamp": 1773671264237,
+      "time": "3/16/2026, 3:27:44 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-16",
+        "tableId": 1,
+        "tableName": "fo",
+        "amount": 9.5,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773671245139,
+      "time": "3/16/2026, 3:27:25 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-16",
+        "tableId": 1,
+        "tableName": "fo",
+        "product": "Gin",
+        "qty": 1,
+        "price": 5.5
+      }
+    },
+    {
+      "timestamp": 1773671208586,
+      "time": "3/16/2026, 3:26:48 PM",
+      "type": "PAYMENT",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-16",
+        "tableId": 1,
+        "tableName": "fo",
+        "amount": 9.5,
+        "method": "partial",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773671191953,
+      "time": "3/16/2026, 3:26:31 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-16",
+        "tableId": 1,
+        "tableName": "fo",
+        "product": "Margarita",
+        "qty": 1,
+        "price": 9.5
+      }
+    },
+    {
+      "timestamp": 1773671180205,
+      "time": "3/16/2026, 3:26:20 PM",
+      "type": "ADD_ITEM",
+      "actor": "admin",
+      "data": {
+        "day": "2026-03-16",
+        "tableId": 1,
+        "tableName": "fo",
+        "product": "Corona",
+        "qty": 1,
+        "price": 4
+      }
+    },
+    {
+      "timestamp": 1773671178870,
+      "time": "3/16/2026, 3:26:18 PM",
+      "type": "TABLE_OPEN",
+      "actor": "admin",
+      "data": {
+        "tableId": 1,
+        "tableName": "fo",
+        "area": "inside",
+        "owner": "admin"
+      }
+    },
+    {
+      "timestamp": 1773667912839,
+      "time": "3/16/2026, 2:31:52 PM",
+      "type": "LOGIN",
+      "actor": "admin",
+      "data": {
+        "role": "admin"
+      }
+    },
+    {
+      "time": "2026-04-26T08:29:27.379Z",
+      "action": "FULL_RESET",
+      "user": "admin",
+      "data": {}
+    }
+  ],
+  "unpaid": [],
+  "waiters": [
+    {
+      "username": "test",
+      "name": "test",
+      "role": "waiter",
+      "passHash": "scrypt$5068f1091beffe5d1860bf1b47505946$942c1865c9a01bb530b3550f423e3919254d2cd47338c2155c883c588838ec8105bd907dc1b3e77dc189b05247ea46114bae5ec9b1dee70a47a8be35c3609284",
+      "createdAt": "3/17/2026, 5:11:07 PM"
+    },
+    {
+      "username": "bruno",
+      "name": "bruno",
+      "role": "waiter",
+      "passHash": "scrypt$d9d40952d5eeb065b7f08139f6202fc3$14fe171ad3c4da26f2f597cfbbb82346336e86f6cb014a301f3b29c7e0f97aae08d89d9df650a89964e085d4e087e824c91e1111bc85a9f5077068b31355c642",
+      "createdAt": "4/26/2026, 1:17:50 AM"
+    }
+  ],
+  "inventory": [
+    {
+      "pid": 1,
+      "qty": 21,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:28 AM"
+    },
+    {
+      "pid": 2,
+      "qty": 19,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:28 AM"
+    },
+    {
+      "pid": 3,
+      "qty": 19,
+      "minQty": 5,
+      "updatedAt": "4/26/2026, 10:35:29 AM"
+    },
+    {
+      "pid": 4,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:47 PM"
+    },
+    {
+      "pid": 5,
+      "qty": 22,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:28 AM"
+    },
+    {
+      "pid": 6,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:48 PM"
+    },
+    {
+      "pid": 7,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:48 PM"
+    },
+    {
+      "pid": 8,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:48 PM"
+    },
+    {
+      "pid": 9,
+      "qty": 22,
+      "minQty": 0,
+      "updatedAt": "3/20/2026, 11:26:33 PM"
+    },
+    {
+      "pid": 10,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:42 PM"
+    },
+    {
+      "pid": 11,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:49 PM"
+    },
+    {
+      "pid": 12,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:48 PM"
+    },
+    {
+      "pid": 13,
+      "qty": 23,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:27 AM"
+    },
+    {
+      "pid": 14,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:42 PM"
+    },
+    {
+      "pid": 15,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:42 PM"
+    },
+    {
+      "pid": 16,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:06:04 PM"
+    },
+    {
+      "pid": 17,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:06:04 PM"
+    },
+    {
+      "pid": 18,
+      "qty": 0,
+      "minQty": 1,
+      "updatedAt": "3/17/2026, 5:09:00 PM"
+    },
+    {
+      "pid": 19,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:06:04 PM"
+    },
+    {
+      "pid": 20,
+      "qty": 0,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:06:04 PM"
+    },
+    {
+      "pid": 21,
+      "qty": 21,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:28 AM"
+    },
+    {
+      "pid": 22,
+      "qty": 22,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 1:36:05 AM"
+    },
+    {
+      "pid": 23,
+      "qty": 23,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 1:36:12 AM"
+    },
+    {
+      "pid": 24,
+      "qty": 21,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:26 AM"
+    },
+    {
+      "pid": 25,
+      "qty": 23,
+      "minQty": 5,
+      "updatedAt": "4/26/2026, 10:32:38 AM"
+    },
+    {
+      "pid": 26,
+      "qty": 23,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 10:35:27 AM"
+    },
+    {
+      "pid": 27,
+      "qty": 22,
+      "minQty": 0,
+      "updatedAt": "4/26/2026, 1:35:42 AM"
+    },
+    {
+      "pid": 28,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:43 PM"
+    },
+    {
+      "pid": 29,
+      "qty": 24,
+      "minQty": 0,
+      "updatedAt": "3/16/2026, 1:01:41 PM"
+    }
+  ],
+  "settings": {
+    "inventoryEnabled": true,
+    "restoreContext": {
+      "active": true,
+      "returnBackup": "db-2026-03-17T16-10-21-985Z--before-restore.json",
+      "restoredBackup": "db-2026-03-17T16-09-09-127Z.json",
+      "restoredAt": 1773763821992
+    },
+    "waiterStoreMigrated": true,
+    "barName": "RED CORNER",
+    "adminPassHash": "scrypt$fb53c68c88986b92fc9296f49eded6c5$0af013ce649d96a935c23fab25b78b50a14a21bd80ab601fa87de8af4d8bdec58fad330f53949c814e29ce0ae6ff1ce2a4e1e6d0b3b7721d0057bf16f8fdc536"
+  },
+  "eodReports": [],
+  "counters": {
+    "nextTableId": 14,
+    "nextOrderId": 50,
+    "nextProductId": 30,
+    "nextBillId": 2
+  }
+}
