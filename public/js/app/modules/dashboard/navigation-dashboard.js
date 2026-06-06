@@ -127,6 +127,8 @@ function openStab(btn) {
   btn.classList.add('active');
   var panel = document.getElementById(tabId);
   if (panel) panel.style.display = '';
+  // Stop live bills refresh when leaving analytics tab
+  if (tabId !== 'stab-analytics' && typeof stopLiveBillsRefresh === 'function') stopLiveBillsRefresh();
 }
 
 function goSettings() {
@@ -148,6 +150,8 @@ function goSettings() {
   rTopProducts();
   rAnalyticsSection();
   rBackups();
+  if (typeof rFinanceSummary === 'function') rFinanceSummary();
+  if (typeof rActiveShiftStatus === 'function') rActiveShiftStatus();
 }
 
 function goTable(id) {

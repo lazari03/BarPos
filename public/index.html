@@ -58,12 +58,12 @@
     <div class="sb-sec">
       <div class="sb-lbl">Navigimi</div>
       <button class="sb-btn act" id="nav-dash" onclick="goDash()"><span>▥</span>Paneli</button>
-      <button class="sb-btn" id="nav-unpaid" onclick="goUnpaid()"><span>◌</span>Pa Paguar</button>
-      <button class="sb-btn admin-only" id="nav-prods" onclick="goProds()"><span>▦</span>Produktet</button>
+      <button class="sb-btn perm-view-debt" id="nav-unpaid" onclick="goUnpaid()"><span>◌</span>Pa Paguar</button>
+      <button class="sb-btn perm-manage-products" id="nav-prods" onclick="goProds()"><span>▦</span>Produktet</button>
       <button class="sb-btn admin-only" id="nav-inventory" onclick="goInventory()"><span>◫</span>Inventari</button>
-      <button class="sb-btn admin-only" id="nav-waiters" onclick="goWaiters()"><span>◐</span>Stafi</button>
-      <button class="sb-btn admin-only" id="nav-archive" onclick="goArchive()"><span>≣</span>Arkiva</button>
-      <button class="sb-btn admin-only" id="nav-settings" onclick="goSettings()"><span>⌘</span>Cilësimet</button>
+      <button class="sb-btn perm-manage-waiters" id="nav-waiters" onclick="goWaiters()"><span>◐</span>Stafi</button>
+      <button class="sb-btn perm-view-archive" id="nav-archive" onclick="goArchive()"><span>≣</span>Arkiva</button>
+      <button class="sb-btn perm-view-settings" id="nav-settings" onclick="goSettings()"><span>⌘</span>Cilësimet</button>
     </div>
 
     <div class="sb-sec">
@@ -83,7 +83,9 @@
     <div id="topbar">
       <h1 id="tb-ttl">Paneli</h1>
       <button id="tb-eod-btn" class="tb-eod-btn admin-only" onclick="mOpen('eod')" title="Mbyllje ditore" style="display:none">&#9654; Mbyllje</button>
-      <button id="tb-shift-btn" class="tb-eod-btn admin-only" onclick="mOpen('shift-close')" title="Mbyll Turnin" style="display:none">&#9654; Mbyll Turnin</button>
+      <span id="tb-shift-label" class="tb-shift-label" style="display:none"></span>
+      <button id="tb-shift-open-btn" class="tb-eod-btn tb-shift-open-btn admin-only" onclick="mOpenShift()" title="Hap Turn të Ri">&#9654; Hap Turnin</button>
+      <button id="tb-shift-btn" class="tb-eod-btn tb-shift-close-btn admin-only" onclick="mOpenShiftClose()" title="Mbyll Turnin" style="display:none">&#9632; Mbyll Turnin</button>
       <button id="tb-restore-btn" class="tb-eod-btn admin-only" onclick="doRestoreCurrentDayState()" title="Rikthe Ditën Aktuale" style="display:none">&#8635; Rikthe</button>
 
       <div class="topbar-stats">
@@ -273,8 +275,9 @@
       <div class="stab-bar">
         <button class="stab active" data-tab="stab-config"   onclick="openStab(this)">Konfigurimi</button>
         <button class="stab"        data-tab="stab-account"  onclick="openStab(this)">Llogaria</button>
+        <button class="stab"        data-tab="stab-shifts"   onclick="openStab(this); rShiftList()">Turnet</button>
         <button class="stab"        data-tab="stab-reports"  onclick="openStab(this)">Raportet</button>
-        <button class="stab"        data-tab="stab-analytics" onclick="openStab(this)">Analitika</button>
+        <button class="stab"        data-tab="stab-analytics" onclick="openStab(this); rAnalyticsSection(); startLiveBillsRefresh()">Analitika</button>
         <button class="stab"        data-tab="stab-system"   onclick="openStab(this)">Sistemi</button>
       </div>
 
@@ -359,7 +362,31 @@
         </div>
       </div>
 
-      <!-- ── Tab 3: Raportet ───────────────────────────────── -->
+      <!-- ── Tab 3: Turnet ────────────────────────────────── -->
+      <div id="stab-shifts" class="stab-panel" style="display:none">
+        <div class="stab-grid">
+          <div class="settings-section">
+            <div class="settings-title">Turni Aktiv</div>
+            <div class="settings-card">
+              <div id="active-shift-status" class="active-shift-status">
+                <div class="shift-no-active">Asnjë turn aktiv. Hap një turn të ri nga topbar.</div>
+              </div>
+              <div class="settings-actions" style="margin-top:12px;display:flex;gap:8px">
+                <button class="toolbtn" onclick="mOpenShift()">&#9654; Hap Turn</button>
+                <button class="toolbtn toolbtn-danger" onclick="mOpenShiftClose()">&#9632; Mbyll Turnin</button>
+              </div>
+            </div>
+          </div>
+          <div class="settings-section stab-col-full">
+            <div class="settings-title">Historiku i Turneve</div>
+            <div class="settings-card">
+              <div id="shift-history-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Tab 4: Raportet ───────────────────────────────── -->
       <div id="stab-reports" class="stab-panel" style="display:none">
         <div class="stab-grid">
           <div class="settings-section stab-col-full">
@@ -381,8 +408,37 @@
         </div>
       </div>
 
-      <!-- ── Tab 4: Analitika ──────────────────────────────── -->
+      <!-- ── Tab 5: Analitika ──────────────────────────────── -->
       <div id="stab-analytics" class="stab-panel" style="display:none">
+
+        <!-- Live bills real-time panel -->
+        <div class="settings-section stab-col-full">
+          <div class="settings-title live-bills-title">
+            <span>Faturat Aktive <span class="live-dot">●</span></span>
+            <button class="toolbtn toolbtn-sm" onclick="rLiveBillsPanel()" title="Rifresko">&#8635;</button>
+          </div>
+          <div class="settings-card">
+            <div id="live-bills-panel"></div>
+          </div>
+        </div>
+
+        <!-- Financial accounting summary -->
+        <div class="settings-section stab-col-full">
+          <div class="settings-title">Pasqyra Financiare</div>
+          <div class="settings-card">
+            <div class="finance-controls">
+              <select id="finance-period" onchange="rFinanceSummary()">
+                <option value="today">Sot</option>
+                <option value="week">Kjo Javë</option>
+                <option value="month" selected>Ky Muaj</option>
+                <option value="all">Gjithë Kohët</option>
+              </select>
+            </div>
+            <div id="finance-summary" class="finance-summary"></div>
+          </div>
+        </div>
+
+        <!-- Top products -->
         <div class="settings-section">
           <div class="settings-title">Produktet më të shitura</div>
           <div class="settings-card">
@@ -397,8 +453,10 @@
             <div id="top-products-list"></div>
           </div>
         </div>
-        <div class="settings-section" style="margin-top:16px">
-          <div class="settings-title">Analitika</div>
+
+        <!-- Staff & hourly analytics -->
+        <div class="settings-section">
+          <div class="settings-title">Analitika e Shitjeve</div>
           <div class="settings-card">
             <div class="top-prod-controls">
               <select id="analytics-period" onchange="rAnalyticsSection()">
@@ -483,6 +541,18 @@
               <input type="file" id="setup-import-file" accept=".json,application/json" style="display:none" onchange="importFullSetupFile(this)">
               <div class="eod-report-meta" style="margin-top:12px">
                 Eksport dhe import JSON për migrim në PC tjetër me produktet, stafin, inventarin, raportet dhe gjendjen aktuale.
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section admin-root-only">
+            <div class="settings-title">Sinkronizimi i Bazës</div>
+            <div class="settings-card">
+              <div class="settings-actions">
+                <button class="toolbtn" id="btn-sync-schema" onclick="doSyncSchema()">&#8635; Sinkronizo Skemën</button>
+              </div>
+              <div class="eod-report-meta" style="margin-top:12px">
+                Shton kolonat dhe tabelat e reja në bazën e të dhënave pa fshirë asgjë. Përdor kur kalon sistemin në PC tjetër ose pas një përditësimi. Asnjëherë nuk fshin të dhënat ekzistuese.
               </div>
             </div>
           </div>
@@ -750,13 +820,37 @@
     </div>
   </div>
 
+  <!-- Open Shift Modal -->
+  <div class="modal" id="m-shift-open" style="display:none">
+    <h3>Hap Turn të Ri</h3>
+    <p class="msub">Regjistro fillimin e një turni të ri pune.</p>
+    <div class="mf">
+      <label>Emri i Turnit</label>
+      <select id="in-shift-name">
+        <option value="Mëngjes">Mëngjes  (06:00 – 12:00)</option>
+        <option value="Mesdita">Mesdita  (12:00 – 17:00)</option>
+        <option value="Mbrëmje" selected>Mbrëmje  (17:00 – 22:00)</option>
+        <option value="Natë">Natë     (22:00 – 06:00)</option>
+      </select>
+    </div>
+    <div class="mf">
+      <label>Shënim <span style="font-weight:400;color:var(--color-text-dim)">(opsional)</span></label>
+      <input type="text" id="in-shift-note" placeholder="p.sh. Personel i plotë, ngjarje..." maxlength="80">
+    </div>
+    <div class="mbtns">
+      <button class="bx" onclick="mClose()">Anulo</button>
+      <button class="bc" onclick="doOpenShift()">&#9654; Hap Turnin</button>
+    </div>
+  </div>
+
+  <!-- Close Shift Modal -->
   <div class="modal" id="m-shift-close" style="display:none">
     <h3>Mbyll Turnin</h3>
-    <p class="msub">Kjo do mbyllë tavolinat e hapura dhe do gjenerojë raportin e turnit.</p>
+    <p class="msub">Tavolinat e hapura do arkivohen dhe raporti i turnit do gjenerohet.</p>
     <div id="shift-close-summary"></div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc bc-danger" onclick="doEndOfDay()">Konfirmo Mbylljen</button>
+      <button class="bc bc-danger" onclick="doShiftClose()">&#9632; Konfirmo Mbylljen</button>
     </div>
   </div>
 
@@ -889,6 +983,7 @@
 <script src="js/app/modules/products/products-modals-print.js"></script>
 <script src="js/app/modules/reports/eod-export.js"></script>
 <script src="js/app/modules/reports/archive-analytics.js"></script>
+<script src="js/app/modules/reports/shift-management.js"></script>
 <script src="js/app/modules/system/setup-export.js"></script>
 <script src="js/app/modules/system/fiscal-settings.js"></script>
 <script src="js/app/modules/system/support-export.js"></script>

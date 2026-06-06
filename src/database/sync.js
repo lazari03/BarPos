@@ -13,6 +13,7 @@ require('../models/Unpaid');
 require('../models/EodReport');
 require('../models/SystemCheckpoint');
 require('../models/Inventory');
+require('../models/Shift');
 
 async function syncAll() {
   await sequelize.authenticate();

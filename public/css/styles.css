@@ -3949,17 +3949,56 @@ textarea::placeholder {
 }
 
 /* ===== Role-based visibility ===== */
-body.role-waiter .admin-only {
+
+/* admin-only: hide for bartender, waiter, cashier, kitchen */
+body.role-bartender .admin-only,
+body.role-waiter    .admin-only,
+body.role-cashier   .admin-only,
+body.role-kitchen   .admin-only {
   display: none !important;
 }
 
-body.role-manager .admin-root-only,
+/* admin-root-only: hide for everyone except admin */
+body.role-manager   .admin-root-only,
 body.role-bartender .admin-root-only,
-body.role-waiter .admin-root-only,
-body.role-cashier .admin-root-only,
-body.role-kitchen .admin-root-only {
+body.role-waiter    .admin-root-only,
+body.role-cashier   .admin-root-only,
+body.role-kitchen   .admin-root-only {
   display: none !important;
 }
+
+/* VIEW_DEBT_INFO / RESOLVE_UNPAID: admin, manager, cashier only */
+body.role-bartender .perm-view-debt,
+body.role-waiter    .perm-view-debt,
+body.role-kitchen   .perm-view-debt { display: none !important; }
+
+/* MANAGE_PRODUCTS: admin, manager only */
+body.role-bartender .perm-manage-products,
+body.role-waiter    .perm-manage-products,
+body.role-cashier   .perm-manage-products,
+body.role-kitchen   .perm-manage-products { display: none !important; }
+
+/* MANAGE_WAITERS: admin, manager only */
+body.role-bartender .perm-manage-waiters,
+body.role-waiter    .perm-manage-waiters,
+body.role-cashier   .perm-manage-waiters,
+body.role-kitchen   .perm-manage-waiters { display: none !important; }
+
+/* VIEW_ARCHIVE: admin, manager, cashier */
+body.role-bartender .perm-view-archive,
+body.role-waiter    .perm-view-archive,
+body.role-kitchen   .perm-view-archive { display: none !important; }
+
+/* VIEW_SETTINGS: admin, manager */
+body.role-bartender .perm-view-settings,
+body.role-waiter    .perm-view-settings,
+body.role-cashier   .perm-view-settings,
+body.role-kitchen   .perm-view-settings { display: none !important; }
+
+/* VIEW_ANALYTICS: admin, manager, cashier */
+body.role-bartender .perm-view-analytics,
+body.role-waiter    .perm-view-analytics,
+body.role-kitchen   .perm-view-analytics { display: none !important; }
 
 /* ===== Mobile Navigation ===== */
 #mobile-nav,
@@ -4651,3 +4690,345 @@ body.role-kitchen .admin-root-only {
   font-size: 12px;
   padding: 6px 14px;
 }
+
+/* ========================================================
+   SHIFTS
+   ======================================================== */
+
+/* Topbar shift label */
+.tb-shift-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+  letter-spacing: .04em;
+}
+.tb-shift-open-btn {
+  background: rgba(95,127,105,0.18) !important;
+  border-color: rgba(95,127,105,0.35) !important;
+  color: var(--color-success) !important;
+}
+.tb-shift-close-btn {
+  background: rgba(156,98,92,0.18) !important;
+  border-color: rgba(156,98,92,0.35) !important;
+  color: var(--color-danger) !important;
+}
+
+/* Shift summary in modal */
+.shift-summary {
+  padding: 4px 0 8px;
+}
+.shift-summary-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.shift-summary-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.shift-summary-since {
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+.shift-kpis {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.shift-kpi {
+  flex: 1;
+  min-width: 80px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.shift-kpi-warn {
+  border-color: rgba(156,98,92,0.4);
+  background: rgba(156,98,92,0.08);
+}
+.shift-kpi-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.shift-kpi-warn .shift-kpi-val { color: var(--color-danger); }
+.shift-kpi-lbl {
+  font-size: 10px;
+  color: var(--color-text-dim);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.shift-open-tables-note {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  padding: 8px 10px;
+  background: rgba(162,127,86,0.08);
+  border: 1px solid rgba(162,127,86,0.18);
+  border-radius: 6px;
+}
+
+/* Shift history rows */
+.shift-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.shift-row:last-child { border-bottom: none; }
+.shift-row-info { flex: 1; }
+.shift-row-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shift-row-meta {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  margin-top: 3px;
+}
+.shift-row-stats {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+.badge-open {
+  background: rgba(95,127,105,0.18);
+  color: var(--color-success);
+  border: 1px solid rgba(95,127,105,0.3);
+}
+.badge-closed {
+  background: var(--color-surface-3);
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-border);
+}
+
+/* Active shift status card */
+.active-shift-status {
+  padding: 8px 0;
+}
+.shift-no-active {
+  font-size: 12px;
+  color: var(--color-text-dim);
+  padding: 8px 0;
+}
+.active-shift-card {
+  background: rgba(95,127,105,0.08);
+  border: 1px solid rgba(95,127,105,0.2);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.active-shift-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.active-shift-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.5; transform:scale(1.3); }
+}
+.active-shift-meta {
+  font-size: 11px;
+  color: var(--color-text-dim);
+}
+
+/* ========================================================
+   LIVE BILLS PANEL
+   ======================================================== */
+
+.live-bills-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.live-dot {
+  color: var(--color-success);
+  font-size: 10px;
+  animation: pulse-dot 2s infinite;
+  margin-left: 4px;
+}
+.toolbtn-sm {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.live-bills-summary {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.live-bill-kpi {
+  flex: 1;
+  min-width: 70px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.live-bill-kpi-warn {
+  border-color: rgba(156,98,92,0.3);
+  background: rgba(156,98,92,0.06);
+}
+.live-kpi-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.live-bill-kpi-warn .live-kpi-val { color: var(--color-danger); }
+.live-kpi-lbl {
+  font-size: 10px;
+  color: var(--color-text-dim);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.live-bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.live-bill-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.live-bill-main { grid-column: 1; }
+.live-bill-amounts { grid-column: 2; text-align: right; }
+.live-bill-bar { grid-column: 1 / -1; height: 3px; background: var(--color-surface-3); border-radius: 2px; overflow: hidden; }
+.live-bill-bar-fill { height: 100%; background: var(--color-success); border-radius: 2px; transition: width .4s; }
+.live-bill-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.live-bill-meta {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  margin-top: 2px;
+}
+.live-bill-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.live-bill-paid {
+  font-size: 10px;
+  color: var(--color-success);
+}
+.live-bill-rem {
+  font-size: 10px;
+  color: var(--color-danger);
+}
+.live-bill-done {
+  font-size: 10px;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ========================================================
+   FINANCE SUMMARY
+   ======================================================== */
+
+.finance-controls {
+  margin-bottom: 14px;
+}
+.finance-controls select {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.finance-kpi {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.finance-kpi-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+.finance-kpi-lbl {
+  font-size: 10px;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 4px;
+}
+.finance-kpi-delta {
+  font-size: 10px;
+  margin-top: 3px;
+}
+.finance-kpi-up   { color: var(--color-success); }
+.finance-kpi-down { color: var(--color-danger);  }
+
+.finance-breakdown {
+  margin-top: 14px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+.finance-breakdown-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+.finance-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+}
+.finance-breakdown-row:last-child { border-bottom: none; }
+.finance-breakdown-label { color: var(--color-text-dim); }
+.finance-breakdown-value { font-weight: 600; color: var(--color-text); font-family: var(--font-mono); }
+.finance-breakdown-value.text-success { color: var(--color-success); }
+.finance-breakdown-value.text-danger  { color: var(--color-danger);  }
+.finance-breakdown-value.text-warn    { color: var(--color-warning); }

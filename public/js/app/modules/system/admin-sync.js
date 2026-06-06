@@ -353,15 +353,36 @@ function retrySyncConnection() {
 
 function doManualSave() {
   var btn = document.getElementById('tb-save-btn');
-  if (btn) btn.classList.add('saving');
+  if (btn) {
+    btn.classList.add('saving');
+    btn.disabled = true;
+  }
+
+  // Build a summary of what's being saved
+  var openCount   = S.tables.filter(function (t) { return t.open; }).length;
+  var orderCount  = S.orders.length;
+  var prodCount   = S.products.length;
+  var archiveDays = Object.keys(_archive || {}).length;
+
   saveToFile();
-  // Give the save time to complete, then restore the button and notify
+
+  var waitMs = _saving ? 1800 : 900;
   setTimeout(function () {
-    if (btn) btn.classList.remove('saving');
-    if (!_dirty && !_saving) {
-      toast('Të dhënat u ruajtën.', 'ok');
+    if (btn) {
+      btn.classList.remove('saving');
+      btn.disabled = false;
     }
-  }, 900);
+    if (!_dirty && !_saving) {
+      var parts = [];
+      if (openCount  > 0) parts.push(openCount  + ' tavolina');
+      if (orderCount > 0) parts.push(orderCount + ' porosi');
+      if (prodCount  > 0) parts.push(prodCount  + ' produkte');
+      if (archiveDays > 0) parts.push(archiveDays + ' ditë arkivë');
+      toast('Ruajtur: ' + (parts.length ? parts.join(' · ') : 'Gjithçka'), 'ok');
+    } else if (_dirty) {
+      toast('Ruajtja ende në progres...', 'ok');
+    }
+  }, waitMs);
 }
 
 function startSync() {

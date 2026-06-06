@@ -817,3 +817,80 @@ function rAnalyticsSection() {
   _renderAnalyticsHourly(hourlyRows);
   _renderAnalyticsTrend(trendRows);
 }
+
+// ─── Financial / Accounting Summary ──────────────────────────────────────
+
+function rFinanceSummary() {
+  var el = document.getElementById('finance-summary');
+  if (!el) return;
+
+  var period  = (document.getElementById('finance-period') || {}).value || 'month';
+  var archive = getArchive();
+  var allDays = Object.keys(archive || {});
+  var filteredDays = _reportingService ? _reportingService.getDaysByPeriod(allDays, period) : allDays;
+
+  var grossRevenue = 0, paidRevenue = 0, outstanding = 0;
+  var totalTables = 0, totalItems = 0, paidCount = 0, unpaidCount = 0;
+  var cashRevenue = 0, posRevenue = 0;
+
+  filteredDays.forEach(function (d) {
+    var list = archive[d] || [];
+    totalTables += list.length;
+    list.forEach(function (t) {
+      var gross = Number(t.total || 0);
+      var paidAmt = Number(t.paid || 0);
+      var rem = t.remaining != null ? Number(t.remaining || 0) : Math.max(0, gross - paidAmt);
+      grossRevenue += gross;
+      paidRevenue  += paidAmt;
+      outstanding  += rem;
+      (t.items || []).forEach(function (i) { totalItems += i.qty || 0; });
+      if (t.status === 'paid') paidCount++;
+      else if (t.status === 'unpaid' || t.status === 'partial') unpaidCount++;
+      if (t.payMethod === 'pos')  posRevenue  += paidAmt;
+      else                         cashRevenue += paidAmt;
+    });
+  });
+
+  var avgTicket = totalTables > 0 ? grossRevenue / totalTables : 0;
+  var paidPct   = totalTables > 0 ? Math.round((paidCount / totalTables) * 100) : 0;
+  var cashPct   = paidRevenue > 0 ? Math.round((cashRevenue / paidRevenue) * 100) : 0;
+  var posPct    = paidRevenue > 0 ? Math.round((posRevenue  / paidRevenue) * 100) : 0;
+
+  var f2  = typeof f   === 'function' ? f   : function (v) { return v; };
+  var esc2 = typeof esc === 'function' ? esc : function (v) { return String(v || ''); };
+
+  el.innerHTML =
+    '<div class="finance-kpi"><div class="finance-kpi-val">' + f2(grossRevenue) + '</div><div class="finance-kpi-lbl">Totali Faturuar</div></div>' +
+    '<div class="finance-kpi"><div class="finance-kpi-val">' + f2(paidRevenue)  + '</div><div class="finance-kpi-lbl">Të Arkëtuara</div></div>' +
+    '<div class="finance-kpi ' + (outstanding > 0 ? 'finance-kpi-warn' : '') + '"><div class="finance-kpi-val ' + (outstanding > 0 ? 'text-danger' : '') + '">' + f2(outstanding) + '</div><div class="finance-kpi-lbl">Borxh i Hapur</div></div>' +
+    '<div class="finance-kpi"><div class="finance-kpi-val">' + f2(avgTicket) + '</div><div class="finance-kpi-lbl">Fatura Mesatare</div></div>' +
+    '<div class="finance-kpi"><div class="finance-kpi-val">' + totalTables + '</div><div class="finance-kpi-lbl">Tavolina</div></div>' +
+    '<div class="finance-kpi"><div class="finance-kpi-val">' + totalItems + '</div><div class="finance-kpi-lbl">Artikuj Shitur</div></div>' +
+    '<div class="finance-breakdown" style="grid-column:1/-1">' +
+      '<div class="finance-breakdown-title">Metodat e Pagesës</div>' +
+      '<div class="finance-breakdown-row"><span class="finance-breakdown-label">Cash</span><span class="finance-breakdown-value">' + f2(cashRevenue) + ' <small style="color:var(--color-text-dim)">(' + cashPct + '%)</small></span></div>' +
+      '<div class="finance-breakdown-row"><span class="finance-breakdown-label">Kartë / POS</span><span class="finance-breakdown-value">' + f2(posRevenue) + ' <small style="color:var(--color-text-dim)">(' + posPct + '%)</small></span></div>' +
+      '<div class="finance-breakdown-row"><span class="finance-breakdown-label">Paguar plotësisht</span><span class="finance-breakdown-value text-success">' + paidCount + ' tavolina (' + paidPct + '%)</span></div>' +
+      '<div class="finance-breakdown-row"><span class="finance-breakdown-label">Pa paguar / Pjesërisht</span><span class="finance-breakdown-value ' + (unpaidCount > 0 ? 'text-danger' : '') + '">' + unpaidCount + ' tavolina</span></div>' +
+    '</div>';
+}
+
+// ─── Active Shift UI ──────────────────────────────────────────────────────────
+
+function rActiveShiftStatus() {
+  var el = document.getElementById('active-shift-status');
+  if (!el) return;
+  var shift = typeof getActiveShift === 'function' ? getActiveShift() : null;
+  if (!shift || shift.status !== 'open') {
+    el.innerHTML = '<div class="shift-no-active">Asnjë turn aktiv. Hap një turn të ri nga topbar ose butoni poshtë.</div>';
+    return;
+  }
+  var esc2 = typeof esc === 'function' ? esc : function (v) { return String(v || ''); };
+  el.innerHTML = '<div class="active-shift-card">' +
+    '<div class="active-shift-card-name">' +
+      '<span class="active-shift-pulse"></span>' +
+      esc2(shift.name || 'Turn') +
+    '</div>' +
+    '<div class="active-shift-meta">Hapur nga ' + esc2(shift.openedBy || '') + ' · ' + esc2(shift.openedAt || '') + '</div>' +
+  '</div>';
+}

@@ -36,6 +36,7 @@ const AuthService    = require('./services/AuthService');
 const SupportExportService    = require('./services/SupportExportService');
 const EodService              = require('./services/EodService');
 const FiscalizationService    = require('./services/FiscalizationService');
+const ShiftService            = require('./services/ShiftService');
 
 // Controllers
 const ProductController = require('./controllers/ProductController');
@@ -79,6 +80,8 @@ const waiterRepo   = new WaiterRepository();
 const inventoryRepo = new InventoryRepository();
 const settingsRepo  = new SettingsRepository();
 const checkpointRepo = new CheckpointRepository();
+const ShiftRepository         = require('./repositories/ShiftRepository');
+const shiftRepo               = new ShiftRepository();
 
 const productService = new ProductService(productRepo, logRepo);
 const tableService   = new TableService(tableRepo, orderRepo, archiveRepo, unpaidRepo, logRepo, inventoryRepo, settingsRepo, productRepo);
@@ -88,6 +91,7 @@ const supportExportService = new SupportExportService({
 });
 const eodService             = new EodService();
 const fiscalizationService   = new FiscalizationService(settingsRepo);
+const shiftService           = new ShiftService(shiftRepo, logRepo);
 const dataSyncService = new DataSyncService({
   productRepo, tableRepo, orderRepo, archiveRepo, logRepo, unpaidRepo, waiterRepo, eodService, settingsRepo
 });
@@ -218,6 +222,85 @@ router.post('/eod-reports', async (req, res) => {
   if (!report.day) return res.status(400).json({ error: 'day required' });
   const saved = await eodService.save(report);
   res.status(201).json(saved);
+});
+
+// ── Shifts ─────────────────────────────────────────────────────────────
+router.get('/api/shifts', async (req, res) => {
+  if (!req.auth) return res.status(401).json({ error: 'Jo i autentikuar' });
+  try { res.json(await shiftService.listAll()); }
+  catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+router.get('/api/shifts/active', async (req, res) => {
+  if (!req.auth) return res.status(401).json({ error: 'Jo i autentikuar' });
+  try { res.json(await shiftService.getActive()); }
+  catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+router.get('/api/shifts/:id', async (req, res) => {
+  if (!req.auth) return res.status(401).json({ error: 'Jo i autentikuar' });
+  try {
+    const shift = await shiftService.getById(req.params.id);
+    if (!shift) return res.status(404).json({ error: 'Turni nuk u gjet' });
+    res.json(shift);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+router.post('/api/shifts', async (req, res) => {
+  if (!requirePermission(req, res, 'END_OF_DAY', 'Nuk ke leje për menaxhimin e turneve.')) return;
+  try {
+    const shift = await shiftService.open(req.body || {}, req.auth && req.auth.username);
+    res.status(201).json(shift);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+router.post('/api/shifts/:id/close', async (req, res) => {
+  if (!requirePermission(req, res, 'END_OF_DAY', 'Nuk ke leje për mbylljen e turnit.')) return;
+  try {
+    const shift = await shiftService.close(req.params.id, req.body || {}, req.auth && req.auth.username);
+    if (!shift) return res.status(404).json({ error: 'Turni nuk u gjet' });
+    res.json(shift);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// ── Schema synchronization (add missing columns, safe — never drops data) ──
+router.post('/api/sync-schema', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  try {
+    const syncDatabase = require('./database/sync');
+    await syncDatabase();
+    await logRepo.add({ time: new Date().toISOString(), action: 'SCHEMA_SYNC', user: req.auth && req.auth.username ? req.auth.username : 'admin', data: {} });
+    res.json({ ok: true, message: 'Skema u sinkronizua me sukses. Kolonat e reja u shtuan pa fshirë të dhënat.' });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// ── Live bills — current open tables snapshot for analytics ─────────────
+router.get('/api/live-bills', async (req, res) => {
+  if (!req.auth) return res.status(401).json({ error: 'Jo i autentikuar' });
+  try {
+    const [tables, orders] = await Promise.all([
+      tableRepo.getOpen(),
+      orderRepo.getAll()
+    ]);
+    const bills = tables.map(t => {
+      const items = orders.filter(o => o.tid === t.id).map(o => ({
+        id: o.id, pid: o.pid, name: o.name, price: Number(o.price || 0),
+        qty: o.qty || 1, note: o.note || '',
+        paidAmount: Number(o.paidAmount || 0)
+      }));
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const paidAmt = Number(t.paid || 0);
+      return {
+        id: t.id, name: t.name, area: t.area || 'inside',
+        owner: t.owner || 'admin', at: t.at || '',
+        payMethod: t.payMethod || null,
+        total, paid: paidAmt,
+        remaining: Math.max(0, total - paidAmt),
+        items
+      };
+    });
+    res.json(bills);
+  } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
 // Waiters

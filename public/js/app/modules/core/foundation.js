@@ -555,6 +555,9 @@ function showApp() {
 
   if (can('RECEIVE_NOTIFICATIONS')) requestNotifyPermission();
 
+  // Load active shift state on login
+  if (typeof loadActiveShift === 'function') loadActiveShift();
+
   restoreLastView();
 }
 
