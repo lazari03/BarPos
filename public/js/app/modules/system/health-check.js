@@ -123,12 +123,10 @@ async function runHealthCheck() {
     detail: S.slots.length + ' slots · ' + S.tables.filter(function(t){return t.open;}).length + ' tavolina hapur'
   });
 
-  // 5. Party mode status
-  var partyOn = typeof isPartyMode === 'function' && isPartyMode();
   checks.push({
-    label: 'Party Mode',
+    label: 'Pricing',
     ok: true,
-    detail: partyOn ? ('ON · x' + (typeof getPartyMultiplier === 'function' ? getPartyMultiplier() : '?')) : 'OFF',
+    detail: 'Standard pricing active',
     info: true
   });
 

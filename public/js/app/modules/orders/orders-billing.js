@@ -57,12 +57,10 @@ function rGrid() {
     var tracked = productTracksInventory(p);
     var out = isInventoryEnabled() && tracked && stock <= 0;
     var low = isInventoryEnabled() && tracked && stock > 0 && min > 0 && stock <= min;
-    var party = isPartyMode();
-    var displayPrice = party ? ((p.partyPrice > 0) ? p.partyPrice : Math.round(p.price * getPartyMultiplier())) : p.price;
-    return '<button class="pb' + (out ? ' out-stock' : '') + (low ? ' low-stock' : '') + (party ? ' pb-party' : '') + '" ' + (out ? 'disabled' : '') + ' onclick="addItem(' + p.id + ')">' +
+    return '<button class="pb' + (out ? ' out-stock' : '') + (low ? ' low-stock' : '') + '" ' + (out ? 'disabled' : '') + ' onclick="addItem(' + p.id + ')">' +
       '<div class="pn">' + esc(p.name) + '</div>' +
       '<div class="pc">' + esc(p.cat) + (tracked ? (out ? ' · Pa stok' : (low ? ' · Stok i ulët' : '')) : ' · Pa inventar') + '</div>' +
-      '<div class="pp">' + f(displayPrice) + (party ? '<span class="pp-base"> (' + f(p.price) + ')</span>' : '') + '</div></button>';
+      '<div class="pp">' + f(p.price) + '</div></button>';
   }).join('');
 }
 
@@ -79,11 +77,7 @@ function addItem(pid) {
     return;
   }
   if (paid(t) > 0) _ensureExactPaymentMap(S.cur);
-  var chargedPrice = p.price;
-  if (isPartyMode()) {
-    chargedPrice = (p.partyPrice > 0) ? p.partyPrice : Math.round(p.price * getPartyMultiplier());
-  }
-  _doAddItem(pid, chargedPrice);
+  _doAddItem(pid, p.price);
 }
 
 function _doAddItem(pid, chargedPrice) {
@@ -867,8 +861,6 @@ function _billPaymentMeta(row) {
 
 function repriceTableOrders(tableId) {
   if (!tableId) return;
-  var party = isPartyMode();
-  var multiplier = getPartyMultiplier();
   var changed = false;
   S.orders.forEach(function (o) {
     if (o.tid !== tableId) return;
@@ -879,7 +871,7 @@ function repriceTableOrders(tableId) {
       base = prod ? prod.price : o.price;
       o.basePrice = base;
     }
-    var newPrice = party ? Math.round(base * multiplier) : base;
+    var newPrice = base;
     if (o.price !== newPrice) {
       o.price = newPrice;
       changed = true;
@@ -1380,6 +1372,18 @@ function syncArchiveEntryFromUnpaid(entry) {
   if (updated) setArchive(archive);
 }
 
+function refreshReportsAfterTableClose() {
+  if (typeof rDailyWidgets === 'function') rDailyWidgets();
+  if (typeof rArchivePage === 'function') rArchivePage();
+  if (typeof rEodReports === 'function') rEodReports();
+
+  var archiveModal = document.getElementById('m-archive');
+  if (archiveModal && archiveModal.style.display === 'block' && typeof buildArchiveDays === 'function' && typeof renderArchive === 'function') {
+    var days = buildArchiveDays();
+    if (days && days.length) renderArchive(days[0]);
+  }
+}
+
 function doClose() {
   var t = gT(S.cur);
   if (!t) return;
@@ -1419,6 +1423,7 @@ function doClose() {
       t.open = false;
       S.cur = null;
       sv(); rSB(); goDash();
+      refreshReportsAfterTableClose();
       toast('Tavolina u mbyll dhe u arkivua');
       if (_fiscalizationAdapter && typeof _fiscalizationAdapter.fiscalizeInvoice === 'function' && fiscItems.length > 0) {
         _fiscalizationAdapter.fiscalizeInvoice({
@@ -1494,6 +1499,7 @@ function doCloseUnpaid() {
   t.open = false;
   S.cur = null;
   mClose(); sv(); rSB(); goDash();
+  refreshReportsAfterTableClose();
   toast('Mbyllur si pa paguar: ' + desc);
 }
 

@@ -203,7 +203,6 @@ function _refreshCurrentViewAfterSync() {
   ld();
   rSB();
   rTop();
-  if (typeof rPartyModeUI === 'function') rPartyModeUI();
   var curView = document.querySelector('.view.act');
   if (!curView) return;
   var id = curView.id;
@@ -217,7 +216,7 @@ function _refreshCurrentViewAfterSync() {
     else goDash();
   }
   else if (id === 'v-unpaid') rUnpaid();
-  else if (id === 'v-settings') { rBarNameSettings(); rSlotsSettings(); rEodReports(); rInventorySettings(); rTopProducts(); rAnalyticsSection(); rBackups(); rPartyModeUI(); }
+  else if (id === 'v-settings') { rBarNameSettings(); rSlotsSettings(); rEodReports(); rInventorySettings(); rTopProducts(); rAnalyticsSection(); rBackups(); }
   else if (id === 'v-inventory') rInventoryPage();
   else if (id === 'v-archive') rArchivePage();
   else if (id === 'v-waiters') rWaiters();

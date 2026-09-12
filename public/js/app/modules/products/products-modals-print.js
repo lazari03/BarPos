@@ -224,8 +224,6 @@ function rProds() {
   el.innerHTML = filtered.map(function (p) {
     var checked = selState.selectedProductIds.indexOf(p.id) >= 0 ? ' checked' : '';
     var categoryLabel = esc(p.cat) + (productTracksInventory(p) ? '' : ' · Pa inventar');
-    var partyVal = p.partyPrice > 0 ? p.partyPrice : '';
-    var partyPlaceholder = Math.round(p.price * (typeof getPartyMultiplier === 'function' ? getPartyMultiplier() : 1.5));
     var actions = selState.selectMode
       ? '<label class="prod-select"><input type="checkbox" onchange="toggleProductSelection(' + p.id + ', this.checked)"' + checked + '> Zgjidh</label>'
       : '<button class="ib" onclick="openEP(' + p.id + ')">Ndrysho</button>' +
@@ -240,7 +238,6 @@ function rProds() {
       '<span class="nm">' + esc(p.name) + '</span>' +
       '<span class="ct">' + categoryLabel + '</span>' +
       '<span class="pr">' + f(p.price) + '</span>' +
-      '<span class="pp2"><input type="number" min="0" step="1" value="' + partyVal + '" placeholder="' + partyPlaceholder + '" title="Çmimi Party (lër bosh për të llogaritur automatikisht)" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\'){savePartyPrice(' + p.id + ',this.value);this.blur();}" onblur="savePartyPrice(' + p.id + ',this.value)"></span>' +
       '<span class="ac">' +
         actions +
       '</span></div>';
@@ -248,19 +245,7 @@ function rProds() {
 }
 
 function savePartyPrice(pid, rawVal) {
-  var p = _productService ? _productService.getById(pid) : S.products.find(function (x) { return x.id === pid; });
-  if (!p) return;
-  var val = parseInt(rawVal, 10);
-  if (isNaN(val) || val <= 0) {
-    delete p.partyPrice;
-    if (_productService) _productService.editProduct(p.id, p.name, p.cat, p.price, p.trackInventory, 0);
-    else { sv(); }
-  } else {
-    p.partyPrice = val;
-    if (_productService) _productService.editProduct(p.id, p.name, p.cat, p.price, p.trackInventory, val);
-    else { sv(); }
-  }
-  if (S.cur) rGrid();
+  return;
 }
 
 function updateProductSelectionUi() {
@@ -362,7 +347,6 @@ function openEP(id) {
   document.getElementById('ep-n').value = p.name;
   document.getElementById('ep-c').value = p.cat;
   document.getElementById('ep-p').value = p.price;
-  document.getElementById('ep-pp').value = p.partyPrice > 0 ? p.partyPrice : '';
   document.getElementById('ep-track').checked = productTracksInventory(p);
   mOpen('editp');
 }
@@ -371,15 +355,13 @@ function doEditProd() {
   var nm = document.getElementById('ep-n').value.trim();
   var ct = document.getElementById('ep-c').value.trim() || 'Tjetër';
   var pr = parseLekInput(document.getElementById('ep-p').value);
-  var ppRaw = document.getElementById('ep-pp').value;
-  var pp = ppRaw ? parseLekInput(ppRaw) : 0;
   var trackInventory = !!document.getElementById('ep-track').checked;
   if (!nm) { toast('Shkruaj emrin', 'er'); return; }
   if (!pr || pr <= 0) { toast('Shkruaj një çmim të vlefshëm', 'er'); return; }
   var savedByService = false;
   var didUpdate = false;
   if (_productService) {
-    var updated = _productService.editProduct(S.epid, nm, ct, pr, trackInventory, pp > 0 ? pp : 0);
+    var updated = _productService.editProduct(S.epid, nm, ct, pr, trackInventory);
     if (!updated) {
       toast('Produkti nuk u gjet', 'er');
       return;
@@ -393,7 +375,6 @@ function doEditProd() {
       p.cat = ct;
       p.price = pr;
       p.trackInventory = trackInventory;
-      if (pp > 0) { p.partyPrice = pp; } else { delete p.partyPrice; }
       ensureInventoryRows();
       logAction('PRODUCT_UPDATE', { productId: p.id, productName: p.name, category: p.cat, price: p.price, trackInventory: p.trackInventory });
       didUpdate = true;
@@ -559,6 +540,8 @@ function mOpen(name) {
   }
 
   if (name === 'eod') {
+    var eodActionSelect = document.getElementById('eod-manual-action');
+    if (eodActionSelect) eodActionSelect.value = '';
     var op = openT();
     var closedToday = closedTablesSinceLastEod();
     var grossRevenue = dailyRevenue();
@@ -673,16 +656,6 @@ function mOpen(name) {
     }
     document.getElementById('note-sub').textContent = 'Artikulli: ' + noteOrder.name;
     document.getElementById('note-input').value = noteOrder.note || '';
-  }
-
-  if (name === 'party') {
-    var sel = document.getElementById('party-multiplier-select');
-    if (sel && _settings && _settings.partyMode) {
-      var cur = String(_settings.partyMode.multiplier || 1.5);
-      var opt = sel.querySelector('option[value="' + cur + '"]');
-      if (opt) sel.value = cur;
-    }
-    if (typeof rPartyModeUI === 'function') rPartyModeUI();
   }
 
   if (name === 'transfer') {
@@ -815,20 +788,17 @@ function doAddProd() {
   var nm = document.getElementById('in-pn').value.trim();
   var ct = document.getElementById('in-pc').value.trim() || 'Tjetër';
   var pr = parseLekInput(document.getElementById('in-pp').value);
-  var ppRaw = document.getElementById('in-ppp').value;
-  var pp = ppRaw ? parseLekInput(ppRaw) : 0;
   var trackInventory = !!document.getElementById('in-ptrack').checked;
   if (!nm) { toast('Shkruaj emrin e produktit', 'er'); return; }
   if (!pr || pr <= 0) { toast('Shkruaj një çmim të vlefshëm', 'er'); return; }
   if (_productService) {
-    var created = _productService.addProduct(nm, ct, pr, trackInventory, pp > 0 ? pp : 0);
+    var created = _productService.addProduct(nm, ct, pr, trackInventory);
     if (!created) {
       toast('Produkti nuk u krijua', 'er');
       return;
     }
   } else {
     var prod = { id: S.npid++, name: nm, cat: ct, price: pr, trackInventory: trackInventory };
-    if (pp > 0) prod.partyPrice = pp;
     S.products.push(prod);
     ensureInventoryRows();
     sv();
@@ -837,7 +807,6 @@ function doAddProd() {
   document.getElementById('in-pn').value = '';
   document.getElementById('in-pc').value = '';
   document.getElementById('in-pp').value = '';
-  document.getElementById('in-ppp').value = '';
   document.getElementById('in-ptrack').checked = true;
   mClose(); rProds();
   rInventorySettings();

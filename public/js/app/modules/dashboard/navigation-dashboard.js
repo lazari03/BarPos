@@ -169,7 +169,7 @@ function goTable(id) {
   var areaLabel = getAreaLabel(t.area || 'inside');
   document.getElementById('tb-ttl').textContent = t.name;
   document.getElementById('cur-tn').textContent = t.name + ' — ' + areaLabel;
-  document.getElementById('cur-ts').textContent = 'Hapur në orën ' + t.at + (isPartyMode() ? ' · Party ×' + getPartyMultiplier() : '');
+  document.getElementById('cur-ts').textContent = 'Hapur në orën ' + t.at;
   document.getElementById('psearch').value = '';  // Ownership-based UI: hide product grid + close btn for non-owners
   if (typeof _pCat !== 'undefined') _pCat = null;
   var owns = isOwner(t);
@@ -359,12 +359,53 @@ function _renderDashExtraSections() {
   }).join('');
 }
 
+// ─── Operations Dropdown ─────────────────────────────────────────────
+
+var _opsDropdownOutsideHandler = null;
+
+function toggleOpsDropdown() {
+  var dd = document.getElementById('tb-ops-dd');
+  if (!dd) return;
+  var isOpen = dd.style.display !== 'none';
+  if (isOpen) {
+    dd.style.display = 'none';
+    if (_opsDropdownOutsideHandler) {
+      document.removeEventListener('click', _opsDropdownOutsideHandler);
+      _opsDropdownOutsideHandler = null;
+    }
+  } else {
+    dd.style.display = '';
+    _opsDropdownOutsideHandler = function (e) {
+      var wrap = document.getElementById('tb-ops-wrap');
+      if (!wrap || !wrap.contains(e.target)) closeOpsDropdown();
+    };
+    setTimeout(function () {
+      document.addEventListener('click', _opsDropdownOutsideHandler);
+    }, 0);
+  }
+}
+
+function closeOpsDropdown() {
+  var dd = document.getElementById('tb-ops-dd');
+  if (dd) dd.style.display = 'none';
+  if (_opsDropdownOutsideHandler) {
+    document.removeEventListener('click', _opsDropdownOutsideHandler);
+    _opsDropdownOutsideHandler = null;
+  }
+}
+
 function _setTopbarDashBtns(visible) {
-  var eodBtn = document.getElementById('tb-eod-btn');
-  var shiftBtn = document.getElementById('tb-shift-btn');
+  var wrap       = document.getElementById('tb-ops-wrap');
   var restoreBtn = document.getElementById('tb-restore-btn');
-  if (eodBtn) eodBtn.style.display = visible && can('VIEW_SETTINGS') ? '' : 'none';
-  if (shiftBtn) shiftBtn.style.display = visible && can('VIEW_SETTINGS') ? '' : 'none';
+
+  if (visible) {
+    // Delegate to rShiftBtn — it sets wrapper visibility + all item states
+    if (typeof rShiftBtn === 'function') rShiftBtn();
+  } else {
+    if (wrap) wrap.style.display = 'none';
+    closeOpsDropdown();
+  }
+
   if (restoreBtn) restoreBtn.style.display = 'none'; // shown only when needed via rRestoreCurrentDayAction
 }
 
@@ -381,31 +422,18 @@ function rDash() {
       return '<button class="dash-area-tab' + (_mapArea === o.key ? ' active' : '') + '" onclick="setMapArea(\'' + o.key + '\')">' + o.label + '</button>';
     }).join('');
 
-    var partyOn = isPartyMode();
-    var partyMultiOpts = [['1.2','+20%'],['1.3','+30%'],['1.4','+40%'],['1.5','+50%'],['1.6','+60%'],['1.8','+80%'],['2.0','×2']].map(function(o) {
-      return '<option value="' + o[0] + '"' + (String(getPartyMultiplier()) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-    }).join('');
-
-    if (partyOn) {
-      hdr.innerHTML =
-        '<span class="party-mode-banner">' +
-          '🎉 PARTY MODE — çmim +' + Math.round((getPartyMultiplier() - 1) * 100) + '% ' +
-          '<select class="party-multi-sel" onchange="updatePartyMultiplier(this.value)">' + partyMultiOpts + '</select>' +
-        '</span>';
-    } else {
-      hdr.innerHTML =
-        '<span class="dash-hdr-controls">' +
-          '<span class="dash-area-tabs">' + areaTabs + '</span>' +
-          '<span class="dash-mode-btns">' +
-            '<button class="dash-mode-btn' + (_dashMode === 'list' ? ' active' : '') + '" onclick="setDashMode(\'list\')">&#9776; Listë</button>' +
-            '<button class="dash-mode-btn' + (_dashMode === 'map' ? ' active' : '') + '" onclick="setDashMode(\'map\')">&#9783; Hartë</button>' +
-          '</span>' +
-        '</span>';
-    }
+    hdr.innerHTML =
+      '<span class="dash-hdr-controls">' +
+        '<span class="dash-area-tabs">' + areaTabs + '</span>' +
+        '<span class="dash-mode-btns">' +
+          '<button class="dash-mode-btn' + (_dashMode === 'list' ? ' active' : '') + '" onclick="setDashMode(\'list\')">&#9776; Listë</button>' +
+          '<button class="dash-mode-btn' + (_dashMode === 'map' ? ' active' : '') + '" onclick="setDashMode(\'map\')">&#9783; Hartë</button>' +
+        '</span>' +
+      '</span>';
   }
 
   var tg = document.getElementById('tgrid');
-  if (tg) tg.classList.toggle('party-on', isPartyMode());
+  if (tg) tg.classList.remove('party-on');
 
   if (_dashMode === 'map') {
     tg.style.display = 'flex';
@@ -445,7 +473,7 @@ function rDash() {
       html += '<div class="trow">';
       html += openInArea.map(function (t) { return _renderTableCard(t); }).join('');
       html += paidInArea.map(function (t) { return _renderTableCard(t); }).join('');
-      if (!partyOn) slotsInArea.forEach(function (sl) {
+      slotsInArea.forEach(function (sl) {
         if (!getSlotSession(sl.id)) {
           html += '<div class="tcard tcard-area-' + area + ' tcard-status-empty" onclick="doOpenSlot(' + sl.id + ')" title="Hap ' + esc(sl.name) + '">' +
             '<div class="tc-n">' + esc(sl.name) + '</div>' +

@@ -374,6 +374,13 @@ function rEodReports() {
 
 // ─── End of Day (Mbyllje Ditore) ────────────────────────────────────
 
+function handleEodManualAction(value) {
+  if (value !== 'confirm') return;
+  var select = document.getElementById('eod-manual-action');
+  if (select) select.value = '';
+  doEndOfDay();
+}
+
 function doEndOfDay() {
   if (!can('END_OF_DAY')) { toast('Vetëm admini!', 'er'); return; }
 
@@ -812,33 +819,3 @@ function doRestoreCurrentDayState() {
 }
 
 
-// ─── Party Mode ───────────────────────────────────────────────────────
-
-function rPartyModeUI() {
-  var on = isPartyMode();
-  var tog = document.getElementById('party-global-toggle');
-  if (tog) tog.checked = on;
-  var lbl = document.getElementById('tb-party-lbl');
-  if (lbl) lbl.textContent = on ? 'Party ON' : 'Party OFF';
-  var wrap = document.getElementById('tb-party-toggle');
-  if (wrap) wrap.classList.toggle('active', on);
-  var tg = document.getElementById('tgrid');
-  if (tg) tg.classList.toggle('party-on', on);
-  if (typeof rGrid === 'function') rGrid();
-}
-
-function togglePartyMode(checked) {
-  setPartyMode(!!checked, getPartyMultiplier());
-  var on = isPartyMode();
-  toast(on ? '🎉 Party Mode ON — çmimet +' + Math.round((getPartyMultiplier() - 1) * 100) + '%' : 'Party Mode OFF — çmime normale.', 'ok');
-}
-
-function updatePartyMultiplier(value) {
-  var multiplier = parseFloat(value);
-  if (multiplier > 0) {
-    setPartyMode(true, multiplier);
-    toast('Koeficienti Party: ×' + getPartyMultiplier(), 'ok');
-    // Reprice current table with new multiplier
-    if (typeof repriceTableOrders === 'function' && S.cur) repriceTableOrders(S.cur);
-  }
-}

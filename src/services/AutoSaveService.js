@@ -41,9 +41,13 @@ class AutoSaveService {
 
   start() {
     if (this._timer) return;
-    this._timer = setInterval(() => this._run(), this._intervalMs);
+    this._timer = setInterval(() => {
+      this._run().catch(err => console.error('[AutoSave] Periodic save error:', err.message));
+    }, this._intervalMs);
     // First save 30 s after startup (let the DB fully settle)
-    setTimeout(() => this._run(), 30_000);
+    setTimeout(() => {
+      this._run().catch(err => console.error('[AutoSave] Initial save error:', err.message));
+    }, 30_000);
     console.log(`[AutoSave] Started — interval ${Math.round(this._intervalMs / 1000)}s`);
   }
 

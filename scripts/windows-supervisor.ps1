@@ -73,6 +73,20 @@ function Resolve-Ngrok {
 function Start-Server {
   $node = Get-Command node -ErrorAction SilentlyContinue
   if (-not $node) { return $null }
+
+  # Clear port 3000 before starting so a stale process never blocks restart
+  try {
+    $listening = netstat -aon 2>$null | Select-String ":3000 " | Select-String "LISTENING"
+    foreach ($line in $listening) {
+      $pid3000 = ($line -split '\s+')[-1]
+      if ($pid3000 -match '^\d+$') {
+        taskkill /F /PID $pid3000 2>$null | Out-Null
+      }
+    }
+  } catch {}
+  Start-Sleep -Milliseconds 600
+
+  $env:BARPOS_AUTO_KILL_PORT = '1'
   $proc = Start-Process `
     -FilePath $node.Source `
     -ArgumentList @('src/server.js') `
@@ -145,9 +159,20 @@ function Update-NgrokUrl {
 
 Write-Log 'Supervisor started'
 
+$lastServerStart = [datetime]::MinValue
+$restartCooldownSec = 5
+
 try {
   while (-not (Test-Path $stopFile)) {
-    Ensure-Server | Out-Null
+    $proc = Get-AliveProcess $serverPidFile
+    if (-not $proc) {
+      $elapsed = ([datetime]::Now - $lastServerStart).TotalSeconds
+      if ($elapsed -ge $restartCooldownSec) {
+        $lastServerStart = [datetime]::Now
+        Start-Server | Out-Null
+        Write-Log 'Server was down — restarted'
+      }
+    }
     Ensure-Ngrok | Out-Null
     Update-NgrokUrl
     Start-Sleep -Seconds 3

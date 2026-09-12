@@ -181,10 +181,7 @@ class DataSyncService {
       areas:            areas,
       lastEodAt:        rc.lastEodAt || 0,
       restoreContext:   this._can(auth, 'VIEW_SETTINGS') ? settings.restoreContext : null,
-      waiterStoreMigrated: true,
-      partyMode:        rc.partyMode && typeof rc.partyMode === 'object'
-        ? { enabled: !!rc.partyMode.enabled, multiplier: Number(rc.partyMode.multiplier) > 0 ? Number(rc.partyMode.multiplier) : 1.5 }
-        : { enabled: false, multiplier: 1.5 }
+      waiterStoreMigrated: true
     };
 
     // Serialize Sequelize instances to plain objects
@@ -234,53 +231,76 @@ class DataSyncService {
         return { ok: true, version: newVersion };
       }
 
+      // Valid PK: finite positive integer
+      const validId = v => Number.isFinite(Number(v)) && Number(v) > 0;
+
+      // Deduplicate by id — last entry wins (most recent client state)
+      const dedupeById = arr => {
+        const map = new Map();
+        arr.forEach(r => map.set(Number(r.id), r));
+        return Array.from(map.values());
+      };
+
       const t = await sequelize.transaction();
       try {
         await sequelize.query('TRUNCATE TABLE tables, orders, products RESTART IDENTITY CASCADE', { transaction: t });
 
-        if (Array.isArray(state.tables) && state.tables.length) {
-          await Table.bulkCreate(state.tables.map(r => ({
-              id:        r.id,
-              name:      r.name || '',
-              open:      !!r.open,
-              paid:      Number(r.paid || 0),
-              at:        r.at || '',
-              owner:     r.owner || 'admin',
-              payMethod: r.payMethod || null,
-              area:      r.area || 'inside',
-              capacity:  Number(r.capacity || 4),
-              slotId:    r.slotId != null ? Number(r.slotId) : null
-            })), { transaction: t, validate: false, returning: false });
+        const tableRows = dedupeById(
+          (Array.isArray(state.tables) ? state.tables : []).filter(r => validId(r.id))
+        ).map(r => ({
+          id:        Number(r.id),
+          name:      String(r.name || 'Tavolinë').slice(0, 100),
+          open:      !!r.open,
+          paid:      Number(r.paid || 0),
+          at:        String(r.at || '').slice(0, 10),
+          owner:     String(r.owner || 'admin').slice(0, 50),
+          payMethod: r.payMethod ? String(r.payMethod).slice(0, 20) : null,
+          area:      String(r.area || 'inside').slice(0, 20),
+          capacity:  Number(r.capacity || 4),
+          slotId:    validId(r.slotId) ? Number(r.slotId) : null,
+        }));
+        if (tableRows.length) {
+          await Table.bulkCreate(tableRows, { transaction: t, validate: false, returning: false });
         }
 
-        if (Array.isArray(state.orders) && state.orders.length) {
-          await Order.bulkCreate(state.orders.map(r => ({
-              id:         r.id,
-              tid:        r.tid,
-              pid:        r.pid,
-              name:       r.name || '',
-              price:      Number(r.price || 0),
-              qty:        Number(r.qty || 1),
-              basePrice:  r.basePrice != null ? Number(r.basePrice) : null,
-              paidAmount: r.paidAmount != null ? Number(r.paidAmount) : null,
-              note:       r.note || null,
-            })), { transaction: t, validate: false, returning: false });
+        const orderRows = dedupeById(
+          (Array.isArray(state.orders) ? state.orders : []).filter(r => validId(r.id) && validId(r.tid))
+        ).map(r => ({
+          id:         Number(r.id),
+          tid:        Number(r.tid),
+          pid:        r.pid != null ? Number(r.pid) : null,
+          name:       String(r.name || '').slice(0, 200),
+          price:      Number(r.price || 0),
+          qty:        Number(r.qty || 1),
+          basePrice:  r.basePrice != null ? Number(r.basePrice) : null,
+          paidAmount: r.paidAmount != null ? Number(r.paidAmount) : null,
+          note:       r.note ? String(r.note).slice(0, 500) : null,
+        }));
+        if (orderRows.length) {
+          await Order.bulkCreate(orderRows, { transaction: t, validate: false, returning: false });
         }
 
-        if (Array.isArray(state.products) && state.products.length) {
-          await Product.bulkCreate(state.products.map(r => ({
-              id:             r.id,
-              name:           r.name || '',
-              cat:            r.cat || 'Tjetër',
-              price:          Number(r.price || 0),
-              trackInventory: !!r.trackInventory,
-              partyPrice:     r.partyPrice != null ? Number(r.partyPrice) : null
-            })), { transaction: t, validate: false, returning: false });
+        const productRows = dedupeById(
+          (Array.isArray(state.products) ? state.products : []).filter(r => validId(r.id))
+        ).map(r => ({
+          id:             Number(r.id),
+          name:           String(r.name || '').slice(0, 200),
+          cat:            String(r.cat || 'Tjetër').slice(0, 100),
+          price:          Number(r.price || 0),
+          trackInventory: !!r.trackInventory,
+          partyPrice:     r.partyPrice != null ? Number(r.partyPrice) : null,
+        }));
+        if (productRows.length) {
+          await Product.bulkCreate(productRows, { transaction: t, validate: false, returning: false });
         }
 
         await t.commit();
       } catch (err) {
         await t.rollback();
+        // Log field-level details so the root cause is visible in the console
+        if (err && err.errors && err.errors.length) {
+          console.error('[DataSync] Validation details:', err.errors.map(e => e.message).join('; '));
+        }
         throw err;
       }
 
@@ -360,6 +380,48 @@ class DataSyncService {
           await this._logs.add({ time: new Date().toISOString(), action: 'TABLE_CLOSE_SILENT', user: actor, data: { tableId: plain.id, tableName: plain.name, reason: 'waiter_sync_missing' } });
         }
       }
+
+      // ── Waiter archive sync ───────────────────────────────────────
+      // Persist archive entries the waiter created (table closes). These are
+      // owned by the actor and are not sent back to the waiter in buildSnapshot,
+      // so we must write them here so the admin's archive stays current.
+      let archiveAdded = 0;
+      if (body.archive && typeof body.archive === 'object') {
+        const existing = await this._archive.getAll();
+        const existingTs = new Set();
+        Object.values(existing).forEach(arr => arr.forEach(e => existingTs.add(String(e.timestamp))));
+
+        for (const [day, entries] of Object.entries(body.archive)) {
+          for (const entry of (Array.isArray(entries) ? entries : [])) {
+            if (!entry || entry.owner !== actor) continue;
+            if (existingTs.has(String(entry.timestamp))) continue;
+            await this._archive.add(day, entry);
+            existingTs.add(String(entry.timestamp));
+            archiveAdded++;
+          }
+        }
+      }
+
+      // ── Waiter unpaid sync ────────────────────────────────────────
+      // Persist unpaid entries this waiter created (unpaid table closes).
+      let unpaidAdded = 0;
+      if (Array.isArray(body.unpaid) && body.unpaid.length) {
+        const existingUnpaid = await this._unpaid.getAll();
+        const existingIds = new Set(existingUnpaid.map(u => String(u.id || u.timestamp)));
+        for (const u of body.unpaid) {
+          if (!u || u.owner !== actor) continue;
+          const uid = String(u.id || u.timestamp);
+          if (existingIds.has(uid)) continue;
+          await this._unpaid.add(u);
+          existingIds.add(uid);
+          unpaidAdded++;
+        }
+      }
+
+      // Bump version so admin's 2-second poller detects the new archive entries
+      if (archiveAdded > 0 || unpaidAdded > 0) {
+        await this.bumpVersion();
+      }
     }
 
     // Persist slots and counters inside restoreContext (admin only)
@@ -391,12 +453,6 @@ class DataSyncService {
       }
       if (settingsPatch.lastEodAt != null) {
         existingRc.lastEodAt = Number(settingsPatch.lastEodAt) || 0;
-      }
-      if (settingsPatch.partyMode && typeof settingsPatch.partyMode === 'object') {
-        existingRc.partyMode = {
-          enabled:    !!settingsPatch.partyMode.enabled,
-          multiplier: Number(settingsPatch.partyMode.multiplier) > 0 ? Number(settingsPatch.partyMode.multiplier) : 1.5
-        };
       }
       settingsPatch.restoreContext = existingRc;
       const newVersion = await this.updateSettings(settingsPatch);

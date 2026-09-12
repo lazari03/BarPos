@@ -1611,18 +1611,19 @@ textarea::placeholder {
 .pcat-chip {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  justify-content: center;
+  padding: 0 14px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.12s, color 0.12s, border-color 0.12s;
-  min-height: 28px;
+  min-height: 32px;
 }
 
 .pcat-chip.active {
@@ -3583,166 +3584,6 @@ textarea::placeholder {
 }
 
 /* ===== Toast / Notifications ===== */
-/* ─── Party Mode ─────────────────────────────────────────────────── */
-.pb-party .pp {
-  color: var(--color-text);
-  font-weight: 800;
-}
-
-.pb-party {
-  border-color: var(--color-accent);
-  background: linear-gradient(
-    180deg,
-    var(--color-surface-2),
-    color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-2))
-  );
-}
-
-.pb-party .pn {
-  color: var(--color-text);
-}
-
-.pp-base {
-  font-size: 9px;
-  opacity: 0.85;
-  font-weight: 400;
-  margin-left: 3px;
-  color: var(--color-text-dim);
-}
-
-/* ─── Party Toggle Switch ─────────────────────────────────────────── */
-
-/* Topbar permanent toggle */
-.tb-party-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 2px solid var(--color-border);
-  background: var(--color-surface-2);
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  cursor: default;
-}
-.tb-party-toggle.active {
-  border-color: #22c55e;
-  background: color-mix(in srgb, #22c55e 15%, var(--color-surface-1));
-  box-shadow: 0 0 12px 2px rgba(34,197,94,0.35);
-  animation: party-pulse 1.8s ease-in-out infinite;
-}
-@keyframes party-pulse {
-  0%, 100% { box-shadow: 0 0 8px 1px rgba(34,197,94,0.35); }
-  50%       { box-shadow: 0 0 20px 5px rgba(34,197,94,0.60); }
-}
-.tb-party-lbl {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-dim);
-  user-select: none;
-  transition: color 0.2s;
-}
-.tb-party-toggle.active .tb-party-lbl {
-  color: #22c55e;
-}
-
-/* Toggle switch */
-.party-toggle-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-left: 10px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-2);
-  transition: border-color 0.2s, background 0.2s;
-}
-.party-toggle-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--color-text-dim);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  user-select: none;
-}
-.party-switch {
-  position: relative;
-  display: inline-block;
-  width: 40px;
-  height: 22px;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-.party-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-  position: absolute;
-}
-.party-switch-slider {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  background: var(--color-border);
-  transition: background 0.2s;
-}
-.party-switch-slider::before {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  left: 3px;
-  top: 3px;
-  border-radius: 50%;
-  background: var(--color-text-dim);
-  transition: transform 0.2s, background 0.2s;
-}
-.party-switch input:checked + .party-switch-slider {
-  background: #22c55e;
-}
-.party-switch input:checked + .party-switch-slider::before {
-  transform: translateX(18px);
-  background: #fff;
-}
-.party-multi-sel {
-  font-size: 11px;
-  font-weight: 700;
-  background: transparent;
-  border: 1px solid var(--color-accent);
-  border-radius: 6px;
-  color: var(--color-accent);
-  padding: 2px 4px;
-  cursor: pointer;
-}
-
-/* Dashboard party mode banner */
-.party-mode-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 16px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--color-accent) 15%, var(--color-surface-2));
-  border: 1px solid var(--color-accent);
-  color: var(--color-accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* ─── Party mode active: tgrid visual state ──────────────────────── */
-.tgrid.party-on {
-  outline: 2px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  outline-offset: 4px;
-  border-radius: 10px;
-}
-.tgrid.party-on .tcard {
-  border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
-}
-
 /* ─── Pay Method Modal ────────────────────────────────────────────── */
 .pay-method-btns {
   display: flex;
@@ -3999,6 +3840,23 @@ body.role-kitchen   .perm-view-settings { display: none !important; }
 body.role-bartender .perm-view-analytics,
 body.role-waiter    .perm-view-analytics,
 body.role-kitchen   .perm-view-analytics { display: none !important; }
+
+/* MANAGE_SHIFT: admin, manager, waiter */
+body.role-bartender .perm-manage-shift,
+body.role-cashier   .perm-manage-shift,
+body.role-kitchen   .perm-manage-shift { display: none !important; }
+
+/* END_OF_DAY (Mbyllje Ditore): admin only */
+body.role-manager   .perm-end-of-day,
+body.role-bartender .perm-end-of-day,
+body.role-waiter    .perm-end-of-day,
+body.role-cashier   .perm-end-of-day,
+body.role-kitchen   .perm-end-of-day { display: none !important; }
+
+/* VIEW_REVENUE: admin, manager, cashier */
+body.role-bartender .perm-view-revenue,
+body.role-waiter    .perm-view-revenue,
+body.role-kitchen   .perm-view-revenue { display: none !important; }
 
 /* ===== Mobile Navigation ===== */
 #mobile-nav,
@@ -4695,7 +4553,7 @@ body.role-kitchen   .perm-view-analytics { display: none !important; }
    SHIFTS
    ======================================================== */
 
-/* Topbar shift label */
+/* Topbar shift label — kept for legacy references */
 .tb-shift-label {
   font-size: 11px;
   font-weight: 600;
@@ -4715,6 +4573,99 @@ body.role-kitchen   .perm-view-analytics { display: none !important; }
   background: rgba(156,98,92,0.18) !important;
   border-color: rgba(156,98,92,0.35) !important;
   color: var(--color-danger) !important;
+}
+
+/* ── Operations dropdown (topbar) ─────────────────────────────── */
+.tb-ops-wrap {
+  position: relative;
+}
+
+.tb-ops-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  user-select: none;
+}
+
+.tb-ops-btn:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-text-dim);
+}
+
+.tb-ops-btn.shift-active {
+  background: rgba(95,127,105,0.18);
+  border-color: rgba(95,127,105,0.45);
+  color: var(--color-success);
+}
+
+.tb-ops-caret {
+  font-size: 7px;
+  opacity: 0.55;
+  margin-top: 1px;
+}
+
+.tb-ops-dd {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 172px;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  z-index: 300;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.tb-ops-item {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  transition: background 0.1s;
+}
+
+.tb-ops-item:hover {
+  background: var(--color-surface-3);
+}
+
+.tb-ops-item-danger {
+  color: var(--color-danger);
+}
+
+.tb-ops-item-open {
+  color: var(--color-success);
+}
+
+.tb-ops-item-close {
+  color: var(--color-warning, #c8956a);
+}
+
+.tb-ops-sep {
+  height: 1px;
+  background: var(--color-border);
+  margin: 3px 6px;
 }
 
 /* Shift summary in modal */

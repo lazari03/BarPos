@@ -41,7 +41,8 @@
     CHANGE_PASSWORD:       { [A]: true, [M]: false, [B]: false, [W]: false, [C]: false, [K]: false },
     EXPORT_PRODUCTS:       { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: false, [K]: false },
     VIEW_ANALYTICS:        { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: true,  [K]: false },
-    VIEW_DAILY_REPORT:     { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: true,  [K]: false }
+    VIEW_DAILY_REPORT:     { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: true,  [K]: false },
+    MANAGE_SHIFT:          { [A]: true, [M]: true,  [B]: false, [W]: true,  [C]: false, [K]: false }
   });
 
   window.AppConfig = Object.freeze({

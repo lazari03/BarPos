@@ -93,6 +93,9 @@ const Permissions = Object.freeze({
   EXPORT_PRODUCTS:       { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: false, [K]: false },
   VIEW_ANALYTICS:        { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: true,  [K]: false },
   VIEW_DAILY_REPORT:     { [A]: true, [M]: true,  [B]: false, [W]: false, [C]: true,  [K]: false },
+
+  // ── Shift management — open/close a work shift ────────────────
+  MANAGE_SHIFT:          { [A]: true, [M]: true,  [B]: false, [W]: true,  [C]: false, [K]: false },
 });
 
 /**

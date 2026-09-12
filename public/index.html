@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141821">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BarPOS">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -82,14 +88,22 @@
   <main id="main">
     <div id="topbar">
       <h1 id="tb-ttl">Paneli</h1>
-      <button id="tb-eod-btn" class="tb-eod-btn admin-only" onclick="mOpen('eod')" title="Mbyllje ditore" style="display:none">&#9654; Mbyllje</button>
-      <span id="tb-shift-label" class="tb-shift-label" style="display:none"></span>
-      <button id="tb-shift-open-btn" class="tb-eod-btn tb-shift-open-btn admin-only" onclick="mOpenShift()" title="Hap Turn të Ri">&#9654; Hap Turnin</button>
-      <button id="tb-shift-btn" class="tb-eod-btn tb-shift-close-btn admin-only" onclick="mOpenShiftClose()" title="Mbyll Turnin" style="display:none">&#9632; Mbyll Turnin</button>
+      <div id="tb-ops-wrap" class="tb-ops-wrap" style="display:none">
+        <button id="tb-ops-btn" class="tb-ops-btn" onclick="toggleOpsDropdown()">
+          <span id="tb-ops-label">Veprime</span>
+          <span class="tb-ops-caret">&#9660;</span>
+        </button>
+        <div id="tb-ops-dd" class="tb-ops-dd" style="display:none">
+          <button class="tb-ops-item tb-ops-item-danger" id="tbop-eod" onclick="closeOpsDropdown(); doEndOfDay()">&#9632; Mbyllje Ditore</button>
+          <div class="tb-ops-sep" id="tbop-sep" style="display:none"></div>
+          <button class="tb-ops-item tb-ops-item-open" id="tbop-shift-open" onclick="closeOpsDropdown(); mOpenShift()" style="display:none">&#9654; Hap Turnin</button>
+          <button class="tb-ops-item tb-ops-item-close" id="tbop-shift-close" onclick="closeOpsDropdown(); mOpenShiftClose()" style="display:none">&#9632; Mbyll Turnin</button>
+        </div>
+      </div>
       <button id="tb-restore-btn" class="tb-eod-btn admin-only" onclick="doRestoreCurrentDayState()" title="Rikthe Ditën Aktuale" style="display:none">&#8635; Rikthe</button>
 
       <div class="topbar-stats">
-        <div class="ts admin-only">
+        <div class="ts perm-view-revenue">
           <div class="v" id="ts-r">0.00</div>
           <div class="l">Të Arkëtuara Sot</div>
         </div>
@@ -97,18 +111,10 @@
           <div class="v" id="ts-o">0</div>
           <div class="l">Tavolina Hapur</div>
         </div>
-        <div class="ts admin-only">
+        <div class="ts perm-view-debt">
           <div class="v" id="ts-u">0</div>
           <div class="l">Pa Paguar</div>
         </div>
-      </div>
-
-      <div id="tb-party-toggle" class="tb-party-toggle admin-only">
-        <span class="tb-party-lbl" id="tb-party-lbl">Party OFF</span>
-        <label class="party-switch">
-          <input type="checkbox" id="party-global-toggle" onchange="togglePartyMode(this.checked)">
-          <span class="party-switch-slider"></span>
-        </label>
       </div>
 
       <button id="tb-save-btn" class="tb-save-btn admin-only" onclick="doManualSave()" title="Ruaj të dhënat">&#128190; Ruaj</button>
@@ -199,7 +205,7 @@
       </div>
       <div id="ptable">
         <div class="pt-h">
-          <span>Produkti</span><span>Kategoria</span><span>Çmimi</span><span>Çmimi Party</span><span>Veprime</span>
+          <span>Produkti</span><span>Kategoria</span><span>Çmimi</span><span>Veprime</span>
         </div>
         <div class="prod-search-row">
           <input type="text" id="prod-search" placeholder="Kërko produkt ose kategori..." oninput="rProds()">
@@ -524,7 +530,7 @@
             <div class="settings-title">Operacionet e sistemit</div>
             <div class="settings-card">
               <div class="settings-actions">
-                <button class="toolbtn toolbtn-danger" onclick="mOpen('eod')">Mbyllje Ditore</button>
+                <button class="toolbtn toolbtn-danger" onclick="doEndOfDay()">Mbyllje Ditore</button>
                 <button class="toolbtn toolbtn-danger" onclick="mOpen('shift-close')">Mbyll Turnin</button>
                 <button class="toolbtn toolbtn-ghost-danger" onclick="doFullReset()">Reset Total</button>
               </div>
@@ -650,11 +656,6 @@
       <input type="text" id="in-pp" placeholder="p.sh. 350" inputmode="numeric" onblur="normalizeLekInputValue('in-pp')">
       <div class="field-hint">Përdor vlerë të plotë në lekë (p.sh. 350).</div>
     </div>
-    <div class="mf">
-      <label>Çmimi Party (LEK) <span style="font-weight:400;color:var(--color-text-dim)">opsional</span></label>
-      <input type="text" id="in-ppp" placeholder="p.sh. 500" inputmode="numeric" onblur="normalizeLekInputValue('in-ppp')">
-      <div class="field-hint">Nëse lihet bosh, përdoret koeficienti party aktiv.</div>
-    </div>
     <div class="mf mf-check">
       <label class="checkline">
         <input type="checkbox" id="in-ptrack" checked>
@@ -683,11 +684,6 @@
       <label>Çmimi (LEK)</label>
       <input type="text" id="ep-p" inputmode="numeric" onblur="normalizeLekInputValue('ep-p')">
       <div class="field-hint">Përdor vlerë të plotë në lekë (p.sh. 350).</div>
-    </div>
-    <div class="mf">
-      <label>Çmimi Party (LEK) <span style="font-weight:400;color:var(--color-text-dim)">opsional</span></label>
-      <input type="text" id="ep-pp" inputmode="numeric" onblur="normalizeLekInputValue('ep-pp')">
-      <div class="field-hint">Nëse lihet bosh, përdoret koeficienti party aktiv.</div>
     </div>
     <div class="mf mf-check">
       <label class="checkline">
@@ -814,9 +810,15 @@
     <h3>Mbyllje Ditore</h3>
     <p class="msub">Kjo do mbyllë tavolinat e hapura dhe do gjenerojë raportin ditor.</p>
     <div id="eod-summary"></div>
+    <div class="mf">
+      <label>Veprimi</label>
+      <select id="eod-manual-action" onchange="handleEodManualAction(this.value)">
+        <option value="">Zgjidh veprimin...</option>
+        <option value="confirm">Konfirmo mbylljen ditore tani</option>
+      </select>
+    </div>
     <div class="mbtns">
       <button class="bx" onclick="mClose()">Anulo</button>
-      <button class="bc bc-danger" onclick="doEndOfDay()">Konfirmo Mbylljen</button>
     </div>
   </div>
 
@@ -827,10 +829,11 @@
     <div class="mf">
       <label>Emri i Turnit</label>
       <select id="in-shift-name">
-        <option value="Mëngjes">Mëngjes  (06:00 – 12:00)</option>
-        <option value="Mesdita">Mesdita  (12:00 – 17:00)</option>
-        <option value="Mbrëmje" selected>Mbrëmje  (17:00 – 22:00)</option>
-        <option value="Natë">Natë     (22:00 – 06:00)</option>
+        <option value="Mëngjes">Mëngjes    (06:00 – 12:00)</option>
+        <option value="Paradite">Paradite   (08:00 – 16:00)</option>
+        <option value="Mesdita">Mesdita    (12:00 – 17:00)</option>
+        <option value="Mbrëmje" selected>Mbrëmje    (17:00 – 22:00)</option>
+        <option value="Natë">Natë       (22:00 – 06:00)</option>
       </select>
     </div>
     <div class="mf">

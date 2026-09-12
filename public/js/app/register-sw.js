@@ -1,8 +1,13 @@
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js');
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/service-worker.js').catch(function (err) {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+
   navigator.serviceWorker.addEventListener('message', function (event) {
     if (event.data && event.data.type === 'SW_ACTIVATED') {
-      window.location.reload();
+      console.info('Service worker activated. New version is ready.');
     }
   });
 }

@@ -1,6 +1,21 @@
-const CACHE_NAME = 'barpos-v2';
+const CACHE_NAME = 'barpos-v3';
+const CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/offline.html',
+  '/manifest.json',
+  '/css/theme.css',
+  '/css/styles.css',
+  '/js/app/register-sw.js',
+  '/icons/icon-192.svg',
+  '/icons/icon-512.svg',
+  '/icons/icon-maskable.svg'
+];
 
-self.addEventListener('install', () => {
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => Promise.resolve())
+  );
   self.skipWaiting();
 });
 
@@ -20,7 +35,7 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Always hit the network for API, auth and mutating requests
+  // Always hit the network for API, auth and mutating requests.
   if (
     request.method !== 'GET' ||
     url.pathname.startsWith('/api/') ||
@@ -30,15 +45,41 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for all static assets (HTML, JS, CSS)
-  // Falls back to cache only when the network is unavailable
+  // For full page navigations use network-first with offline fallback.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, clone)).catch(() => Promise.resolve());
+          return response;
+        })
+        .catch(async () => {
+          const cachedPage = await caches.match(request);
+          if (cachedPage) return cachedPage;
+          return caches.match('/offline.html');
+        })
+    );
+    return;
+  }
+
+  // For static assets use stale-while-revalidate.
   event.respondWith(
-    fetch(request)
-      .then(response => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-        return response;
-      })
-      .catch(() => caches.match(request))
+    caches.match(request).then(cached => {
+      const network = fetch(request)
+        .then(response => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, clone)).catch(() => Promise.resolve());
+          return response;
+        })
+        .catch(() => null);
+
+      return cached || network.then(function (response) {
+        return response || caches.match('/offline.html');
+      });
+    })
   );
 });

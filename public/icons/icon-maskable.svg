@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="BarPOS maskable icon">
+  <rect width="512" height="512" fill="#111827"/>
+  <rect x="72" y="72" width="368" height="368" rx="84" fill="#1f2937"/>
+  <rect x="112" y="124" width="288" height="264" rx="42" fill="#0b1220" stroke="#f59e0b" stroke-width="14"/>
+  <rect x="136" y="156" width="240" height="52" rx="16" fill="#f59e0b"/>
+  <rect x="152" y="240" width="212" height="22" rx="11" fill="#334155"/>
+  <rect x="152" y="278" width="142" height="22" rx="11" fill="#334155"/>
+  <circle cx="332" cy="322" r="34" fill="#10b981"/>
+  <path d="M315 322l12 12 21-21" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

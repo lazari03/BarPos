@@ -131,37 +131,19 @@ function normalizeSettings(settings) {
   next.mapLocked = !!next.mapLocked;
   next.areas = Array.isArray(next.areas) ? next.areas : null;
   next.lastEodAt = Number(next.lastEodAt) > 0 ? Number(next.lastEodAt) : 0;
-  if (next.partyMode && typeof next.partyMode === 'object') {
-    next.partyMode.enabled = !!next.partyMode.enabled;
-    next.partyMode.multiplier = Number(next.partyMode.multiplier) > 0 ? Number(next.partyMode.multiplier) : 1.5;
-  } else {
-    next.partyMode = { enabled: false, multiplier: 1.5 };
-  }
   return next;
 }
 
 function isPartyMode() {
-  return !!(_settings && _settings.partyMode && _settings.partyMode.enabled);
+  return false;
 }
 
 function getPartyMultiplier() {
-  var m = _settings && _settings.partyMode && Number(_settings.partyMode.multiplier);
-  return (m && m > 1) ? m : 1.5;
+  return 1;
 }
 
 function setPartyMode(enabled, multiplier) {
-  if (!_settings.partyMode) _settings.partyMode = { enabled: false, multiplier: 1.5 };
-  _settings.partyMode.enabled = !!enabled;
-  if (multiplier != null && Number(multiplier) > 0) {
-    _settings.partyMode.multiplier = Number(multiplier);
-  }
-  sv();
-  if (enabled && typeof setDashMode === 'function') {
-    setDashMode('list');
-  } else if (typeof rDash === 'function') {
-    rDash();
-  }
-  if (typeof rPartyModeUI === 'function') rPartyModeUI();
+  return;
 }
 
 function isMapLocked() { return !!(_settings && _settings.mapLocked); }

@@ -48,6 +48,16 @@ const DataSyncService = require('./services/DataSyncService');
 const BackupService   = require('./services/BackupService');
 const AutoSaveService = require('./services/AutoSaveService');
 
+/* ── Global error guards — keep the process alive on unexpected errors ── */
+
+process.on('uncaughtException', (err) => {
+  console.error('[BarPOS] Uncaught exception (process kept alive):', err && err.message, err && err.stack);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[BarPOS] Unhandled promise rejection (process kept alive):', reason);
+});
+
 /* ── Configuration ────────────────────────────────────────────────── */
 
 const PORT      = 3000;
@@ -184,7 +194,10 @@ router.post('/api/data', async (req, res) => {
     }
     res.json({ ok: true, version: result.version });
   } catch (err) {
-    console.error('[POST /api/data] ERROR:', err && err.message, err && err.stack);
+    const details = err && err.errors && err.errors.length
+      ? ' | Fields: ' + err.errors.map(e => e.message).join('; ')
+      : '';
+    console.error('[POST /api/data] ERROR:', err && err.message, details, err && err.stack);
     res.status(500).json({ error: err.message });
   }
 });
@@ -247,7 +260,7 @@ router.get('/api/shifts/:id', async (req, res) => {
 });
 
 router.post('/api/shifts', async (req, res) => {
-  if (!requirePermission(req, res, 'END_OF_DAY', 'Nuk ke leje për menaxhimin e turneve.')) return;
+  if (!requirePermission(req, res, 'MANAGE_SHIFT', 'Nuk ke leje për menaxhimin e turneve.')) return;
   try {
     const shift = await shiftService.open(req.body || {}, req.auth && req.auth.username);
     res.status(201).json(shift);
@@ -255,10 +268,40 @@ router.post('/api/shifts', async (req, res) => {
 });
 
 router.post('/api/shifts/:id/close', async (req, res) => {
-  if (!requirePermission(req, res, 'END_OF_DAY', 'Nuk ke leje për mbylljen e turnit.')) return;
+  if (!requirePermission(req, res, 'MANAGE_SHIFT', 'Nuk ke leje për mbylljen e turnit.')) return;
   try {
-    const shift = await shiftService.close(req.params.id, req.body || {}, req.auth && req.auth.username);
+    const data  = req.body || {};
+    const shift = await shiftService.close(req.params.id, data, req.auth && req.auth.username);
     if (!shift) return res.status(404).json({ error: 'Turni nuk u gjet' });
+
+    // Write the shift's tables into the server archive so every device sees
+    // them in real-time — waiter's local archive is never synced otherwise.
+    const tables = Array.isArray(data.tables) ? data.tables : [];
+    if (tables.length) {
+      const day = shift.day || new Date().toISOString().slice(0, 10);
+      for (const t of tables) {
+        const ts = t.timestamp || (Date.now() + Math.random() * 1000 | 0);
+        await archiveRepo.add(day, {
+          billNo:    t.billNo    || null,
+          tableId:   t.tableId   || null,
+          table:     t.table     || t.name  || '',
+          total:     Number(t.total    || 0),
+          paid:      Number(t.paid     || 0),
+          remaining: Number(t.remaining != null ? t.remaining : Math.max(0, Number(t.total || 0) - Number(t.paid || 0))),
+          status:    t.status    || 'paid',
+          payMethod: t.payMethod || 'cash',
+          openedAt:  t.openedAt  || '',
+          closedAt:  t.closedAt  || data.closedAt || '',
+          timestamp: ts,
+          items:     Array.isArray(t.items) ? t.items : [],
+          owner:     t.owner     || (req.auth && req.auth.username) || 'admin',
+          shiftId:   String(shift.id),
+        });
+      }
+      // Bump the data version so all connected clients reload their archive
+      await dataSyncService.bumpVersion();
+    }
+
     res.json(shift);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
@@ -644,6 +687,7 @@ const server = http.createServer(async (req, res) => {
 
   const ext  = path.extname(filePath).toLowerCase();
   const mime = MIME[ext] || 'application/octet-stream';
+  const base = path.basename(filePath);
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
@@ -651,7 +695,17 @@ const server = http.createServer(async (req, res) => {
       res.end('Not found');
       return;
     }
-    res.writeHead(200, { 'Content-Type': mime });
+    const headers = { 'Content-Type': mime };
+
+    if (base === 'service-worker.js' || base === 'manifest.json') {
+      headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    } else if (ext === '.html') {
+      headers['Cache-Control'] = 'no-cache';
+    } else {
+      headers['Cache-Control'] = 'public, max-age=86400';
+    }
+
+    res.writeHead(200, headers);
     res.end(data);
   });
 });
@@ -660,28 +714,21 @@ const server = http.createServer(async (req, res) => {
 
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
-    const allowAutoKill = String(process.env.BARPOS_AUTO_KILL_PORT || '') === '1';
-    if (!allowAutoKill) {
-      console.error(`\n  Port ${PORT} is already in use.`);
-      console.error('  Stop the other process or set BARPOS_AUTO_KILL_PORT=1 to allow automatic cleanup.\n');
-      process.exit(1);
-    }
-
-    console.log(`\n  Port ${PORT} is in use. BARPOS_AUTO_KILL_PORT=1 enabled, attempting cleanup...`);
+    console.log(`\n  Port ${PORT} is in use. Attempting cleanup...`);
     const { execSync } = require('child_process');
     try {
       if (process.platform === 'win32') {
         const out = execSync(`netstat -aon | findstr ":${PORT} " | findstr "LISTENING"`, { encoding: 'utf8' });
-        const pids = [...new Set(out.trim().split('\n').map(l => l.trim().split(/\s+/).pop()))];
+        const pids = [...new Set(out.trim().split('\n').map(l => l.trim().split(/\s+/).pop()).filter(Boolean))];
         pids.forEach(pid => { try { execSync(`taskkill /F /PID ${pid}`, { stdio: 'ignore' }); } catch(e) {} });
       } else {
         execSync(`lsof -ti:${PORT} | xargs kill -9`, { stdio: 'ignore' });
       }
     } catch (e) { /* nothing to kill */ }
-    setTimeout(() => { server.listen(PORT); }, 500);
+    setTimeout(() => { server.listen(PORT); }, 1000);
   } else {
-    console.error(err);
-    process.exit(1);
+    console.error('[BarPOS] Server error:', err);
+    // Don't exit — the supervisor will restart if needed; log and stay up
   }
 });
 

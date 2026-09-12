@@ -5,10 +5,11 @@ var _activeShift = null;
 var _shiftList = [];
 
 var SHIFT_NAMES = [
-  { value: 'Mëngjes',  label: 'Mëngjes  (06:00 – 12:00)' },
-  { value: 'Mesdita',  label: 'Mesdita  (12:00 – 17:00)' },
-  { value: 'Mbrëmje', label: 'Mbrëmje  (17:00 – 22:00)' },
-  { value: 'Natë',     label: 'Natë     (22:00 – 06:00)' },
+  { value: 'Mëngjes',  label: 'Mëngjes    (06:00 – 12:00)' },
+  { value: 'Paradite', label: 'Paradite   (08:00 – 16:00)' },
+  { value: 'Mesdita',  label: 'Mesdita    (12:00 – 17:00)' },
+  { value: 'Mbrëmje',  label: 'Mbrëmje    (17:00 – 22:00)' },
+  { value: 'Natë',     label: 'Natë       (22:00 – 06:00)' },
 ];
 
 // ── State helpers ─────────────────────────────────────────────────────────────
@@ -19,22 +20,42 @@ function setActiveShift(v)   { _activeShift = v || null; }
 // ── Topbar button state ───────────────────────────────────────────────────────
 
 function rShiftBtn() {
-  var openBtn   = document.getElementById('tb-shift-open-btn');
-  var closeBtn  = document.getElementById('tb-shift-btn');
-  var shiftLbl  = document.getElementById('tb-shift-label');
-  if (!closeBtn) return;
+  var wrap      = document.getElementById('tb-ops-wrap');
+  var opsBtn    = document.getElementById('tb-ops-btn');
+  var opsLabel  = document.getElementById('tb-ops-label');
+  var eodItem   = document.getElementById('tbop-eod');
+  var sepItem   = document.getElementById('tbop-sep');
+  var openItem  = document.getElementById('tbop-shift-open');
+  var closeItem = document.getElementById('tbop-shift-close');
+
+  var hasPerm = typeof can === 'function' && can('MANAGE_SHIFT');
+  var hasEod  = typeof can === 'function' && can('END_OF_DAY');
+
+  // Show/hide the whole wrapper based on whether user has any action
+  if (wrap) wrap.style.display = (hasPerm || hasEod) ? '' : 'none';
+
+  // EOD item and separator
+  if (eodItem) eodItem.style.display = hasEod ? '' : 'none';
+  if (sepItem) sepItem.style.display = (hasEod && hasPerm) ? '' : 'none';
+
+  if (!hasPerm) {
+    if (openItem)  openItem.style.display  = 'none';
+    if (closeItem) closeItem.style.display = 'none';
+    if (opsLabel)  opsLabel.textContent    = 'Veprime';
+    if (opsBtn)    opsBtn.classList.remove('shift-active');
+    return;
+  }
 
   if (_activeShift && _activeShift.status === 'open') {
-    if (openBtn)  openBtn.style.display = 'none';
-    closeBtn.style.display = '';
-    if (shiftLbl) {
-      shiftLbl.textContent = _activeShift.name || 'Turn';
-      shiftLbl.style.display = '';
-    }
+    if (openItem)  openItem.style.display  = 'none';
+    if (closeItem) closeItem.style.display = '';
+    if (opsLabel)  opsLabel.textContent    = _activeShift.name || 'Turn';
+    if (opsBtn)    opsBtn.classList.add('shift-active');
   } else {
-    if (openBtn)  openBtn.style.display = '';
-    closeBtn.style.display = 'none';
-    if (shiftLbl) shiftLbl.style.display = 'none';
+    if (openItem)  openItem.style.display  = '';
+    if (closeItem) closeItem.style.display = 'none';
+    if (opsLabel)  opsLabel.textContent    = 'Veprime';
+    if (opsBtn)    opsBtn.classList.remove('shift-active');
   }
 }
 
@@ -59,9 +80,13 @@ function loadActiveShift(callback) {
 function mOpenShift() {
   var selEl = document.getElementById('in-shift-name');
   if (selEl) {
-    // Pre-select based on current hour
     var h = new Date().getHours();
-    var best = h < 12 ? 'Mëngjes' : h < 17 ? 'Mesdita' : h < 22 ? 'Mbrëmje' : 'Natë';
+    var best;
+    if (h >= 8 && h < 16)       best = 'Paradite'; // 08:00–16:00
+    else if (h >= 6 && h < 12)  best = 'Mëngjes';  // 06:00–12:00
+    else if (h >= 12 && h < 17) best = 'Mesdita';  // 12:00–17:00
+    else if (h >= 17 && h < 22) best = 'Mbrëmje';  // 17:00–22:00
+    else                         best = 'Natë';      // 22:00–06:00
     selEl.value = best;
   }
   var noteEl = document.getElementById('in-shift-note');
@@ -70,7 +95,7 @@ function mOpenShift() {
 }
 
 function doOpenShift() {
-  if (!can('END_OF_DAY')) { toast('Vetëm admini mund të hapë turnin!', 'er'); return; }
+  if (!can('MANAGE_SHIFT')) { toast('Nuk ke leje për të hapur turnin!', 'er'); return; }
 
   var nameEl = document.getElementById('in-shift-name');
   var noteEl = document.getElementById('in-shift-note');
@@ -115,11 +140,23 @@ function mOpenShiftClose() {
 }
 
 function _buildShiftSummaryHtml() {
-  var openTables  = typeof openT  === 'function' ? openT()  : (S ? S.tables.filter(function (t) { return t.open; }) : []);
-  var f2          = typeof f      === 'function' ? f        : function (v) { return v; };
-  var grossRev    = openTables.reduce(function (s, t) { return s + (typeof tot === 'function' ? tot(t.id) : 0); }, 0);
-  var paidRev     = openTables.reduce(function (s, t) { return s + (typeof paid === 'function' ? paid(t) : 0); }, 0);
-  var outstanding = Math.max(0, grossRev - paidRev);
+  var actor       = typeof _currentUser !== 'undefined' && _currentUser ? _currentUser.username : '';
+  var openTables  = typeof openT === 'function' ? openT() : [];
+  var f2          = typeof f === 'function' ? f : function (v) { return v; };
+
+  // Already-closed tables by this waiter since last EOD
+  var closedInShift = (typeof closedTablesSinceLastEod === 'function')
+    ? closedTablesSinceLastEod().filter(function (ct) { return !actor || ct.owner === actor; })
+    : [];
+
+  var openGross    = openTables.reduce(function (s, t) { return s + (typeof tot  === 'function' ? tot(t.id) : 0); }, 0);
+  var openPaid     = openTables.reduce(function (s, t) { return s + (typeof paid === 'function' ? paid(t)   : 0); }, 0);
+  var closedGross  = closedInShift.reduce(function (s, t) { return s + Number(t.total || 0); }, 0);
+  var closedPaid   = closedInShift.reduce(function (s, t) { return s + Number(t.paid  || 0); }, 0);
+
+  var totalGross   = openGross + closedGross;
+  var totalPaid    = openPaid  + closedPaid;
+  var outstanding  = Math.max(0, totalGross - totalPaid);
 
   var shiftOpenedAt = _activeShift ? esc(_activeShift.openedAt || '') : '';
   var shiftName     = _activeShift ? esc(_activeShift.name || 'Turn') : '';
@@ -130,9 +167,10 @@ function _buildShiftSummaryHtml() {
   html += '<span class="shift-summary-since">Hapur: ' + shiftOpenedAt + '</span>';
   html += '</div>';
   html += '<div class="shift-kpis">';
-  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + openTables.length + '</div><div class="shift-kpi-lbl">Tavolina Hapur</div></div>';
-  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + f2(grossRev) + '</div><div class="shift-kpi-lbl">Totali Faturuar</div></div>';
-  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + f2(paidRev) + '</div><div class="shift-kpi-lbl">Të Arkëtuara</div></div>';
+  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + closedInShift.length + '</div><div class="shift-kpi-lbl">Mbyllura gjatë turnit</div></div>';
+  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + openTables.length + '</div><div class="shift-kpi-lbl">Hapur tani</div></div>';
+  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + f2(totalGross) + '</div><div class="shift-kpi-lbl">Totali Faturuar</div></div>';
+  html += '<div class="shift-kpi"><div class="shift-kpi-val">' + f2(totalPaid) + '</div><div class="shift-kpi-lbl">Të Arkëtuara</div></div>';
   if (outstanding > 0) {
     html += '<div class="shift-kpi shift-kpi-warn"><div class="shift-kpi-val">' + f2(outstanding) + '</div><div class="shift-kpi-lbl">Borxh</div></div>';
   }
@@ -145,16 +183,35 @@ function _buildShiftSummaryHtml() {
 }
 
 function doShiftClose() {
-  if (!can('END_OF_DAY')) { toast('Vetëm admini!', 'er'); return; }
+  if (!can('MANAGE_SHIFT')) { toast('Nuk ke leje për të mbyllur turnin!', 'er'); return; }
   if (!_activeShift) { toast('Nuk ka turn aktiv!', 'er'); mClose(); return; }
 
   var shiftId   = _activeShift.id;
+  var actor     = typeof _currentUser !== 'undefined' && _currentUser ? _currentUser.username : '';
   var openTbls  = typeof openT === 'function' ? openT() : [];
   var day       = typeof shiftLabel === 'function' ? shiftLabel() : isoDay();
   var closedAt  = typeof dtStamp === 'function' ? dtStamp() : new Date().toLocaleString('sq-AL');
   var shiftTables = [];
 
-  // Archive all open tables as part of this shift
+  // Include tables already archived since the last EOD that belong to this waiter
+  // (tables closed by the waiter before shift-close was triggered)
+  if (typeof closedTablesSinceLastEod === 'function') {
+    var alreadyClosed = closedTablesSinceLastEod().filter(function (ct) {
+      return !actor || ct.owner === actor;
+    });
+    alreadyClosed.forEach(function (ct) {
+      shiftTables.push({
+        table: ct.table, total: ct.total, paid: ct.paid,
+        remaining: Math.max(0, Number(ct.total || 0) - Number(ct.paid || 0)),
+        status: ct.status, payMethod: ct.payMethod || 'cash',
+        openedAt: ct.openedAt, closedAt: ct.closedAt,
+        owner: ct.owner || actor,
+        items: ct.items || []
+      });
+    });
+  }
+
+  // Archive all currently open tables and add them to the report
   openTbls.forEach(function (t) {
     var tt = typeof tot  === 'function' ? tot(t.id)  : 0;
     var pa = typeof paid === 'function' ? paid(t)    : 0;

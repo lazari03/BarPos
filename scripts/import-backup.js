@@ -258,10 +258,9 @@ async function main() {
     if (s.inventoryEnabled !== undefined) patch.inventoryEnabled = !!s.inventoryEnabled;
     if (s.mapLocked        !== undefined) patch.mapLocked        = !!s.mapLocked;
 
-    // Build restoreContext to carry lastEodAt, slots, counters, inventory, areas, partyMode
+    // Build restoreContext to carry lastEodAt, slots, counters, inventory, areas
     const rc = (s.restoreContext && typeof s.restoreContext === 'object') ? Object.assign({}, s.restoreContext) : {};
     if (s.lastEodAt != null)    rc.lastEodAt  = Number(s.lastEodAt) || 0;
-    if (s.partyMode)             rc.partyMode  = s.partyMode;
     if (Array.isArray(s.areas))  rc.areas      = s.areas;
     if (Array.isArray(body.state && body.state.slots ? body.state.slots : [])) {
       const slots = body.state.slots || [];
